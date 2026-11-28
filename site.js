@@ -201,13 +201,28 @@ window.eiCopy = function (btn, text, label) {
     const ind = PAGES.filter(p => !['index.html', 'claims.html'].includes(p[0]));
     const onInd = ind.some(p => p[0] === here);
     const claimIcon = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 5.6c.2-.7.8-1 1.4-.9.7.1 1.1.6 1 1.2-.1.7-1.2.8-1.3 1.6M8.1 8.8v.1" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>';
-    // language button: shows the current language; each click moves to the next one (see i18n.js)
+    // language menu: the button shows the current language; it opens a short list of every language in its own name (see i18n.js)
     const LG = window.EI_LANGS || { en: 'English' }, lg = window.EI_LANG || 'en', codes = Object.keys(LG);
-    const langBtn = codes.length < 2 || !window.EI_LANG_BUTTON ? '' : '<button class="lang-btn" type="button" translate="no" data-i18n="off" title="Language / Taal: ' + LG[lg] +
-      '" aria-label="Language: ' + LG[lg] + '">' + lg.toUpperCase() + '</button>';
+    const langBtn = codes.length < 2 || !window.EI_LANG_BUTTON ? '' : '<div class="lang-dd" translate="no" data-i18n="off">' +
+      '<button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" title="Language: ' + LG[lg] + '" aria-label="Language: ' + LG[lg] + '">' + lg.toUpperCase() +
+      '<svg viewBox="0 0 12 12" width="9" height="9" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+      '<div class="lang-list" role="menu">' + codes.map(c => '<button type="button" role="menuitemradio" lang="' + c + '" data-lang="' + c + '" aria-checked="' + (c === lg) + '">' +
+        '<span>' + LG[c] + '</span><span class="lang-code">' + c.toUpperCase() + '</span></button>').join('') + '</div></div>';
+    const closeLang = except => document.querySelectorAll('.lang-dd.open').forEach(d => { if (d !== except) { d.classList.remove('open'); d.querySelector('.lang-btn').setAttribute('aria-expanded', 'false'); } });
     document.addEventListener('click', e => {
-      if (!e.target.closest('.lang-btn')) return;
-      window.EI_SETLANG(codes[(codes.indexOf(lg) + 1) % codes.length]);
+      const item = e.target.closest('.lang-list [data-lang]');
+      if (item) { closeLang(); if (item.dataset.lang !== lg) window.EI_SETLANG(item.dataset.lang); return; }
+      const btn = e.target.closest('.lang-btn');
+      if (!btn) { closeLang(); return; }
+      const dd = btn.parentNode, open = !dd.classList.contains('open');
+      closeLang(dd); dd.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open));
+      if (open) dd.querySelector('[aria-checked="true"]').focus();
+    });
+    document.addEventListener('keydown', e => {
+      const dd = document.querySelector('.lang-dd.open'); if (!dd) return;
+      const items = [...dd.querySelectorAll('[data-lang]')], i = items.indexOf(document.activeElement);
+      if (e.key === 'Escape') { closeLang(); dd.querySelector('.lang-btn').focus(); }
+      else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); items[(i + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length].focus(); }
     });
     const headHTML = (cls, menuId) =>
       '<header class="site-head' + cls + '">' +
