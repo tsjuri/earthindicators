@@ -17,7 +17,7 @@
 //  - Anything without a translation stays in English. ?i18n=missing lists those in the browser console
 //    (window.EI_MISSING), so new text can be added to the dictionary.
 (function () {
-  const LANGS = { en: 'English', nl: 'Nederlands', es: 'Español' };
+  const LANGS = { en: 'English', nl: 'Nederlands', es: 'Español', fr: 'Français' };
   // Languages everyone can see. A language not listed here works only through a ?lang=xx link (while it is being
   // translated): it is never picked from the browser setting and only appears on the button for whoever opened it.
   const READY = ['en', 'nl', 'es'];
@@ -59,6 +59,11 @@
           days: 'lunes martes miércoles jueves viernes sábado domingo'.split(' '),
           dec: '.', thou: ',', ord: '.º',              // decimal point, as in Mexico and the US (chosen Nov 2026)
           date: (d, m, y, full) => full ? d + ' de ' + m + (y ? ' de ' + y : '') : d + ' ' + m + (y ? ' ' + y : '') },
+    fr: { months: 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split(' '),
+          mon: 'janv. févr. mars avr. mai juin juil. août sept. oct. nov. déc.'.split(' '),
+          days: 'lundi mardi mercredi jeudi vendredi samedi dimanche'.split(' '),
+          dec: ',', thou: '\u202f', ord: 'e', ord1: 'er',  // France: decimal comma, narrow space for thousands, 1er / 2e
+          date: (d, m, y) => (d === '1' ? '1er' : d) + ' ' + m + (y ? ' ' + y : '') },
   }[lang];
 
   // tokens: numbers (with optional sign; 1,234.5 style), month and weekday names
@@ -83,7 +88,7 @@
     const mo = full ? LOCAL.months[i] : LOCAL.mon[i];
     return LOCAL.date ? LOCAL.date(m[2], mo, m[3], full) : m[2] + ' ' + mo + (m[3] ? ' ' + m[3] : '');
   };
-  const fmtOrd = s => s.replace(/(st|nd|rd|th)$/, LOCAL.ord);
+  const fmtOrd = s => s.replace(/(st|nd|rd|th)$/, LOCAL.ord1 && /^1st$/.test(s) ? LOCAL.ord1 : LOCAL.ord);
   const fmtWord = s => {
     let i = MONTHS.indexOf(s); if (i >= 0) return LOCAL.months[i];
     i = MONTHS.findIndex(m => m.slice(0, 3) === s.slice(0, 3)); if (i >= 0 && s.length <= 4) return LOCAL.mon[i];
