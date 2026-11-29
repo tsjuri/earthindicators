@@ -1,1 +1,14 @@
-ok 2026-11-29: 2026-11-27,34.43,19.93,9.47,3.39,1.65
+failed 2026-11-29: chunk failed after retries
+Traceback (most recent call last):
+  File "/home/runner/work/earthindicators/earthindicators/scripts/build_mhw.py", line 198, in <module>
+    main()
+  File "/home/runner/work/earthindicators/earthindicators/scripts/build_mhw.py", line 177, in main
+    ds, arr, _ = fetch(y, since=start if y == start.year else None)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/earthindicators/earthindicators/scripts/build_mhw.py", line 58, in fetch
+    parts = [np.asarray(_load(sst.isel(time=slice(i, i + 30))).values, "float32") for i in range(0, sst.sizes["time"], 30)]
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/earthindicators/earthindicators/scripts/build_nino34.py", line 208, in _load
+    raise RuntimeError("chunk failed after retries")
+RuntimeError: chunk failed after retries
+
