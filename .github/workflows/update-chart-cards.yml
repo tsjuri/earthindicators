@@ -26,13 +26,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # the current cards (scripts/cards.sh), with s/.source_fingerprint from the last drawing
+      - run: bash scripts/cards.sh pull
       # Installing the headless browser is the heavy part (~150 MB), so first check whether anything the charts
       # are drawn from (data, pages, scripts, styles, fonts) changed since the last drawing. The fingerprint
       # leaves out the outputs (s/, og/) and the visitor statistics (stats/). A manual run always draws.
       - name: Anything new to draw?
         id: check
         run: |
-          fp=$(git ls-tree -r HEAD | grep -vE $'\t(s|og|stats)/' | sha1sum | cut -d' ' -f1)
+          fp=$(git ls-tree -r HEAD | grep -vE $'\t(s|og|c|stats)/' | sha1sum | cut -d' ' -f1)
           echo "fp=$fp" >> "$GITHUB_OUTPUT"
           if [ "${{ github.event_name }}" = "schedule" ] && [ "$fp" = "$(cat s/.source_fingerprint 2>/dev/null)" ]; then
             echo "draw=no" >> "$GITHUB_OUTPUT"; echo "Nothing changed since the last drawing"
@@ -47,17 +49,15 @@ jobs:
         run: |
           pip install playwright pillow
           python -m playwright install --with-deps chromium
-      - name: Draw every chart and make its share page
+      - name: Draw every chart and make its share page, in English and every other language
         if: steps.check.outputs.draw == 'yes'
-        timeout-minutes: 20
+        timeout-minutes: 90
         env:
           PAGES: ${{ github.event.inputs.pages }}
         run: |
           python -u scripts/build_chart_cards.py ${PAGES:+--pages "$PAGES"}
+          for l in $(bash scripts/cards.sh langs); do python -u scripts/build_chart_cards.py --lang $l ${PAGES:+--pages "$PAGES"}; done
           [ -n "$PAGES" ] || echo "${{ steps.check.outputs.fp }}" > s/.source_fingerprint
-      - name: Commit changes
-        run: |
-          git config user.name "github-actions"
-          git config user.email "actions@users.noreply.github.com"
-          git add s og/s
-          git diff --cached --quiet || (git commit -m "Update chart share links" && git pull --rebase && git push)
+      - name: Publish to the cards branch
+        if: steps.check.outputs.draw == 'yes'
+        run: bash scripts/cards.sh push "Update chart share links" s og/s

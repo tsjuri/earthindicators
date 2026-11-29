@@ -18,6 +18,9 @@ because its data did not load) are skipped; files for charts that no longer exis
 Run from the repo root: python scripts/build_chart_cards.py
   --libs DIR   serve the cdnjs chart libraries from local copies in DIR (only for testing without internet)
   --pages LIST only these pages, comma-separated (e.g. ch4.html,co2.html); other pages' share files are left alone
+  --lang xx    the charts as a reader of that language sees them (page opened with ?lang=xx): og/s/xx/... and s/xx/...,
+               whose links open the chart in that language. s/variants.json (the same for every language) is only
+               written by the English run.
 """
 import hashlib
 import functools, html, io, itertools, json, os, re, sys, threading, time
@@ -27,6 +30,8 @@ from PIL import Image, ImageDraw, ImageFont
 SITE = "https://earthindicators.org"
 SKIP = {"index.html", "claims.html", "methods.html"}
 W, H, HEAD = 1200, 630, 74
+SEE = {"en": "see the chart on Earth Indicators", "fr": "voir le graphique sur Earth Indicators",
+       "es": "ver el gráfico en Earth Indicators", "nl": "bekijk de grafiek op Earth Indicators"}
 MAXV = 40   # most variants made for one chart; more combinations than this are linked without their own preview
 
 # the same switch code as site.js: index of the selected button per switch, page-wide switches first
@@ -79,13 +84,17 @@ def card(png):
     return img
 
 
-def share_page(name, title, desc, target, ver):
+def share_page(name, title, desc, target, ver, lang="en"):
     # ?v=<fingerprint of the image>: a new address whenever the picture changes, so X, WhatsApp, Facebook etc.
     # fetch the new preview instead of showing the one they cached the first time the link was shared
     e = lambda x: html.escape(x, quote=True)
-    url, img = f"{SITE}/s/{name}.html?v={ver}", f"{SITE}/og/s/{name}.jpg?v={ver}"
+    sub = "" if lang == "en" else lang + "/"
+    url, img = f"{SITE}/s/{sub}{name}.html?v={ver}", f"{SITE}/og/s/{sub}{name}.jpg?v={ver}"
+    up = "../" * (2 if sub else 1)
+    page, _, hash_ = target.partition("#")   # the language goes before the #part: co2.html?lang=fr#box
+    target = page + ("" if lang == "en" else "?lang=" + lang) + ("#" + hash_ if hash_ else "")
     return f"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="{lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)} | Earth Indicators</title>
 <meta name="robots" content="noindex">
@@ -101,10 +110,10 @@ def share_page(name, title, desc, target, ver):
 <meta property="og:image:alt" content="Chart: {e(title)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="{e(desc)}">
-<script>location.replace('../{target}'+(/^#[0-9.]+$/.test(location.hash)?'~'+location.hash.slice(1):''))</script>
+<script>location.replace('{up}{target}'+(/^#[0-9.]+$/.test(location.hash)?'~'+location.hash.slice(1):''))</script>
 <style>body{{font:17px/1.5 system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 16px}}</style>
 </head><body>
-<p><a href="../{target}">{e(title)}: see the chart on Earth Indicators</a></p>
+<p><a href="{up}{target}">{e(title)}{"\u202f: " if lang == "fr" else ": "}{SEE.get(lang, SEE["en"])}</a></p>
 </body></html>
 """
 
@@ -113,12 +122,14 @@ def main():
     from playwright.sync_api import sync_playwright
     libs = sys.argv[sys.argv.index("--libs") + 1] if "--libs" in sys.argv else None
     only = sys.argv[sys.argv.index("--pages") + 1] if "--pages" in sys.argv else ""
+    lang = sys.argv[sys.argv.index("--lang") + 1] if "--lang" in sys.argv else "en"
+    sdir, idir = ("s", "og/s") if lang == "en" else (f"s/{lang}", f"og/s/{lang}")
     only = {x.strip() if x.strip().endswith(".html") else x.strip() + ".html" for x in only.split(",") if x.strip()}
     todo = [f for f in pages() if not only or f in only]
     if only and not todo:
         sys.exit(f"none of these are chart pages: {', '.join(sorted(only))}")
     port = serve()
-    os.makedirs("s", exist_ok=True); os.makedirs("og/s", exist_ok=True)
+    os.makedirs(sdir, exist_ok=True); os.makedirs(idir, exist_ok=True)
     made, variants, versions = set(), set(), {}
     with sync_playwright() as p:
         br = p.chromium.launch()
@@ -131,7 +142,7 @@ def main():
         for f in todo:
             pg = ctx.new_page()
             try:
-                pg.goto(f"http://127.0.0.1:{port}/{f}", wait_until="networkidle", timeout=90000)
+                pg.goto(f"http://127.0.0.1:{port}/{f}" + ("" if lang == "en" else "?lang=" + lang), wait_until="networkidle", timeout=90000)
             except Exception as ex:
                 print(f"{f}: page did not finish loading ({str(ex)[:120]}); using what is there", flush=True)
             pg.wait_for_timeout(2500)
@@ -188,8 +199,8 @@ def main():
                 el = pg.locator(f"canvas#{b['cid']}").locator("xpath=ancestor::div[contains(concat(' ',normalize-space(@class),' '),' box ')][1]")
                 el.scroll_into_view_if_needed(); pg.wait_for_timeout(150)
                 title = pg.evaluate(f"() => (document.querySelectorAll('main .box')[{b['i']}].querySelector('h2') || {{}}).textContent || ''").strip()
-                card(el.screenshot()).save(f"og/s/{name}.jpg", quality=85, optimize=True, progressive=True)
-                versions[name] = hashlib.sha1(open(f"og/s/{name}.jpg", "rb").read()).hexdigest()[:8]
+                card(el.screenshot()).save(f"{idir}/{name}.jpg", quality=85, optimize=True, progressive=True)
+                versions[name] = hashlib.sha1(open(f"{idir}/{name}.jpg", "rb").read()).hexdigest()[:8]
                 anchor = b["id"] or "ch-" + b["cid"]
                 # description: the chart's own data-desc, else the active page-wide switch button's, else the page's
                 cdesc = pg.evaluate(f"""() => {{ const b = document.querySelectorAll('main .box')[{b['i']}];
@@ -197,8 +208,10 @@ def main():
                     for (const g of document.querySelectorAll('main .seg')) {{ if (g.closest('.box')) continue;
                       const on = g.querySelector('.nb.on[data-desc]'); if (on) return on.dataset.desc; }}
                     return ''; }}""") or desc
-                with open(f"s/{name}.html", "w", encoding="utf-8") as fh:
-                    fh.write(share_page(name, title or b["title"], cdesc, f"{f}#{anchor}" + ("" if name == f"{stem}-{b['cid']}" else f"~{code}"), versions[name]))
+                if lang != "en":
+                    cdesc = pg.evaluate("s => window.EI_T ? window.EI_T(s) : s", cdesc)
+                with open(f"{sdir}/{name}.html", "w", encoding="utf-8") as fh:
+                    fh.write(share_page(name, title or b["title"], cdesc, f"{f}#{anchor}" + ("" if name == f"{stem}-{b['cid']}" else f"~{code}"), versions[name], lang))
                 made.add(name)
                 if name != f"{stem}-{b['cid']}":
                     variants.add(name)
@@ -229,26 +242,26 @@ def main():
         br.close()
     if not made or (not only and len(made) < 10):
         sys.exit(f"only {len(made)} charts captured; keeping the previous share files")
-    for x in os.listdir("og/s"):              # the earlier PNG previews
+    for x in os.listdir(idir):                # the earlier PNG previews
         if x.endswith(".png") and (not only or x.rsplit("-", 1)[0] + ".html" in todo):
-            os.remove(os.path.join("og/s", x))
-    for d, ext in (("s", ".html"), ("og/s", ".jpg")):
+            os.remove(os.path.join(idir, x))
+    for d, ext in ((sdir, ".html"), (idir, ".jpg")):
         for x in os.listdir(d):
             if x.endswith(ext) and x[:-len(ext)] not in made and (not only or x.rsplit("-", 1)[0] + ".html" in todo):
                 os.remove(os.path.join(d, x))
     # list of variant share pages, read by site.js (kept for pages not redrawn in this run)
-    vf, keep = "s/variants.json", []
-    if only and os.path.exists(vf):
+    vf, keep = "s/variants.json" if lang == "en" else os.devnull, []
+    if only and lang == "en" and os.path.exists(vf):
         keep = [v for v in json.load(open(vf)) if v.rsplit("-", 1)[0].split("_")[0] + ".html" not in todo]
     with open(vf, "w") as fh:
         json.dump(sorted(set(keep) | variants), fh, separators=(",", ":"))
     # image fingerprint per share link, read by site.js to put ?v=... on the copied link (kept for pages not redrawn)
-    hf, old = "s/versions.json", {}
+    hf, old = f"{sdir}/versions.json", {}
     if only and os.path.exists(hf):
         old = {k: v for k, v in json.load(open(hf)).items() if k.rsplit("-", 1)[0] + ".html" not in todo}
     with open(hf, "w") as fh:
         json.dump(dict(sorted({**old, **versions}.items())), fh, separators=(",", ":"))
-    print(f"{len(made)} chart share links ({len(variants)} of them for other switch settings)")
+    print(f"{lang}: {len(made)} chart share links ({len(variants)} of them for other switch settings)")
 
 
 if __name__ == "__main__":

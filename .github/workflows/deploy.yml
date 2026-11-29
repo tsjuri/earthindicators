@@ -1,0 +1,95 @@
+name: Publish the site
+
+# GitHub Pages publishes main plus the cards branch (share links and preview images, see scripts/cards.sh), so the
+# images never enter main's history. Settings > Pages > Source must be "GitHub Actions".
+# Runs after every push to main, and after each workflow below finishes: their pushes, made with the workflow's own
+# token, do not start other workflows by themselves. A new workflow that pushes must be added to this list
+# (scripts/check_deploy_list.py warns in this run's log when one is missing).
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows:
+      - "Backfill regional air temperature (ARCO-ERA5)"
+      - "Export visitor statistics"
+      - "Fetch reference document"
+      - "Update hurricane energy (ACE) data"
+      - "Update CERES energy imbalance data"
+      - "Update methane data"
+      - "Update chart share links"
+      - "Update claim share links"
+      - "Update CO2 data"
+      - "Update coral reef heat stress (NOAA Coral Reef Watch)"
+      - "Update monthly air temperature data (ERA5)"
+      - "Update regional air temperature data (ERA5)"
+      - "Update water vapour data (ERA5)"
+      - "Update global air temperature data"
+      - "Update wildfire emissions (GWIS)"
+      - "Update other greenhouse gases data"
+      - "Update glacier data"
+      - "Update extreme rainfall (NASA IMERG)"
+      - "Update land ice data"
+      - "Update models data (climate models page)"
+      - "Update link-preview images"
+      - "Update ocean heat content data"
+      - "Update sea-surface temperature data (Niño 3.4, world, regions)"
+      - "Update sea-ice volume data"
+      - "Update sea ice data"
+      - "Update sea level data"
+      - "Update site search"
+      - "Update slow signals (emissions, ocean pH, AMOC, Red List Index, trees, crops, cherry blossom, permafrost)"
+      - "Update sulfur dioxide emissions (CEDS)"
+      - "Update soil moisture and flash droughts (ERA5)"
+      - "Update solar cycle and PDO data"
+      - "Update temperature records (NASA, NOAA, HadCRUT, Berkeley Earth)"
+      - "Update land water storage and SMAP soil moisture (NASA)"
+    types: [completed]
+  workflow_dispatch:           # lets you run it manually from the Actions tab
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      # a data workflow that ran but found nothing new pushed nothing: then there is nothing to publish
+      - name: Anything new?
+        id: check
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_run" ] && [ "$(git rev-parse HEAD)" = "${{ github.event.workflow_run.head_sha }}" ] &&
+             ! echo "${{ github.event.workflow_run.name }}" | grep -qE "share links|link-preview"; then
+            echo "go=no" >> "$GITHUB_OUTPUT"; echo "main has not changed since that run started, and it was not a card workflow"
+          else
+            echo "go=yes" >> "$GITHUB_OUTPUT"
+          fi
+          python3 scripts/check_deploy_list.py || true
+      - name: Put the site together (main + cards)
+        if: steps.check.outputs.go == 'yes'
+        run: |
+          bash scripts/cards.sh pull
+          # what Jekyll used to leave out: files and folders starting with . or _
+          rsync -a --exclude='.*' --exclude='_*' --exclude='#*' --exclude='*~' ./ /tmp/site/
+          du -sh /tmp/site
+      - uses: actions/configure-pages@v5
+        if: steps.check.outputs.go == 'yes'
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.check.outputs.go == 'yes'
+        with:
+          path: /tmp/site
+      - id: deploy
+        if: steps.check.outputs.go == 'yes'
+        uses: actions/deploy-pages@v4

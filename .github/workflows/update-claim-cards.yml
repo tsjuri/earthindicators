@@ -3,7 +3,7 @@ name: Update claim share links
 on:
   push:
     branches: [main]
-    paths: ["claims.html", "scripts/build_claim_cards.py", "scripts/build_og.py"]
+    paths: ["claims.html", "scripts/build_claim_cards.py", "scripts/build_og.py", "scripts/tr.js", "i18n.js", "i18n/**"]
   workflow_dispatch:           # lets you run it manually from the Actions tab
 
 permissions:
@@ -23,12 +23,12 @@ jobs:
           python-version: "3.12"
       - run: pip install matplotlib
 
-      - name: Make one share page and preview image per claim
-        run: python scripts/build_claim_cards.py
+      - run: bash scripts/cards.sh pull
 
-      - name: Commit changes
+      - name: Make one share page and preview image per claim, in English and every other language
         run: |
-          git config user.name "github-actions"
-          git config user.email "actions@users.noreply.github.com"
-          git add c og/c
-          git diff --cached --quiet || (git commit -m "Update claim share links" && git pull --rebase && git push)
+          python scripts/build_claim_cards.py
+          for l in $(bash scripts/cards.sh langs); do python scripts/build_claim_cards.py --lang $l; done
+
+      - name: Publish to the cards branch
+        run: bash scripts/cards.sh push "Update claim share links" c og/c

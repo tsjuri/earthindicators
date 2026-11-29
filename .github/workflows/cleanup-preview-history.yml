@@ -1,8 +1,9 @@
 name: Clean up preview image history
 
-# Manual only, and only after typing "yes": rewrites the whole history so that the generated preview images
-# (og/ and s/) keep only their current versions. Every commit gets a new ID; data files and code are unchanged.
-# Local copies need a one-time "git fetch origin && git reset --hard origin/main" afterwards.
+# Manual only, and only after typing "yes". Since the preview images and share links moved to their own branch
+# ("cards", see scripts/cards.sh), main no longer holds them, and the copies still in main's history (og/, s/, c/)
+# are dead weight. This removes them from the whole history, once. Every commit gets a new ID; data files and code
+# are unchanged. Local copies need a one-time "git fetch origin && git reset --hard origin/main" afterwards.
 on:
   workflow_dispatch:
     inputs:
@@ -27,18 +28,13 @@ jobs:
         with:
           fetch-depth: 0        # the full history
       - run: pip install git-filter-repo
-      - name: Rewrite history, keeping the current preview images
+      - name: Rewrite history without the old preview images
         run: |
           start=$(git rev-parse HEAD)
+          if [ -e og ] || [ -e s ] || [ -e c ]; then echo "og/, s/ or c/ is still on main: they belong on the cards branch"; exit 1; fi
           echo "size before: $(du -sh .git | cut -f1)"
-          mkdir -p /tmp/keep && cp -a og s /tmp/keep/
           url=$(git remote get-url origin)
-          git filter-repo --force --path og/ --path s/ --invert-paths
-          cp -a /tmp/keep/og /tmp/keep/s .
-          git config user.name "github-actions"
-          git config user.email "actions@users.noreply.github.com"
-          git add og s
-          git commit -q -m "Preview images (history cleaned up; older versions removed)"
+          git filter-repo --force --path og/ --path s/ --path c/ --invert-paths
           git remote add origin "$url"
           git gc -q --prune=now --aggressive
           echo "size after: $(du -sh .git | cut -f1)"

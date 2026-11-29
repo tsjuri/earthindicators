@@ -257,6 +257,8 @@
         el.querySelectorAll('[title],[aria-label],[alt]').forEach(attrs);
         return;
       }
+      // loose text next to block children, like "Region: " before a row of buttons: translated on its own
+      for (const n of el.childNodes) if (n.nodeType === 3 && /\p{L}/u.test(n.data)) { const t = tPlain(n.data); if (t != null && t !== n.data) n.data = t; }
       for (const c of el.children) walk(c);
     };
     walk(b);

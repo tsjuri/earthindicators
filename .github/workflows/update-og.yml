@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: og-cards
+  cancel-in-progress: true
+
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -18,15 +22,21 @@ jobs:
           python-version: "3.12"
       - run: pip install matplotlib
 
+      # the current cards (scripts/cards.sh): the images of other workflows are kept as they are
+      - run: bash scripts/cards.sh pull
+
       - name: Collect live numbers (same code as the site)
-        run: node scripts/og_data.js
+        run: mkdir -p og && node scripts/og_data.js
 
-      - name: Draw the images
-        run: python scripts/build_og.py
-
-      - name: Commit changes
+      - name: Draw the images, in English and every other language
         run: |
-          git config user.name "github-actions"
-          git config user.email "actions@users.noreply.github.com"
-          git add og
-          git diff --cached --quiet || (git commit -m "Update link-preview images" && git pull --rebase && git push)
+          python scripts/build_og.py
+          for l in $(bash scripts/cards.sh langs); do python scripts/build_og.py --lang $l; done
+
+      - name: Share links per language (fr/co2.html etc.)
+        run: python scripts/build_lang_links.py
+
+      - name: Publish to the cards branch
+        run: |
+          langs=$(bash scripts/cards.sh langs)
+          bash scripts/cards.sh push "Update link-preview images" 'og/*.png' og/og.json $(for l in $langs; do echo "og/$l $l"; done)
