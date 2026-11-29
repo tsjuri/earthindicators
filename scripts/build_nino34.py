@@ -122,7 +122,7 @@ def apply_revisions(daily, key, a):
     except (OSError, ValueError):
         return 0
     late, applied = st.get("late", {}), st.setdefault("applied", {}).setdefault(key, {})
-    todo = [d for d in sorted(late) if date.fromisoformat(d) in daily and applied.get(d, [None])[0] != late[d]]
+    todo = [d for d in sorted(late, reverse=True) if date.fromisoformat(d) in daily and applied.get(d, [None])[0] != late[d]]
     fetched = 0
     for ds_ in todo[:MAX_REVISED_PER_RUN]:
         d = date.fromisoformat(ds_)
