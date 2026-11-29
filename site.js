@@ -548,6 +548,7 @@ window.eiCopy = function (btn, text, label) {
   }, true);
   top.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
+  const TR = t => window.EI_T ? window.EI_T(t) : t;   // translate text made after the page was translated
   // ---- several charts, from any pages, combined into one JPG. "Add to image" stores a snapshot of the chart as it
   //      looks then (zoom, region, switches, hidden lines) in this browser; the tray at the bottom combines them.
   const MAXP = 6, PK = 'ei-picks', LK = 'ei-picks-layout';
@@ -568,7 +569,7 @@ window.eiCopy = function (btn, text, label) {
     toggle(key, box, cv, page, label) {
       let l = this.list();
       if (l.some(i => i.k === key)) { this.save(l.filter(i => i.k !== key)); return this.refresh(); }
-      if (l.length >= MAXP) { alert('An image holds up to ' + MAXP + ' charts. Remove one first.'); return; }
+      if (l.length >= MAXP) { alert(TR('An image holds up to ' + MAXP + ' charts. Remove one first.')); return; }
       const ch = window.Chart && Chart.getChart(cv), h2 = box.querySelector('h2');
       if (!ch || !h2 || !window.siteRender) return;
       const c = siteRender([[ch, h2, /Middle 80% of prior years/.test(box.textContent) ? 1 : 0]]);
@@ -576,7 +577,7 @@ window.eiCopy = function (btn, text, label) {
       o.width = Math.round(c.width * s); o.height = Math.round(c.height * s);
       o.getContext('2d').drawImage(c, 0, 0, o.width, o.height);
       l.push({ k: key, p: page, t: h2.textContent, d: o.toDataURL('image/jpeg', .85), h: c.chartTop / c.height, e: c.chartEnd / c.height });
-      if (!this.save(l)) { alert('This browser has no room to store more charts. Remove one, or make the image now.'); return; }
+      if (!this.save(l)) { alert(TR('This browser has no room to store more charts. Remove one, or make the image now.')); return; }
       gcEvent('chart-pick/' + key, h2.textContent);
       this.refresh();
     },
@@ -613,7 +614,7 @@ window.eiCopy = function (btn, text, label) {
       y = H - footH + 16; x.strokeStyle = THEME.grid; x.beginPath(); x.moveTo(pad, y - 8); x.lineTo(W - pad, y - 8); x.stroke();
       x.font = '600 26px ' + F; x.fillStyle = THEME.ink; x.fillText('Earth Indicators · earthindicators.org', pad, y);
       x.font = '22px ' + F; x.fillStyle = THEME.mut; x.textAlign = 'right';
-      x.fillText('Free to share with credit (CC BY 4.0)', W - pad, y + 4);
+      x.fillText(TR('Free to share with credit') + ' (CC BY 4.0)', W - pad, y + 4);
       made = o.toDataURL('image/jpeg', .9); saveMade();
       gcEvent('chart-pick-make/' + n, n + ' charts');
       // the page cannot tell whether the download was saved or canceled, so: empty the queue, and keep the
@@ -628,7 +629,7 @@ window.eiCopy = function (btn, text, label) {
     trayEl.querySelector('.pcount').setAttribute('aria-expanded', String(!box.hidden));
     if (box.hidden) return;
     const btn = (txt, label, off, fn) => { const e = document.createElement('button'); e.type = 'button'; e.className = 'nb';
-      e.textContent = txt; e.title = label; e.setAttribute('aria-label', label); e.disabled = off; e.onclick = fn; return e; };
+      label = TR(label); e.textContent = txt; e.title = label; e.setAttribute('aria-label', label); e.disabled = off; e.onclick = fn; return e; };
     box.replaceChildren(...l.map((it, i) => {
       const row = document.createElement('div'); row.className = 'prow';
       const im = new Image(); im.src = it.d; im.alt = '';
@@ -653,22 +654,22 @@ window.eiCopy = function (btn, text, label) {
       trayEl.querySelector('.playout').onclick = () => { lay.set(lay.get() === 'tall' ? 'wide' : 'tall'); tray(); };
       trayEl.querySelector('.pmake').onclick = () => n2() ? picks.make() : made && saveMade();
       trayEl.querySelector('.pclear').onclick = () => {
-        if (n2()) { if (confirm('Remove all charts from your image?')) { picks.save([]); picks.refresh(); } }
+        if (n2()) { if (confirm(TR('Remove all charts from your image?'))) { picks.save([]); picks.refresh(); } }
         else { made = null; tray(); } };
       document.body.appendChild(trayEl);
     }
     trayEl.hidden = false;
     const ready = !n && made;   // just made, queue empty: offer the same image again
     const pc = trayEl.querySelector('.pcount');
-    pc.textContent = ready ? 'Image made. Not saved?' : n + (n === 1 ? ' chart' : ' charts') + ' picked (max ' + MAXP + ') ' + (listOpen ? '▴' : '▾');
-    pc.disabled = !!ready; pc.title = ready ? '' : (listOpen ? 'Hide' : 'Show') + ' the charts in your image';
+    pc.textContent = TR(ready ? 'Image made. Not saved?' : n + (n === 1 ? ' chart' : ' charts') + ' picked (max ' + MAXP + ')') + (ready ? '' : ' ' + (listOpen ? '▴' : '▾'));
+    pc.disabled = !!ready; pc.title = ready ? '' : TR((listOpen ? 'Hide' : 'Show') + ' the charts in your image');
     drawList(ready ? [] : picks.list());
     const lb = trayEl.querySelector('.playout'), v = lay.get(), o = v === 'tall' ? 'wide' : 'tall';
     lb.hidden = !!ready || !lay.choice(n);
-    if (!lb.hidden) { lb.textContent = 'Layout ' + lay.name(n, v) + ' ⇄';
-      lb.title = 'Switch to ' + lay.name(n, o) + ' (' + o + ')'; lb.setAttribute('aria-label', 'Image layout ' + lay.name(n, v) + ', ' + v + '. ' + lb.title); }
-    trayEl.querySelector('.pmake').textContent = ready ? 'Download again' : 'Make image';
-    trayEl.querySelector('.pclear').textContent = ready ? 'Close' : 'Clear';
+    if (!lb.hidden) { lb.textContent = TR('Layout ' + lay.name(n, v)) + ' ⇄';
+      lb.title = TR('Switch to ' + lay.name(n, o) + (o === 'tall' ? ' (tall)' : ' (wide)')); lb.setAttribute('aria-label', TR('Image layout ' + lay.name(n, v) + (v === 'tall' ? ', tall' : ', wide')) + '. ' + lb.title); }
+    trayEl.querySelector('.pmake').textContent = TR(ready ? 'Download again' : 'Make image');
+    trayEl.querySelector('.pclear').textContent = TR(ready ? 'Close' : 'Clear');
     if (n) made = null;           // a new pick starts a new image
   }
   const n2 = () => picks.list().length;
@@ -839,7 +840,7 @@ window.eiCopy = function (btn, text, label) {
       const key = () => [stem + '-' + cv.id,
         ...[...document.querySelectorAll('main .seg')].filter(g => !g.closest('.box')).flatMap(g => [...g.querySelectorAll('.nb.on')]).map(e => e.textContent.trim()),
         ...[...box.querySelectorAll('.seg .nb.on')].map(e => e.textContent.trim())].join(' · ');
-      const label = () => { const on = picks.list().some(i => i.k === key()); pb.textContent = on ? 'In your image ✓' : 'Add to image'; pb.classList.toggle('on', on); };
+      const label = () => { const on = picks.list().some(i => i.k === key()); pb.textContent = TR(on ? 'In your image ✓' : 'Add to image'); pb.classList.toggle('on', on); };
       pb.onclick = () => picks.toggle(key(), box, cv, stem, label);
       box.addEventListener('click', e => { if (e.target.closest('.seg')) setTimeout(label, 0); });   // after the page has switched
       document.addEventListener('click', e => { const g = e.target.closest('main .seg'); if (g && !g.closest('.box')) setTimeout(label, 0); });
