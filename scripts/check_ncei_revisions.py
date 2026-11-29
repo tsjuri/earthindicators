@@ -111,7 +111,12 @@ def main():
         print(f"::warning::no modified dates recognised in {len(unreadable)} month listing(s): "
               f"{', '.join(unreadable[:6])}{' ...' if len(unreadable) > 6 else ''}", flush=True)
     if bulk:
-        print("Bulk re-releases (not flagged): " + ", ".join(bulk), flush=True)
+        rel = {}
+        for b in bulk:
+            ym, d = b.split(" (")
+            rel.setdefault(d.rstrip(")"), []).append(ym)
+        print("Bulk re-releases (not flagged): " + "; ".join(
+            f"{len(v)} month(s) {v[0]}-{v[-1]} released {d}" for d, v in sorted(rel.items())), flush=True)
     print(f"{found} late-reissued day(s) in the months checked; {len(late)} in total", flush=True)
     for d in sorted(late)[-15:]:
         print(f"  {d}: modified {late[d]}", flush=True)
