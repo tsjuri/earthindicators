@@ -1,8 +1,9 @@
 name: Check repository size
 
-# Monthly. The preview images (og/, s/) are redrawn regularly and every changed copy stays in the history for good.
-# Past 800 MB this run turns red and opens an issue; the cleanup itself ("Clean up preview image history") is
-# started by hand, because it rewrites history and local copies then need a one-time reset.
+# Monthly. Preview images no longer add to the history: they live on the "cards" branch, which always holds one
+# commit (scripts/cards.sh). What can still grow: the cards themselves (more charts or languages) and the data
+# files on main, whose every update stays in the history. Past 800 MB this run turns red and opens an issue that
+# says where the space is.
 on:
   schedule:
     - cron: "17 6 1 * *"       # the 1st of every month
@@ -16,6 +17,9 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0        # the full history of main, to see what takes the space
       - name: Check size
         env:
           GH_TOKEN: ${{ github.token }}
@@ -23,21 +27,31 @@ jobs:
         run: |
           mb=$(( $(gh api "repos/$REPO" --jq .size) / 1024 ))
           echo "Repository size: $mb MB (limit for a warning: 800 MB; GitHub's recommended maximum: 1 GB)"
+          # where the space is: the cards branch, and main's history per top folder (all versions, compressed)
+          git fetch -q --depth=1 origin cards || true
+          cards=$(git ls-tree -r -l FETCH_HEAD 2>/dev/null | awk '{s+=$4} END {printf "%.0f", s/1048576}')
+          main=$(git count-objects -vH | grep size-pack | cut -d' ' -f2-)
+          top=$(git rev-list --objects HEAD | git cat-file --batch-check='%(objecttype) %(objectsize:disk) %(rest)' |
+                awk '$1=="blob" {split($3,p,"/"); f=(p[2]==""?"(top level)":p[1]"/"); s[f]+=$2} END {for (f in s) printf "%8.0f MB  %s\n", s[f]/1048576, f}' |
+                sort -rn | head -8)
+          echo "cards branch (current files): ${cards} MB"; echo "everything here (main with its history, plus the cards): $main"; echo "$top"
           [ "$mb" -lt 800 ] && exit 0
           if [ "$(gh issue list --repo "$REPO" --state open --search 'Repository size in:title' --json number --jq length)" = "0" ]; then
-            gh issue create --repo "$REPO" --title "Repository size: $mb MB, time to clean up the preview image history" --body "$(cat <<'MD'
-          @tsjuri The repository is getting close to GitHub's recommended maximum of 1 GB, mostly from old copies of the chart preview images.
+            gh issue create --repo "$REPO" --title "Repository size: $mb MB" --body "@tsjuri The repository is getting close to GitHub's recommended maximum of 1 GB.
 
-          To clean up: Actions tab → **Clean up preview image history** → Run workflow, and type `yes`.
-          It removes old versions of the files in `og/` and `s/` from the history and keeps the current ones. Data files and code are not touched.
+          Where the space is (measured by this run):
+          - cards branch (share links and preview images, current files only): ${cards} MB
+          - main with its whole history, plus the cards: ${main}
+          - per folder on main, all versions together:
+          \`\`\`
+          ${top}
+          \`\`\`
 
-          Afterwards, in your local copy, run once:
-          ```
-          git fetch origin && git reset --hard origin/main
-          ```
-          (commit or copy anything you are still working on first). GitHub may take a few days to show the smaller size.
-          MD
-          )"
+          If the cards branch is the large part: more charts or languages, or bigger images. Nothing piles up there (each update replaces it), so the fix is smaller images or fewer cards.
+          If a data folder is the large part: a data file that is replaced often. The fix is to store it more compactly, or to keep its old versions out of the history.
+          Ask Claude to look at it; the old \"Clean up preview image history\" job no longer applies.
+
+          GitHub can take a few days to show a smaller size after anything is removed."
           fi
           echo "::error::Repository is $mb MB; see the open issue"
           exit 1
