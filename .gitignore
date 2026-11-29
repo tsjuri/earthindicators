@@ -4,14 +4,10 @@ __pycache__/
 # macOS folder settings
 .DS_Store
 # Share links and preview images are made by the card workflows and live on the "cards" branch
-# (scripts/cards.sh), not on main. Until the old English ones are moved off main: only the language copies
+# (scripts/cards.sh), not on main
+/og/
+/s/
+/c/
 /fr/
 /es/
 /nl/
-/og/fr/
-/og/es/
-/og/nl/
-/og/s/*/
-/og/c/*/
-/s/*/
-/c/*/
