@@ -38,7 +38,21 @@ Each page shows one of Earth's vital signs, updated automatically from the agenc
 
 ## Translations
 
-Pages are written in English. `i18n.js` swaps the text for another language in the browser, using a dictionary per language (`i18n/nl.js`, `i18n/es.js`, `i18n/fr.js`): every paragraph, heading, button, chart label and tooltip is looked up whole, with numbers, dates and month names as placeholders, so a translation keeps working when the numbers change. Numbers get the local decimal sign (comma in Dutch and French, point in Spanish). Anything without a translation stays English; open a page with `?lang=nl&i18n=missing` and check `EI_MISSING` in the browser console for what is still missing. The language follows the browser's language setting (a Dutch browser gets Dutch, a Spanish one Spanish, a French one French) until the reader picks one with the language menu in the header or opens a link with `?lang=nl`, `?lang=es`, `?lang=fr` or `?lang=en`; that choice is remembered. Dutch, Spanish (neutral Latin American) and French (standard French) cover every page; the preview images for social media stay English.
+Pages are written in English. `i18n.js` swaps the text for another language in the browser, using a dictionary per language (`i18n/nl.js`, `i18n/es.js`, `i18n/fr.js`): every paragraph, heading, button, chart label and tooltip is looked up whole, with numbers, dates and month names as placeholders, so a translation keeps working when the numbers change. Numbers get the local decimal sign (comma in Dutch and French, point in Spanish). Anything without a translation stays English; open a page with `?lang=nl&i18n=missing` and check `EI_MISSING` in the browser console for what is still missing. The language follows the browser's language setting (a Dutch browser gets Dutch, a Spanish one Spanish, a French one French) until the reader picks one with the language menu in the header or opens a link with `?lang=nl`, `?lang=es`, `?lang=fr` or `?lang=en`; that choice is remembered. Dutch, Spanish (neutral Latin American) and French (standard French) cover every page.
+
+### Sharing in another language
+
+X, Bluesky, WhatsApp and others read a link's preview card from the page's HTML without running its scripts, so a `?lang=fr` link still shows the English card. Each language therefore has its own share links, with the title, description and card in that language; whoever opens one is sent straight on to the page in that language:
+
+- a page: `earthindicators.org/fr/` (home), `earthindicators.org/fr/co2.html`, … (`scripts/build_lang_links.py`)
+- a chart: `s/fr/<page>-<chart>.html` (`scripts/build_chart_cards.py --lang fr`)
+- a claim: `c/fr/<id>.html` (`scripts/build_claim_cards.py --lang fr`)
+
+The "Copy link" buttons on charts and claims give the link in the language the reader is using. The card texts are translated with the same dictionaries (`scripts/tr.js` runs `i18n.js` outside the browser); each script lists, in its log, any text still missing from a dictionary. A new language in `READY` (i18n.js) gets its cards and links automatically.
+
+### Where the cards live
+
+The share links and preview images (`og/`, `s/`, `c/` and `fr/`, `es/`, `nl/` …) are made by three workflows (link-preview images, chart share links, claim share links) and kept on their own branch, `cards`, which always holds exactly one commit: each update replaces it (`scripts/cards.sh`). Old images therefore never pile up in the repository's history. The site is published by `.github/workflows/deploy.yml` from main plus the cards branch (Settings › Pages › Source: GitHub Actions), after every push to main and after each listed workflow; a new workflow that pushes must be added to its list (the run's log warns when one is missing).
 
 ## Where the numbers come from
 
