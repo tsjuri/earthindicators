@@ -1,7 +1,8 @@
 name: Update sea-surface temperature data (Niño 3.4, world, regions)
 
 # One job for every NOAA OISST series, so Python and its packages are installed once per run.
-# Each series refetches only its last 30 days (preliminary values become final after about two weeks);
+# Each series refetches only its last 30 days (preliminary values become final after about two weeks),
+# plus any older day NOAA reissued later (see the "Find days NOAA reissued late" step);
 # a series with nothing cached yet downloads 1982 to now, saving each year as it goes.
 on:
   schedule:
@@ -40,6 +41,15 @@ jobs:
           echo "HTTP.TIMEOUT=120" > ~/.dodsrc
           # series rebuilt in the last 3 hours (e.g. by the first attempt of a re-run) are skipped
           echo "SKIP_HOURS=${{ inputs.force && '0' || '3' }}" >> "$GITHUB_ENV"
+
+      # Days NOAA reissued after the 30-day refetch window had passed (e.g. 6 March 2026, reissued 8 April).
+      # Reads only NCEI's monthly folder listings: the last 13 months each run, every month since 1981 once a
+      # month. Each series step below then refetches those days from NCEI's daily files.
+      - name: Find days NOAA reissued late
+        id: revisions
+        continue-on-error: true
+        timeout-minutes: 20
+        run: python -u scripts/check_ncei_revisions.py
 
       - name: Niño 3.4 (5S-5N, 170W-120W)
         id: nino34
@@ -157,6 +167,7 @@ jobs:
         if: always()
         run: |
           failed=""
+          [[ "${{ steps.revisions.outcome }}" =~ ^(success|skipped)$ ]] || failed="$failed reissue-check"
           [[ "${{ steps.nino34.outcome }}" =~ ^(success|skipped)$ ]] || failed="$failed Niño3.4"
           [[ "${{ steps.nino3.outcome }}" =~ ^(success|skipped)$ ]] || failed="$failed Niño3"
           [[ "${{ steps.nino4.outcome }}" =~ ^(success|skipped)$ ]] || failed="$failed Niño4"

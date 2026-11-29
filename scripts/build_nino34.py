@@ -78,27 +78,82 @@ def _ncei_files(ym):
     return _listings[ym]
 
 
-def fetch_ncei(year, weighting, lat_box=LAT, lon_box=LON, stride=1, since=None, base=NCEI):
+def ncei_day(d, fn, weighting, lat_box=LAT, lon_box=LON, stride=1, base=NCEI):
+    """Box mean for one day from NCEI's daily file `fn` (downloaded once per job into NCEI_DIR), or None."""
     import xarray as xr
     os.makedirs(NCEI_DIR, exist_ok=True)
+    path = os.path.join(NCEI_DIR, fn)
+    if not os.path.exists(path):
+        _get(base + f"{d.year}{d.month:02d}/" + fn, path)
+    with xr.open_dataset(path) as ds:
+        sst = ds["sst"].isel(time=0, zlev=0) if "zlev" in ds["sst"].dims else ds["sst"].isel(time=0)
+        lat, lon = ds["lat"].values, ds["lon"].values
+        li = np.where((lat >= lat_box[0]) & (lat <= lat_box[1]))[0]
+        lo = np.where((lon >= lon_box[0]) & (lon <= lon_box[1]))[0]
+        sub = sst.isel(lat=slice(li.min(), li.max() + 1, stride), lon=slice(lo.min(), lo.max() + 1, stride)).load()
+    m = float(sub.weighted(np.cos(np.deg2rad(sub["lat"]))).mean(("lat", "lon")) if weighting == "cos" else sub.mean(("lat", "lon")))
+    return m if np.isfinite(m) else None
+
+
+def fetch_ncei(year, weighting, lat_box=LAT, lon_box=LON, stride=1, since=None, base=NCEI):
     d, end, out = since or date(year, 1, 1), min(date(year, 12, 31), date.today()), {}
     while d <= end:
         fn = _ncei_files(f"{d.year}{d.month:02d}").get(d)
         if fn:
-            path = os.path.join(NCEI_DIR, fn)
-            if not os.path.exists(path):
-                _get(base + f"{d.year}{d.month:02d}/" + fn, path)
-            with xr.open_dataset(path) as ds:
-                sst = ds["sst"].isel(time=0, zlev=0) if "zlev" in ds["sst"].dims else ds["sst"].isel(time=0)
-                lat, lon = ds["lat"].values, ds["lon"].values
-                li = np.where((lat >= lat_box[0]) & (lat <= lat_box[1]))[0]
-                lo = np.where((lon >= lon_box[0]) & (lon <= lon_box[1]))[0]
-                sub = sst.isel(lat=slice(li.min(), li.max() + 1, stride), lon=slice(lo.min(), lo.max() + 1, stride)).load()
-            m = sub.weighted(np.cos(np.deg2rad(sub["lat"]))).mean(("lat", "lon")) if weighting == "cos" else sub.mean(("lat", "lon"))
-            if np.isfinite(float(m)):
-                out[d] = float(m)
+            v = ncei_day(d, fn, weighting, lat_box, lon_box, stride, base)
+            if v is not None:
+                out[d] = v
         d += timedelta(days=1)
     return out
+
+
+# Days NOAA reissued after our refetch window had closed, found by scripts/check_ncei_revisions.py from NCEI's
+# folder listings. Each is refetched from NCEI once per series (and again only if NOAA modifies it again); the
+# values are kept in the same file and laid over the series on every run, so a later PSL refetch, which can
+# still hold the earlier version, never puts the old value back.
+REVISIONS = "data/ncei_revisions.json"
+MAX_REVISED_PER_RUN = 40   # ~1.6 MB per day, shared by every series in the job; the rest follow next run
+
+
+def apply_revisions(daily, key, a):
+    try:
+        with open(REVISIONS) as fh:
+            st = json.load(fh)
+    except (OSError, ValueError):
+        return 0
+    late, applied = st.get("late", {}), st.setdefault("applied", {}).setdefault(key, {})
+    todo = [d for d in sorted(late) if date.fromisoformat(d) in daily and applied.get(d, [None])[0] != late[d]]
+    fetched = 0
+    for ds_ in todo[:MAX_REVISED_PER_RUN]:
+        d = date.fromisoformat(ds_)
+        try:
+            fn = f"oisst-avhrr-v02r01.{d:%Y%m%d}.nc"
+            v = ncei_day(d, fn, a.weighting, tuple(a.lat), tuple(a.lon), a.stride)
+        except Exception as e:
+            print(f"    reissued {d}: not fetched ({e}); next run tries again", flush=True)
+            continue
+        if v is not None:
+            print(f"    reissued {d} (NOAA modified {late[ds_]}): {daily[d]:.4f} -> {v:.4f}", flush=True)
+            applied[ds_] = [late[ds_], round(v, 4)]
+            fetched += 1
+    if len(todo) > MAX_REVISED_PER_RUN:
+        print(f"    {len(todo) - MAX_REVISED_PER_RUN} more reissued day(s) left for the next run", flush=True)
+    n = 0
+    for ds_, (_, v) in applied.items():
+        d = date.fromisoformat(ds_)
+        if d in daily and ds_ in late:
+            daily[d] = v; n += 1
+    if fetched:   # re-read before writing: other series write their own part of this file in the same job
+        try:
+            with open(REVISIONS) as fh:
+                cur = json.load(fh)
+        except (OSError, ValueError):
+            cur = st
+        cur.setdefault("applied", {})[key] = applied
+        with open(REVISIONS + ".part", "w") as fh:
+            json.dump(cur, fh, indent=1, sort_keys=True)
+        os.replace(REVISIONS + ".part", REVISIONS)
+    return n
 
 
 def top_up_from_ncei(year, got, first, a):
@@ -357,6 +412,10 @@ def main():
             del daily[d]
         daily.update(got)
         save_cache(a.cache, daily)   # checkpoint after every year
+    n = apply_revisions(daily, key, a)
+    if n:
+        print(f"    {n} day(s) taken from NOAA's reissued files", flush=True)
+        save_cache(a.cache, daily)
     out = build_json(daily)
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
     with open(a.out, "w") as fh:
