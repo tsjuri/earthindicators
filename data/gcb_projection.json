@@ -1,10 +1,13 @@
 {
- "note": "Entered by hand from the Global Carbon Budget release each November: its projection for the current year, which is not in the yearly dataset. Shown on slow.html until the dataset has that year.",
+ "note": "Entered by hand from the Global Carbon Budget release each November: its headline figures, as quoted in the news (fossil CO2 after subtracting what cement reabsorbs; total = fossil plus land use). The year's figures are projections. Update when the next budget comes out.",
  "year": 2026,
  "pct": -0.4,
  "lo": -1.5,
  "hi": 0.6,
- "headline_gt": 38.2,
  "published": "2026-11-10",
- "source": "https://globalcarbonbudget.org/"
+ "source": "https://globalcarbonbudget.org/",
+ "fossil": 38.2,
+ "fossil_prev": 38.4,
+ "total": 43.3,
+ "total_prev": 42.8
 }

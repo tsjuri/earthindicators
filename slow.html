@@ -42,7 +42,7 @@ h2.sec{font-size:20px;margin:28px 0 6px}
 <div class="cards" id="fossil-cards"></div>
 <div class="box"><h2 id="t3"></h2><div class="wrap"><canvas id="c3"></canvas></div></div>
 <ul id="fossil-read"></ul>
-<p class="sub">Carbon dioxide released each year by burning coal, oil and gas, by cement production (limestone gives off CO₂ when it is heated) and by flaring gas at oil wells, in billions of metric tons of CO₂. The world total includes international shipping and aviation. Not included: CO₂ from deforestation and other land-use change, which adds roughly another tenth. News reports of the Global Carbon Budget usually quote a slightly lower figure: that headline number subtracts the CO₂ that cement and concrete slowly reabsorb from the air over their lifetime, roughly 0.6 billion metric tons a year. This page shows emissions before that subtraction, so both numbers are correct; they measure slightly different things. These are the emissions that drive the rising CO₂ in the air (see the <a href="co2.html">CO₂ page</a>). Data: Global Carbon Project, fossil CO₂ emissions dataset (Andrew and Peters), the data behind the yearly Global Carbon Budget, published on <a href="https://globalcarbonbudget.org/" target="_blank" rel="noopener">globalcarbonbudget.org</a> and Zenodo (the version used is named in the line above the chart).</p>
+<p class="sub">Carbon dioxide released each year by burning coal, oil and gas, by cement production (limestone gives off CO₂ when it is heated) and by flaring gas at oil wells, in billions of metric tons of CO₂. The world total includes international shipping and aviation. The numbers above the chart are the Global Carbon Budget's own, as quoted in the news. The chart splits emissions by source; its totals run about 0.6 billion metric tons higher, because the budget's figure subtracts the CO₂ that cement and concrete slowly reabsorb. The chart leaves out deforestation and other land use, which adds roughly another tenth (included in the "all CO₂" number). These are the emissions that drive the rising CO₂ in the air (see the <a href="co2.html">CO₂ page</a>). Data: Global Carbon Project, fossil CO₂ emissions dataset (Andrew and Peters), the data behind the yearly Global Carbon Budget, published on <a href="https://globalcarbonbudget.org/" target="_blank" rel="noopener">globalcarbonbudget.org</a> and Zenodo (the version used is named in the line above the chart).</p>
 </section>
 
 <section id="sinks-s" class="hide">
@@ -150,21 +150,22 @@ function fossil(t,S){
  const L=Y[Y.length-1],P=Y[Y.length-2],y90=Y.find(r=>r.y===1990),cum=Y.reduce((s,r)=>s+r.t,0),Z=Y.filter(r=>r.y>=1850);
  const peak=Y.reduce((b,r)=>r.t>b.t?r:b,Y[0]),r10=(Math.pow(L.t/Y.find(r=>r.y===L.y-10).t,1/10)-1)*100;
  $('fossil-st').innerHTML=`<b>Data through ${L.y}</b> (version ${S.version||'?'}, <a href="${S.source}" target="_blank" rel="noopener">dataset</a>). The Global Carbon Project publishes once a year, in October or November, with figures up to the year before. New data last arrived here on ${day(S.new_data)}.`;
- cards('fossil-cards',[[L.t.toFixed(1)+' Gt',`CO₂ from fossil fuels and cement in ${L.y} (billion metric tons)`],[pc((L.t-P.t)/P.t*100),`change from ${P.y}`],
-  [pc((L.t-y90.t)/y90.t*100),`change since 1990`],[Math.round(cum).toLocaleString('en-US')+' Gt',`emitted in total since ${Y[0].y}`]]);
+ const since90=[pc((L.t-y90.t)/y90.t*100),`change since 1990`],total=[Math.round(cum).toLocaleString('en-US')+' Gt',`emitted in total since ${Y[0].y}`];
+ cards('fossil-cards',[[L.t.toFixed(1)+' Gt',`CO₂ from fossil fuels and cement in ${L.y} (billion metric tons)`],[pc((L.t-P.t)/P.t*100),`change from ${P.y}`],since90,total]);
+ // the cards and first line use the Global Carbon Budget's headline figures, the ones in the news (data/gcb_projection.json,
+ // entered by hand each November); the chart keeps the detailed dataset, which does not subtract cement's reabsorption
+ get('gcb_projection.json').then(JSON.parse).then(J=>{if(!(J.year>L.y))return;
+  cards('fossil-cards',[[J.fossil.toFixed(1)+' Gt',`CO₂ from fossil fuels and cement in ${J.year}, projected (billion metric tons)`],
+   [pc(J.pct),`change from ${J.year-1} (range ${pc(J.lo)} to ${pc(J.hi)})`],[J.total.toFixed(1)+' Gt',`all CO₂ in ${J.year}, including deforestation, projected`],since90]);
+  const li=$('fossil-read').firstElementChild;
+  if(li)li.innerHTML=`For ${J.year}, the Global Carbon Budget projects ${J.fossil.toFixed(1)} billion metric tons of CO₂ from fossil fuels and cement, ${pc(J.pct)} on ${J.year-1} (${J.fossil_prev.toFixed(1)}; range ${pc(J.lo)} to ${pc(J.hi)}). Adding deforestation and other land use gives ${J.total.toFixed(1)} billion metric tons (${J.year-1}: ${J.total_prev.toFixed(1)}).`;
+ }).catch(()=>{});
  $('t3').textContent=`Fossil CO₂ emissions by source, 1850–${L.y} (billion metric tons of CO₂ a year)`;
  $('fossil-read').innerHTML=[
   `In ${L.y} the world emitted ${L.t.toFixed(1)} billion metric tons of CO₂ from fossil fuels and cement, ${L.t>=P.t?'more than':'less than'} in ${P.y}${peak===L?', a new record':`; the record is ${peak.t.toFixed(1)} billion metric tons in ${peak.y}`}. Over the last ten years emissions ${r10>=0?'grew':'fell'} by about ${Math.abs(r10).toFixed(1)}% a year on average: ${r10>=1?'still rising':r10>=0?'growing slowly, but not yet falling':'falling'}.`,
   `About half of each year's emissions stays in the air; the rest is taken up by the ocean and by plants on land. CO₂ in the air keeps rising as long as emissions continue, and global warming stops only when net CO₂ emissions reach zero.`,
   (()=>{const F=[['coal',L.c],['oil',L.o],['gas',L.g]].sort((a,b)=>b[1]-a[1]),q=v=>(v/L.t*100).toFixed(0)+'%';return `By source in ${L.y}: ${F[0][0]} ${q(F[0][1])}, ${F[1][0]} ${q(F[1][1])}, ${F[2][0]} ${q(F[2][1])}; cement, flaring and other sources make up the rest.`})()
  ].map(x=>`<li>${x}</li>`).join('');
- // the Global Carbon Budget's projection for the current year (data/gcb_projection.json, entered by hand each November),
- // applied as a percentage to this page's total (which does not subtract cement's reabsorption)
- get('gcb_projection.json').then(JSON.parse).then(J=>{if(J.year!==L.y+1)return;
-  const est=L.t*(1+J.pct/100);
-  const c=$('fossil-cards');c.insertAdjacentHTML('beforeend',`<div class="card"><div class="v">${pc(J.pct)}</div><div class="l">projected for ${J.year} (range ${pc(J.lo)} to ${pc(J.hi)})</div></div>`);
-  $('fossil-read').insertAdjacentHTML('beforeend',`<li>For ${J.year}, the Global Carbon Budget projects a change of ${pc(J.pct)} (range ${pc(J.lo)} to ${pc(J.hi)}), to about ${est.toFixed(1)} billion metric tons on this page's measure. A projection from data for part of the year; the measured figure follows in next year's release.</li>`);
- }).catch(()=>{});
  $('fossil-s').classList.remove('hide');
  const ds=[['Coal','c','#55524c'],['Oil','o','#9a7650'],['Gas','g','#4f81b0'],['Cement','m','#b9ad9c'],['Flaring and other','f','#d0a43a']].map(([l,k,c],i)=>({label:l,data:Z.map(r=>r[k]),backgroundColor:c,borderColor:c,borderWidth:0,pointRadius:0,fill:i?'-1':'origin'}));
  // a stacked area, not 175 thin bars: bars that narrow leave hairline gaps that show as bands

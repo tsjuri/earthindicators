@@ -209,10 +209,12 @@ const LOAD={
  amoc:()=>get('amoc_rapid_monthly.csv').then(t=>{const M=t.trim().split(/\r?\n/).slice(1).map(l=>l.split(',')).map(p=>({m:p[0],v:+p[1]}));
   const L=M[M.length-1],dt=`${ML[+L.m.slice(5,7)-1]} ${L.m.slice(0,4)}`,a12=mean(M.slice(-12).map(r=>r.v)),all=mean(M.map(r=>r.v));
   return{src:'RAPID 26°N array',vd:`Atlantic overturning averaged ${a12.toFixed(1)} Sv over the 12 months to ${dt}`,a12:a12.toFixed(1)+' Sv',mean:all.toFixed(1)+' Sv',y0:M[0].m.slice(0,4),date:dt,through:dt,spark:yearly(M.map(r=>({y:+r.m.slice(0,4),v:r.v})),10)}}),
- fossil:()=>get('fossil_co2_global.csv').then(t=>{const Y=t.trim().split(/\r?\n/).slice(1).map(l=>l.split(',')).map(p=>({y:p[0],t:+p[1]/1000}));
-  const L=Y[Y.length-1],P=Y[Y.length-2],ch=(L.t-P.t)/P.t*100;
-  return{src:'Global Carbon Project',vd:`Fossil CO₂ emissions ${ch>=0?'rose':'fell'} ${Math.abs(ch).toFixed(1)}% in ${L.y}`,now:L.t.toFixed(1)+' billion metric tons',ch:(ch>=0?'+':'−')+Math.abs(ch).toFixed(1)+'%',date:L.y,through:L.y,
-   spark:Y.filter(r=>+r.y>=1950).map(r=>({x:+r.y,y:r.t}))}}),
+ fossil:()=>Promise.all([get('fossil_co2_global.csv'),get('gcb_projection.json').then(JSON.parse).catch(()=>null)]).then(([t,J])=>{const Y=t.trim().split(/\r?\n/).slice(1).map(l=>l.split(',')).map(p=>({y:p[0],t:+p[1]/1000}));
+  const L=Y[Y.length-1],P=Y[Y.length-2],sp=Y.filter(r=>+r.y>=1950).map(r=>({x:+r.y,y:r.t})),pc=x=>(x>=0?'+':'−')+Math.abs(x).toFixed(1)+'%';
+  // the Global Carbon Budget's own headline figure (data/gcb_projection.json), the one in the news, once it is newer than the dataset
+  if(J&&J.year>+L.y)return{src:'Global Carbon Budget',vd:`Fossil CO₂ emissions projected to ${J.pct>=0?'rise':'fall'} ${Math.abs(J.pct).toFixed(1)}% in ${J.year}`,now:J.fossil.toFixed(1)+' billion metric tons',ch:pc(J.pct),date:J.year,through:`${J.year} (projection)`,spark:sp};
+  const ch=(L.t-P.t)/P.t*100;
+  return{src:'Global Carbon Project',vd:`Fossil CO₂ emissions ${ch>=0?'rose':'fell'} ${Math.abs(ch).toFixed(1)}% in ${L.y}`,now:L.t.toFixed(1)+' billion metric tons',ch:pc(ch),date:L.y,through:L.y,spark:sp}}),
  ph:()=>get('hot_surface_ph.csv').then(t=>{const D=t.trim().split(/\r?\n/).slice(1).map(l=>l.split(',')).filter(p=>p[1]!=='').map(p=>{const [y,m]=p[0].split('-').map(Number);return{x:y+(m-.5)/12,y:+p[1],d:p[0]}});
   const b=slope(D),L=D[D.length-1],dpH=b*(L.x-D[0].x),dt=`${ML[+L.d.slice(5,7)-1]} ${L.d.slice(0,4)}`;
   return{src:'Hawaii Ocean Time-series',vd:`Surface pH near Hawaiʻi falling about ${Math.abs(b*10).toFixed(3)} per decade`,dec:'−'+Math.abs(b*10).toFixed(3),since:Math.floor(D[0].x),hplus:'+'+((Math.pow(10,-dpH)-1)*100).toFixed(0)+'%',date:dt,through:dt,spark:yearly(D.map(p=>({y:Math.floor(p.x),v:p.y})),4)}}),
