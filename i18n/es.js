@@ -3715,4 +3715,7 @@ window.EI_DICT = {
 "Time span:": "Lapso:",
 "When:": "Cuándo:",
 "{0} was a spike caused by a very strong El Niño. Starting a trend line at a spike makes the next few years look flat.": "{0} fue un pico causado por un El Niño muy fuerte. Empezar una línea de tendencia en un pico hace que los años siguientes parezcan planos.",
+"Greenhouse gas emissions {0}–{1} ({2}: first estimate), the paths still open (UNEP {3}, from {4}) and the paths missed (grey; IPCC from {5}) (billion metric tons of CO₂-equivalent a year)": "Emisiones de gases de efecto invernadero {0}–{1} ({2}: primera estimación), los caminos todavía abiertos (PNUMA {3}, desde {4}) y los caminos perdidos (gris; IPCC desde {5}) (miles de millones de toneladas de CO₂ equivalente al año)",
+"projected for {0} (range {1}% to {2}%)": "previsto para {0} (rango de {1}% a {2}%)",
+"For {0}, the Global Carbon Budget projects a change of {1}% (range {2}% to {3}%), to about {4} billion metric tons on this page's measure. A projection from data for part of the year; the measured figure follows in next year's release.": "Para {0}, el Global Carbon Budget prevé un cambio de {1}% (rango de {2}% a {3}%), hasta unos {4} miles de millones de toneladas según la medida de esta página. Es una proyección con datos de parte del año; la cifra medida llegará en la edición del próximo año.",
 };

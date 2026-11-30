@@ -158,6 +158,13 @@ function fossil(t,S){
   `About half of each year's emissions stays in the air; the rest is taken up by the ocean and by plants on land. CO₂ in the air keeps rising as long as emissions continue, and global warming stops only when net CO₂ emissions reach zero.`,
   (()=>{const F=[['coal',L.c],['oil',L.o],['gas',L.g]].sort((a,b)=>b[1]-a[1]),q=v=>(v/L.t*100).toFixed(0)+'%';return `By source in ${L.y}: ${F[0][0]} ${q(F[0][1])}, ${F[1][0]} ${q(F[1][1])}, ${F[2][0]} ${q(F[2][1])}; cement, flaring and other sources make up the rest.`})()
  ].map(x=>`<li>${x}</li>`).join('');
+ // the Global Carbon Budget's projection for the current year (data/gcb_projection.json, entered by hand each November),
+ // applied as a percentage to this page's total (which does not subtract cement's reabsorption)
+ get('gcb_projection.json').then(JSON.parse).then(J=>{if(J.year!==L.y+1)return;
+  const est=L.t*(1+J.pct/100);
+  const c=$('fossil-cards');c.insertAdjacentHTML('beforeend',`<div class="card"><div class="v">${pc(J.pct)}</div><div class="l">projected for ${J.year} (range ${pc(J.lo)} to ${pc(J.hi)})</div></div>`);
+  $('fossil-read').insertAdjacentHTML('beforeend',`<li>For ${J.year}, the Global Carbon Budget projects a change of ${pc(J.pct)} (range ${pc(J.lo)} to ${pc(J.hi)}), to about ${est.toFixed(1)} billion metric tons on this page's measure. A projection from data for part of the year; the measured figure follows in next year's release.</li>`);
+ }).catch(()=>{});
  $('fossil-s').classList.remove('hide');
  const ds=[['Coal','c','#55524c'],['Oil','o','#9a7650'],['Gas','g','#4f81b0'],['Cement','m','#b9ad9c'],['Flaring and other','f','#d0a43a']].map(([l,k,c],i)=>({label:l,data:Z.map(r=>r[k]),backgroundColor:c,borderColor:c,borderWidth:0,pointRadius:0,fill:i?'-1':'origin'}));
  // a stacked area, not 175 thin bars: bars that narrow leave hairline gaps that show as bands

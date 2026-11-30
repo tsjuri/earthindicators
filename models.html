@@ -479,7 +479,7 @@ function ghgPaths(D,W){
  cards('gp-cards',[[f1(at(L))+' Gt',`greenhouse gases emitted in ${L} (CO₂-equivalent)`],[(ch>=0?'+':'−')+Math.abs(ch).toFixed(0)+'%',`change since ${P.base}, instead of ${Math.abs(ch15).toFixed(0)}% down on the IPCC's 1.5 °C path (missed)`],
   ...(ok2?[[f1(u2(2030))+' Gt',`needed by 2030 for below 2 °C (UNEP 2026: ${Math.abs(U2_30[1])}% below 2025)`]]:[[f1(p2)+' Gt',`where ${L} should have been on the IPCC's 2 °C path`]]),
   ...(okR?[[f1(r15(2030))+' Gt',`needed by 2030 to bring warming back to 1.5 °C after overshooting it (${Math.abs(R30[1])}% below 2025)`]]:[])]);
- $('t8').textContent=`Greenhouse gas emissions ${Y[0]}–${L}, the paths still open (UNEP 2026, from 2025) and the paths missed (grey; IPCC from ${P.base}) (billion metric tons of CO₂-equivalent a year)`;
+ $('t8').textContent=`Greenhouse gas emissions ${Y[0]}–${L}`+(EST?` (${EST.x}: first estimate)`:'')+`, the paths still open (UNEP 2026, from 2025) and the paths missed (grey; IPCC from ${P.base}) (billion metric tons of CO₂-equivalent a year)`;
  const cut30=S25-u2(2030),yrs=2030-S0y;
  list('gp-read',[
   `In ${L} the world emitted ${f1(at(L))} billion metric tons of greenhouse gases (CO₂-equivalent), ${ch>=0?'more':'less'} than in ${P.base} (${f1(b)}). On the IPCC's paths from ${P.base} (grey dashed lines, now missed) it would have been about ${f1(p15)} by now for 1.5 °C and about ${f1(p2)} for 2 °C.`+(EST?` The first figures for ${EST.x} (EDGAR, September 2026) show another rise, of about ${Math.abs(WC.pct).toFixed(1)}% (open circle: about ${f1(EST.y)}).`:''),

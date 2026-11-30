@@ -1,0 +1,10 @@
+{
+ "note": "Entered by hand from the Global Carbon Budget release each November: its projection for the current year, which is not in the yearly dataset. Shown on slow.html until the dataset has that year.",
+ "year": 2026,
+ "pct": -0.4,
+ "lo": -1.5,
+ "hi": 0.6,
+ "headline_gt": 38.2,
+ "published": "2026-11-10",
+ "source": "https://globalcarbonbudget.org/"
+}

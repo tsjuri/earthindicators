@@ -35,6 +35,7 @@ Each page shows one of Earth's vital signs, updated automatically from the agenc
 - Plain HTML, CSS and JavaScript. No build step; GitHub Pages serves the files as they are.
 - GitHub Actions workflows (`.github/workflows/`) download fresh data from each agency on a schedule and commit it to `data/`.
 - `indicators.js` calculates every live number shown outside the charts, so the front page, the claims page and the "In short" boxes always agree.
+- One value is entered by hand once a year: `data/gcb_projection.json`, the Global Carbon Budget's projection of fossil CO₂ emissions for the current year (published each November, not in its dataset). The slow signals page shows it until the dataset has that year; update it when the new budget comes out.
 
 ## Translations
 
