@@ -49,7 +49,7 @@ GitHub runs scheduled workflows only when it has room: in November 2026 it skipp
 Each job is a POST to `https://api.github.com/repos/tsjuri/earthindicators/actions/workflows/<file>/dispatches` with the headers `Authorization: Bearer <token>`, `Accept: application/vnd.github+json`, `X-GitHub-Api-Version: 2022-11-28` and `Content-Type: application/json`; a good call returns 204.
 
 To renew:
-- **The token** (fine-grained, only this repository, Actions: read and write) **expires on 30 January 2027**. Paste the new one into both cron-job.org jobs. When it has expired, the calls fail quietly and only the GitHub schedules remain.
+- **The token** (fine-grained, only this repository, Actions: read and write) **does not expire** (chosen December 2026: it can only start, rerun or cancel workflows here, not change code or data). If it is ever deleted or leaked, make a new one and paste it into both cron-job.org jobs; without it, the calls fail quietly and only the GitHub schedules remain.
 - **API version `2022-11-28`** is retired on **10 March 2028** (GitHub's `Sunset` header). Before then, change the `X-GitHub-Api-Version` header in both jobs to the current version.
 
 ## Translations
