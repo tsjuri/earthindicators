@@ -16,19 +16,19 @@
   "latest": "2026-11-28"
  },
  "nino12_daily_sst.csv": {
-  "built": "2026-12-01T15:08:37Z",
+  "built": "2026-12-01T21:09:45Z",
   "latest": "2026-11-28"
  },
  "nino34_daily_sst.csv": {
-  "built": "2026-12-01T15:08:07Z",
+  "built": "2026-12-01T21:09:05Z",
   "latest": "2026-11-28"
  },
  "nino3_daily_sst.csv": {
-  "built": "2026-12-01T15:08:17Z",
+  "built": "2026-12-01T21:09:19Z",
   "latest": "2026-11-28"
  },
  "nino4_daily_sst.csv": {
-  "built": "2026-12-01T15:08:27Z",
+  "built": "2026-12-01T21:09:33Z",
   "latest": "2026-11-28"
  },
  "npac_daily_sst.csv": {
@@ -40,7 +40,7 @@
   "latest": "2026-11-28"
  },
  "world_daily_sst.csv": {
-  "built": "2026-12-01T15:08:48Z",
+  "built": "2026-12-01T21:10:02Z",
   "latest": "2026-11-28"
  }
 }
