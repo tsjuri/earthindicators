@@ -37,6 +37,21 @@ Each page shows one of Earth's vital signs, updated automatically from the agenc
 - `indicators.js` calculates every live number shown outside the charts, so the front page, the claims page and the "In short" boxes always agree.
 - One value is entered by hand once a year: `data/gcb_projection.json`, the Global Carbon Budget's projection of fossil CO₂ emissions for the current year (published each November, not in its dataset). The slow signals page shows it until the dataset has that year; update it when the new budget comes out.
 
+### Timed runs from outside (cron-job.org)
+
+GitHub runs scheduled workflows only when it has room: in November 2026 it skipped about 90% of the hourly air-temperature runs and started the twice-daily sea-surface runs hours late or not at all. So the two that matter most are also started from outside, by cron-job.org, which calls GitHub's API at fixed times (UTC); runs started that way begin right away. The workflows' own schedules stay as a backup.
+
+| Workflow | Times (UTC) | Request body |
+|---|---|---|
+| `update-era5.yml` (global air temperature) | 3:23, 12:23, 15:23, 18:23 | `{"ref":"main","inputs":{"check":"yes"}}` (stop early if Copernicus has nothing new) |
+| `update-oisst.yml` (sea-surface temperature) | 9:07, 21:07 | `{"ref":"main"}` |
+
+Each job is a POST to `https://api.github.com/repos/tsjuri/earthindicators/actions/workflows/<file>/dispatches` with the headers `Authorization: Bearer <token>`, `Accept: application/vnd.github+json`, `X-GitHub-Api-Version: 2022-11-28` and `Content-Type: application/json`; a good call returns 204.
+
+To renew:
+- **The token** (fine-grained, only this repository, Actions: read and write) **expires on 30 January 2027**, around the same time as the token that gives Claude access, so renew both together. Paste the new one into both cron-job.org jobs. When it has expired, the calls fail quietly and only the GitHub schedules remain.
+- **API version `2022-11-28`** is retired on **10 March 2028** (GitHub's `Sunset` header). Before then, change the `X-GitHub-Api-Version` header in both jobs to the current version.
+
 ## Translations
 
 Pages are written in English. `i18n.js` swaps the text for another language in the browser, using a dictionary per language (`i18n/nl.js`, `i18n/es.js`, `i18n/fr.js`): every paragraph, heading, button, chart label and tooltip is looked up whole, with numbers, dates and month names as placeholders, so a translation keeps working when the numbers change. Numbers get the local decimal sign (comma in Dutch and French, point in Spanish). Anything without a translation stays English; open a page with `?lang=nl&i18n=missing` and check `EI_MISSING` in the browser console for what is still missing. The language follows the browser's language setting (a Dutch browser gets Dutch, a Spanish one Spanish, a French one French) until the reader picks one with the language menu in the header or opens a link with `?lang=nl`, `?lang=es`, `?lang=fr` or `?lang=en`; that choice is remembered. Dutch, Spanish (neutral Latin American) and French (standard French) cover every page.
