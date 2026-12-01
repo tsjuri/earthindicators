@@ -22,7 +22,7 @@ from datetime import date
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_nino34 import _load, refused, BUSY_FLAG   # same retry and back-off handling as the daily series
+from build_nino34 import _load, refused, BUSY_FLAG, NCEI_DIR, _ncei_files, download_day   # same retry handling and daily files as the series
 
 BASE = "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/"
 STRIDE = 4
@@ -170,7 +170,62 @@ def monthly():
             write(f"past_{k + 1:02d}.json", {"alo": ALO, "grid": grid, "base": "1991-2020", "maps": maps})
 
 
+def newest_daily_file():
+    """(day, path) of NOAA's newest daily file (S3 first, then NCEI; see build_nino34), or None.
+    PSL's yearly files add each day later, so the daily map takes its newest day from here."""
+    from datetime import timedelta
+    for back in range(1, 7):
+        d = date.today() - timedelta(days=back)
+        try:
+            fn = _ncei_files(f"{d.year}{d.month:02d}").get(d)
+            if fn:
+                os.makedirs(NCEI_DIR, exist_ok=True)
+                path = os.path.join(NCEI_DIR, fn)
+                if not os.path.exists(path):
+                    download_day(d, fn, path)
+                return str(d), path
+        except Exception as e:
+            note(f"daily file for {d} not available: {e}")
+            return None
+    return None
+
+
+def daily_from_file(d, path):
+    """the daily map from one of NOAA's daily files (same 0.25 degree grid as PSL's, with sea ice in it)"""
+    import xarray as xr
+    with xr.open_dataset(path) as ds:
+        one = ds.isel(time=0, zlev=0) if "zlev" in ds.dims else ds.isel(time=0)
+        sst = one["sst"].isel(lat=slice(0, None, STRIDE), lon=slice(0, None, STRIDE))
+        grid = grid_of(sst)
+        if stored("day.json", "date", grid) == d:
+            print("daily map up to date:", d)
+            return True
+        raw = sst.values.astype(float)
+        ice = one["ice"].isel(lat=slice(0, None, STRIDE), lon=slice(0, None, STRIDE)).values.astype(float) if "ice" in one else np.zeros_like(raw)
+        if np.nanmax(ice, initial=0) > 1.5:   # the daily files give sea ice in percent, PSL's in fractions
+            ice = ice / 100
+    check(d, raw)
+    ltm = sub(open_ds("sst.day.mean.ltm.1991-2020.nc", decode_times=False), "sst")
+    if ltm.sizes["time"] != 365 or grid_of(ltm) != grid:
+        sys.exit("unexpected daily normals file")
+    mo, dy = int(d[5:7]), int(d[8:10])
+    doy = date(2001, mo, min(dy, 28) if mo == 2 else dy).timetuple().tm_yday   # 29 February uses 28 February
+    an, tp = enc(raw, get(ltm, doy - 1), np.nan_to_num(ice, nan=0.0))
+    write("day.json", {"date": d, "alo": ALO, "grid": grid, "base": "1991-2020", "anom": an, "temp": tp})
+    print("daily map from NOAA's daily file:", d)
+    return True
+
+
 def daily():
+    f = newest_daily_file()
+    if f:
+        try:
+            if daily_from_file(*f):
+                return
+        except SystemExit:
+            raise
+        except Exception as e:
+            note(f"daily map from NOAA's daily file failed ({e}); trying PSL")
     y = date.today().year
     for yr in (y, y - 1):     # early January: this year's file may not exist yet or still be empty
         try:
@@ -208,8 +263,8 @@ def daily():
 
 
 if __name__ == "__main__":
-    # the maps need PSL's own normals, so there is no NCEI fallback; when PSL already refused the series earlier
-    # in this run, keep the maps as they are instead of spending minutes on retries
+    # the maps need PSL's own normals (and PSL's monthly means); when PSL already refused the series earlier in this
+    # run, keep the maps as they are instead of spending minutes on retries
     if os.path.exists(BUSY_FLAG):
         note("NOAA PSL is refusing or down in this run; maps kept as they are")
         sys.exit(0)

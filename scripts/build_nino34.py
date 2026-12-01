@@ -36,7 +36,10 @@ def refused(e):
 # the series that failed. Scheduled runs are 12 hours apart, so they never skip.
 STATE = "data/sst_fetch_state.json"
 
-# Fallback source: one global file per day (~1.6 MB), "_preliminary" in the name until the final version replaces it.
+# Daily files: one global file per day (~1.6 MB), "_preliminary" in the name until the final version replaces it.
+# NOAA puts the same files on Amazon S3 (NOAA Open Data; NCEI is moving its data to the cloud), new days at about
+# 08:30 UTC two days later. S3 is tried first (fast, no rate limits), NCEI's own server second.
+S3 = "https://noaa-cdr-sea-surface-temp-optimum-interpolation-pds.s3.amazonaws.com/data/v2.1/avhrr/"
 NCEI = "https://www.ncei.noaa.gov/data/sea-surface-temperature-optimum-interpolation/v2.1/access/avhrr/"
 NCEI_DIR = os.path.join(os.environ.get("RUNNER_TEMP", "/tmp"), "ncei_oisst")   # shared by every series in a run
 _listings = {}
@@ -60,31 +63,61 @@ def _get(url, path=None):
             return data
         except Exception as e:
             wait = 60 * 2 ** attempt if refused(e) else 8 * (attempt + 1)
-            print(f"  NCEI {url.rsplit('/', 1)[-1] or url}: {e}; retry {attempt+1} in {wait} s", flush=True)
+            print(f"  {'S3' if url.startswith(S3.split('/data/')[0]) else 'NCEI'} {url.rsplit('/', 1)[-1] or url}: {e}; retry {attempt+1} in {wait} s", flush=True)
             time.sleep(wait)
-    raise RuntimeError(f"NCEI download failed: {url}")
+    raise RuntimeError(f"download failed: {url}")
+
+
+def _pick(names):
+    """{date: file name}, the final file where there is one, else the preliminary one."""
+    files = {}
+    for fn, d, pre in names:
+        day = date(int(d[:4]), int(d[4:6]), int(d[6:]))
+        if day not in files or not pre:
+            files[day] = fn
+    return files
 
 
 def _ncei_files(ym):
-    """{date: file name} for one month folder, the final file where there is one, else the preliminary one."""
+    """{date: file name} for one month folder, from S3's listing, or NCEI's if S3 can't be read."""
     if ym not in _listings:
-        html = _get(NCEI + ym + "/").decode("utf-8", "replace")
-        files = {}
-        for fn, d, pre in re.findall(r'href="(oisst-avhrr-v02r01\.(\d{8})(_preliminary)?\.nc)"', html):
-            day = date(int(d[:4]), int(d[4:6]), int(d[6:]))
-            if day not in files or not pre:
-                files[day] = fn
-        _listings[ym] = files
-    return _listings[ym]
+        pat = r'(oisst-avhrr-v02r01\.(\d{8})(_preliminary)?\.nc)'
+        try:
+            xml = _get(S3.split("/data/")[0] + f"/?list-type=2&prefix=data/v2.1/avhrr/{ym}/").decode("utf-8", "replace")
+            files = _pick(re.findall(r'<Key>data/v2\.1/avhrr/\d{6}/' + pat + '</Key>', xml))
+            if not files and ym <= date.today().strftime("%Y%m"):
+                raise RuntimeError("empty S3 listing")
+            _listings[ym] = (files, S3)
+        except Exception as e:
+            print(f"  S3 listing {ym} not usable ({str(e)[:120]}); using NCEI", flush=True)
+            html = _get(NCEI + ym + "/").decode("utf-8", "replace")
+            _listings[ym] = (_pick(re.findall(r'href="' + pat + '"', html)), NCEI)
+    return _listings[ym][0]
 
 
-def ncei_day(d, fn, weighting, lat_box=LAT, lon_box=LON, stride=1, base=NCEI):
-    """Box mean for one day from NCEI's daily file `fn` (downloaded once per job into NCEI_DIR), or None."""
+def download_day(d, fn, path):
+    """NOAA's daily file for day d into path: from the source that listed it (S3 first), else the other one."""
+    ym = f"{d.year}{d.month:02d}"
+    first = _listings.get(ym, (None, S3))[1]
+    for i, base in enumerate([first] + [b for b in (S3, NCEI) if b != first]):
+        try:
+            return _get(base + ym + "/" + fn, path)
+        except Exception as e:
+            if i:
+                raise
+            print(f"  {fn} from {'S3' if base == S3 else 'NCEI'} failed ({str(e)[:120]}); trying the other source", flush=True)
+
+
+def ncei_day(d, fn, weighting, lat_box=LAT, lon_box=LON, stride=1, base=None):
+    """Box mean for one day from NOAA's daily file `fn` (downloaded once per job into NCEI_DIR), or None."""
     import xarray as xr
     os.makedirs(NCEI_DIR, exist_ok=True)
     path = os.path.join(NCEI_DIR, fn)
     if not os.path.exists(path):
-        _get(base + f"{d.year}{d.month:02d}/" + fn, path)
+        if base:
+            _get(base + f"{d.year}{d.month:02d}/" + fn, path)
+        else:
+            download_day(d, fn, path)
     with xr.open_dataset(path) as ds:
         sst = ds["sst"].isel(time=0, zlev=0) if "zlev" in ds["sst"].dims else ds["sst"].isel(time=0)
         lat, lon = ds["lat"].values, ds["lon"].values
@@ -95,7 +128,7 @@ def ncei_day(d, fn, weighting, lat_box=LAT, lon_box=LON, stride=1, base=NCEI):
     return m if np.isfinite(m) else None
 
 
-def fetch_ncei(year, weighting, lat_box=LAT, lon_box=LON, stride=1, since=None, base=NCEI):
+def fetch_ncei(year, weighting, lat_box=LAT, lon_box=LON, stride=1, since=None, base=None):
     d, end, out = since or date(year, 1, 1), min(date(year, 12, 31), date.today()), {}
     while d <= end:
         fn = _ncei_files(f"{d.year}{d.month:02d}").get(d)
