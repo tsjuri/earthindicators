@@ -7,7 +7,13 @@ on:
                                    # gives no time; a new day seems to be there by about 12:00 UTC two days later,
                                    # so: 12:23, two backups (15:23, 18:23) and 3:23 for a late posting. Odd minute,
                                    # because runs on the hour are delayed most.
-  workflow_dispatch:           # lets you run it manually from the Actions tab
+  # Also started from outside by cron-job.org at the same times (GitHub delays or drops many scheduled runs);
+  # that call sends check=yes, so it stops early when Copernicus has nothing new, like a scheduled run.
+  workflow_dispatch:           # run by hand from the Actions tab: builds at once
+    inputs:
+      check:
+        description: "yes = stop early if Copernicus has nothing new (used by the timed calls)"
+        default: "no"
 
 permissions:
   contents: write
@@ -31,7 +37,7 @@ jobs:
         run: |
           URL=https://sites.ecmwf.int/data/climatepulse/data/series/era5_daily_series_2t_global.csv
           if curl -sf --max-time 60 -r -300 "$URL" | tail -c 300 > /tmp/tail.txt && [ -s /tmp/tail.txt ]; then
-            if [ "${{ github.event_name }}" = "schedule" ] && cmp -s /tmp/tail.txt data/era5_live_tail.txt; then
+            if { [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.check }}" = "yes" ]; } && cmp -s /tmp/tail.txt data/era5_live_tail.txt; then
               echo "No change at Copernicus; nothing to do."; echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
             fi
             tail -n 2 /tmp/tail.txt
