@@ -2,8 +2,9 @@ name: Update global air temperature data
 
 on:
   schedule:
-    - cron: "23 * * * *"       # hourly: Copernicus adds a day at no fixed time, and GitHub often starts
-                               # scheduled runs hours late; odd minute, because runs on the hour are delayed most
+    - cron: "23 3,9,15,21 * * *"   # 4 times a day. Hourly was tried, but GitHub skipped about 90% of those runs
+                                   # (only 17 of 168 in a week), while it runs our daily jobs reliably. Odd minute,
+                                   # because runs on the hour are delayed most. Copernicus adds a day at no fixed time.
   workflow_dispatch:           # lets you run it manually from the Actions tab
 
 permissions:
