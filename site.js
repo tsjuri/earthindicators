@@ -389,6 +389,9 @@ window.eiCopy = function (btn, text, label) {
   // events on the claims page: which answers are opened, copied, and reached through a shared link
   const gcEvent = (path, title) => gcReady.then(() => window.goatcounter && window.goatcounter.count &&
     window.goatcounter.count({ path, title, event: true }));
+  // the language the page is read in (not the browser's language): one event per page view
+  if (!EMBED) { const L = window.EI_LANG || 'en';
+    gcEvent('lang/' + L, 'Language: ' + ({ en: 'English', nl: 'Nederlands', fr: 'Français', es: 'Español' }[L] || L)); }
   if (EMBED) gcEvent('embed/' + here.replace('.html', '') + '-' + EMBED, document.referrer ? new URL(document.referrer).hostname : 'embed');
   if (here === 'claims.html') {
     const title = id => { const h = document.querySelector('#' + CSS.escape(id) + ' summary'); return h ? h.textContent.trim() : id; };
