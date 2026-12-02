@@ -62,6 +62,8 @@ def _get(url, path=None):
                 os.replace(path + ".part", path)
             return data
         except Exception as e:
+            if getattr(e, "code", None) == 404:   # not there (e.g. next month's folder): no point retrying
+                raise
             wait = 60 * 2 ** attempt if refused(e) else 8 * (attempt + 1)
             print(f"  {'S3' if url.startswith(S3.split('/data/')[0]) else 'NCEI'} {url.rsplit('/', 1)[-1] or url}: {e}; retry {attempt+1} in {wait} s", flush=True)
             time.sleep(wait)
@@ -258,6 +260,8 @@ def _load(piece):
         try:
             return piece.load()
         except Exception as e:
+            if getattr(e, "code", None) == 404:   # not there (e.g. next month's folder): no point retrying
+                raise
             wait = 60 * 2 ** attempt if refused(e) else 8 * (attempt + 1)
             print(f"    chunk failed ({e}); retry {attempt+1} in {wait} s", flush=True)
             time.sleep(wait)

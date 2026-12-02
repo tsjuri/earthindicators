@@ -38,7 +38,7 @@ def get(url, tries=4):
             with urllib.request.urlopen(req, timeout=60) as r:
                 return r.read().decode("utf-8", "replace")
         except Exception as e:
-            if k == tries - 1:
+            if k == tries - 1 or getattr(e, "code", None) == 404:   # 404: the folder doesn't exist (yet); no point retrying
                 raise
             print(f"  {url.rsplit('/', 2)[-2]}: {e}; retry in {10 * (k + 1)} s", flush=True)
             time.sleep(10 * (k + 1))
@@ -88,7 +88,10 @@ def main():
         try:
             files = parse_month(get(NCEI + ym + "/"))
         except Exception as e:
-            print(f"::warning::NCEI listing {ym} not read ({e}); keeping what was found before", flush=True)
+            if getattr(e, "code", None) == 404 and (y, m) == (today.year, today.month):
+                print(f"  {ym}: no folder yet (normal in a month's first days)", flush=True)
+            else:
+                print(f"::warning::NCEI listing {ym} not read ({e}); keeping what was found before", flush=True)
             continue
         read += 1
         if not files:
