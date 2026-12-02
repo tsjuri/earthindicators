@@ -3757,4 +3757,5 @@ window.EI_DICT = {
 "Code: build_ostia_nino34.py": "Código: build_ostia_nino34.py",
 "Data: era5_sst_world_day.json": "Datos: era5_sst_world_day.json",
 "Data: ostia_nino34_daily.csv": "Datos: ostia_nino34_daily.csv",
+"Data through {0} {1} · NOAA OISST": "Datos hasta {0} de {1} · NOAA OISST",
 };

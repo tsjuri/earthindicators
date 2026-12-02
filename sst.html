@@ -196,10 +196,10 @@ load('world').catch(()=>{if(curSrc==='era5'){curSrc='oisst';return load('world')
  const maps={},src={day:'data/sst_map/day.json',month:'data/sst_map/month.json'};
  let when='day',kind='temp',ch=null;
  const label=(w,D)=>w==='day'?`${+D.date.slice(8)} ${ML[+D.date.slice(5,7)-1]} ${D.date.slice(0,4)}, preliminary`:`${ML[+D.month.slice(5)-1]} ${D.month.slice(0,4)}`;
- const get=w=>maps[w]?Promise.resolve(maps[w]):SSTMap.json(src[w]).then(D=>maps[w]=SSTMap.makeMap(D.grid,D,label(w,D)));
+ const get=w=>maps[w]?Promise.resolve(maps[w]):SSTMap.json(src[w]).then(D=>{const M=SSTMap.makeMap(D.grid,D,label(w,D));M.raw={date:D.date,month:D.month};return maps[w]=M});
  const show=()=>get(when).then(M=>{
   if(!ch){$('smapsec').classList.remove('hide');ch=SSTMap.chart('cMap',{boxes:[SSTMap.NINO34],readout:t=>$('rMap').textContent=t});SSTMap.link([ch],'#sview .nb',VIEWS,'globe')}
-  ch.$set(M,kind);$('tMap').textContent=`${kind==='temp'?'Sea-surface temperature (°C)':'Sea-surface temperature compared with normal (°C vs 1991–2020)'}, ${M.label}`});
+  ch.$set(M,kind);const MS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],D=maps[when].raw;$('smap').dataset.through=(when==='day'?`${MS[+D.date.slice(5,7)-1]} ${+D.date.slice(8)}, ${D.date.slice(0,4)}`:`${ML[+D.month.slice(5)-1]} ${D.month.slice(0,4)}`)+' · NOAA OISST';$('tMap').textContent=`${kind==='temp'?'Sea-surface temperature (°C)':'Sea-surface temperature compared with normal (°C vs 1991–2020)'}, ${M.label}`});
  const seg=(id,attr,set)=>document.querySelectorAll(`#${id} .nb`).forEach(b=>b.onclick=()=>{document.querySelectorAll(`#${id} .nb`).forEach(x=>x.classList.toggle('on',x===b));set(b.dataset[attr]);show().catch(e=>console.warn('SST map',e))});
  seg('swhen','w',v=>when=v);seg('skind','k',v=>kind=v);
 
