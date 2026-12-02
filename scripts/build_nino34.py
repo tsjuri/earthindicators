@@ -85,12 +85,19 @@ def _ncei_files(ym):
         try:
             xml = _get(S3.split("/data/")[0] + f"/?list-type=2&prefix=data/v2.1/avhrr/{ym}/").decode("utf-8", "replace")
             files = _pick(re.findall(r'<Key>data/v2\.1/avhrr/\d{6}/' + pat + '</Key>', xml))
-            if not files and ym <= date.today().strftime("%Y%m"):
+            # an empty folder is normal for the current month in its first days (nothing posted yet); for an older
+            # month it would mean S3 is missing files, so ask NCEI instead
+            if not files and ym < date.today().strftime("%Y%m"):
                 raise RuntimeError("empty S3 listing")
             _listings[ym] = (files, S3)
         except Exception as e:
             print(f"  S3 listing {ym} not usable ({str(e)[:120]}); using NCEI", flush=True)
-            html = _get(NCEI + ym + "/").decode("utf-8", "replace")
+            try:
+                html = _get(NCEI + ym + "/").decode("utf-8", "replace")
+            except Exception:
+                if ym < date.today().strftime("%Y%m"):
+                    raise
+                html = ""   # the current month's folder doesn't exist yet in its first days
             _listings[ym] = (_pick(re.findall(r'href="' + pat + '"', html)), NCEI)
     return _listings[ym][0]
 
@@ -131,7 +138,13 @@ def ncei_day(d, fn, weighting, lat_box=LAT, lon_box=LON, stride=1, base=None):
 def fetch_ncei(year, weighting, lat_box=LAT, lon_box=LON, stride=1, since=None, base=None):
     d, end, out = since or date(year, 1, 1), min(date(year, 12, 31), date.today()), {}
     while d <= end:
-        fn = _ncei_files(f"{d.year}{d.month:02d}").get(d)
+        try:
+            fn = _ncei_files(f"{d.year}{d.month:02d}").get(d)
+        except Exception as e:
+            if out:   # a later month that can't be listed: keep the days already found
+                print(f"    no listing for {d:%Y-%m} ({str(e)[:100]}); keeping {len(out)} day(s) found", flush=True)
+                return out
+            raise
         if fn:
             v = ncei_day(d, fn, weighting, lat_box, lon_box, stride, base)
             if v is not None:
