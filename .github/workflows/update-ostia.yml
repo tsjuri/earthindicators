@@ -1,8 +1,11 @@
 name: Update OSTIA Nino 3.4 (Copernicus Marine)
 
-# OSTIA (UK Met Office, via Copernicus Marine) as an alternative to NOAA OISST for Nino 3.4. For now run by hand only;
-# the first run fetches the whole history since 1981 (about 25 minutes), later runs only the newest days.
+# OSTIA (UK Met Office, via Copernicus Marine) as an alternative to NOAA OISST for Nino 3.4 (the "Data" switch on
+# nino.html). Its near-real-time version is about one day behind. Twice a day here, and also started from outside by
+# cron-job.org (see README); later runs fetch only the newest days, plus the reprocessed version when it extends.
 on:
+  schedule:
+    - cron: "43 6,18 * * *"
   workflow_dispatch:
 
 permissions:
@@ -31,5 +34,5 @@ jobs:
         run: |
           git config user.name "github-actions"
           git config user.email "actions@users.noreply.github.com"
-          git add data/ostia_nino34_daily.csv data/ostia_compare.txt 2>/dev/null || true
+          git add data/ostia_nino34_daily.csv data/ostia_nino3.4_sst_day.json data/ostia_compare.txt 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "Update OSTIA Nino 3.4" && git pull --rebase && git push)

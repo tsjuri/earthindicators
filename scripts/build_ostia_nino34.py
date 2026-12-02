@@ -10,17 +10,19 @@ Sources (Copernicus Marine, login in COPERNICUSMARINE_SERVICE_USERNAME / _PASSWO
 OSTIA gives the foundation temperature (below the layer the sun warms during the day), on a 0.05 degree grid.
 Box mean weighted by cos(latitude), in degrees C.
 
-Output: data/ostia_nino34_daily.csv (date, rep, nrt: both versions where they overlap) and data/ostia_compare.txt
+Output: data/ostia_nino34_daily.csv (date, rep, nrt: both versions where they overlap), data/ostia_nino3.4_sst_day.json
+(for the El Nino page: the reprocessed version where it exists, then the near-real-time one) and data/ostia_compare.txt
 (the seam between the two versions, and the differences with OISST in data/nino34_daily_sst.csv).
 Only missing days are downloaded; the last 10 days of the near-real-time version are fetched again each run.
 Run from the repo root: python scripts/build_ostia_nino34.py
 """
-import csv, os, sys, time
+import csv, json, os, sys, time
 from datetime import date, timedelta
 
 import numpy as np
 
 OUT, REPORT, OISST = "data/ostia_nino34_daily.csv", "data/ostia_compare.txt", "data/nino34_daily_sst.csv"
+JSON_OUT = "data/ostia_nino3.4_sst_day.json"   # same format as the OISST file the El Nino page reads (build_nino34.build_json)
 REP, NRT = "METOFFICE-GLO-SST-L4-REP-OBS-SST", "METOFFICE-GLO-SST-L4-NRT-OBS-SST-V2"
 BOX = dict(minimum_latitude=-5, maximum_latitude=5, minimum_longitude=-170, maximum_longitude=-120)
 
@@ -153,8 +155,25 @@ def report(rows):
     return L
 
 
+def series(rows):
+    """one value per day: the reprocessed version up to its last day, then the near-real-time version"""
+    rep_end = max(d for d, v in rows.items() if v[0] is not None)
+    out = {d: (v[0] if v[0] is not None and d <= rep_end else v[1]) for d, v in rows.items()}
+    return {d: v for d, v in out.items() if v is not None}
+
+
+def write_json(rows):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from build_nino34 import build_json
+    with open(JSON_OUT + ".part", "w") as fh:
+        json.dump(build_json(series(rows)), fh, separators=(",", ":"))
+    os.replace(JSON_OUT + ".part", JSON_OUT)
+    print(f"wrote {JSON_OUT}; latest day {max(series(rows))}", flush=True)
+
+
 if __name__ == "__main__":
     rows = update(load())
+    write_json(rows)
     L = report(rows)
     open(REPORT, "w").write("\n".join(L) + "\n")
     print("\n".join(L))

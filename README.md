@@ -37,6 +37,10 @@ Each page shows one of Earth's vital signs, updated automatically from the agenc
 - `indicators.js` calculates every live number shown outside the charts, so the front page, the claims page and the "In short" boxes always agree.
 - One value is entered by hand once a year: `data/gcb_projection.json`, the Global Carbon Budget's projection of fossil CO₂ emissions for the current year (published each November, not in its dataset). The slow signals page shows it until the dataset has that year; update it when the new budget comes out.
 
+### Two sources for Niño 3.4: NOAA OISST and OSTIA
+
+The El Niño page has a "Data" switch (remembered per reader) between NOAA OISST v2.1 (all four boxes) and OSTIA (UK Met Office, via Copernicus Marine; Niño 3.4 only so far). OSTIA comes from its reprocessed version (from October 1981, running some months behind) and then its near-real-time version (about one day behind, against two to three for NOAA); `scripts/build_ostia_nino34.py` writes `data/ostia_nino3.4_sst_day.json` in the same format as the OISST file, with OSTIA's own 1991–2020 normal. The two are never mixed: they are made in different ways and differ by a few tenths of a degree on a given day (spread 0.23 °C), while agreeing on average over 1982–2026 (anomaly difference 0.00 °C); the full comparison is in `data/ostia_compare.txt`, rewritten each run.
+
 ### Timed runs from outside (cron-job.org)
 
 GitHub runs scheduled workflows only when it has room: in November 2026 it skipped about 90% of the hourly air-temperature runs and started the twice-daily sea-surface runs hours late or not at all. So the two that matter most are also started from outside, by cron-job.org, which calls GitHub's API at fixed times (UTC); runs started that way begin right away. The workflows' own schedules stay as a backup.
@@ -45,6 +49,7 @@ GitHub runs scheduled workflows only when it has room: in November 2026 it skipp
 |---|---|---|
 | `update-era5.yml` (global air temperature) | 3:23, 12:23, 15:23, 18:23 | `{"ref":"main","inputs":{"check":"yes"}}` (stop early if Copernicus has nothing new) |
 | `update-oisst.yml` (sea-surface temperature) | 9:07, 21:07 | `{"ref":"main"}` |
+| `update-ostia.yml` (OSTIA Niño 3.4) | 6:43, 18:43 | `{"ref":"main"}` |
 
 Each job is a POST to `https://api.github.com/repos/tsjuri/earthindicators/actions/workflows/<file>/dispatches` with the headers `Authorization: Bearer <token>`, `Accept: application/vnd.github+json`, `X-GitHub-Api-Version: 2022-11-28` and `Content-Type: application/json`; a good call returns 204.
 
