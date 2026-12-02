@@ -21,6 +21,7 @@ on:
       - "Update CO2 data"
       - "Update coral reef heat stress (NOAA Coral Reef Watch)"
       - "Update monthly air temperature data (ERA5)"
+      - "Update ERA5 sea-surface temperature map"
       - "Update regional air temperature data (ERA5)"
       - "Update water vapour data (ERA5)"
       - "Update global air temperature data"

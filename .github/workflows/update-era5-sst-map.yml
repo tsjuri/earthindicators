@@ -1,0 +1,44 @@
+name: Update ERA5 sea-surface temperature map
+
+on:
+  schedule:
+    - cron: "37 10,22 * * *"   # twice a day; ERA5's early release (ERA5T) adds a day about 5 days behind real time
+  workflow_dispatch:           # lets you run it manually from the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: era5-sst-map
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy xarray netCDF4 cdsapi requests
+
+      - name: ERA5 sea-surface temperature map (latest day and month; the 1991-2020 normals once)
+        continue-on-error: true
+        timeout-minutes: 220
+        env:
+          CDS_API_KEY: ${{ secrets.CDS_API_KEY }}
+        run: |
+          printf 'url: https://cds.climate.copernicus.eu/api\nkey: %s\n' "$CDS_API_KEY" > ~/.cdsapirc
+          chmod 600 ~/.cdsapirc
+          python -u scripts/build_era5_sst_map.py
+          rm -f ~/.cdsapirc
+
+      - name: Commit changes
+        if: always()
+        run: |
+          rm -f ~/.cdsapirc
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/sst_map/era5_*
+          git diff --cached --quiet || (git commit -m "Update ERA5 sea-surface temperature map" && git pull --rebase && git push)

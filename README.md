@@ -98,3 +98,11 @@ The files in `data/` are of two kinds:
   - `scripts/build_ceres.py`: NASA CERES EBAF-TOA Ed4.2.1 global monthly means (`ceres_ebaf_global.csv`), taken from the file's own global-mean variables.
 
 Calculated series are checked against independently published ones; the results are saved as `data/nino34_check.txt`, `data/era5_seam_check.txt` and `data/era5_overlap_check.txt` and shown on the methods page.
+
+## ERA5 sea-surface temperature map
+
+When a visitor picks ERA5 with the Data switch on the SST page, the map follows that choice. The job
+`update-era5-sst-map.yml` (twice a day, uses the `CDS_API_KEY` secret) runs `scripts/build_era5_sst_map.py`, which writes
+`data/sst_map/era5_day.json` (the newest ERA5 day, about 5–6 days behind) and `era5_month.json` (the newest complete
+month). On its first run it also downloads ERA5's 1991–2020 monthly averages once (`era5_clim.npz`); delete that file
+to download them again. Until an ERA5 file exists, the map stays on NOAA OISST and says so in its "Data through" line.

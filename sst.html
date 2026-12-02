@@ -48,7 +48,8 @@
  <div class="seg" id="swhen">When: <button class="nb on" type="button" data-w="day">Latest day</button><button class="nb" type="button" data-w="month">Last complete month</button></div><div class="seg" id="skind">Show: <button class="nb on" type="button" data-k="temp">Temperature</button><button class="nb" type="button" data-k="anom">Compared with normal</button></div>
  <div class="wrap" style="height:auto"><canvas id="cMap"></canvas></div><p class="sub" id="rMap" style="margin:6px 0 0;min-height:1.3em"></p></div>
 <div class="inshort" id="mapNote" data-i18n="off" style="margin:12px 0 10px" hidden></div>
-<p class="sub">NOAA OISST v2.1 (NOAA PSL), every 1° (every 4th point of the 0.25° grid). "Compared with normal" is the difference from NOAA's 1991–2020 average for the same day of the year (latest day) or calendar month. The latest day is preliminary: NOAA revises it over about two weeks. The picture blends neighboring grid points; the value shown when you point at the map is the grid point's own. Gray is land (Natural Earth outline), near-white is sea ice (at least 15% ice cover, from NOAA's ice data in the same product). Robinson projection centered on 160°W, like Climate Reanalyzer's map; the dashed box is Niño 3.4 (<a href="nino.html">El Niño page</a>, which also compares the Pacific with past El Niños). <a href="methods.html#sst-map">How the map is made</a>.</p>
+<p class="sub" id="mcred-oisst">NOAA OISST v2.1 (NOAA PSL), every 1° (every 4th point of the 0.25° grid). "Compared with normal" is the difference from NOAA's 1991–2020 average for the same day of the year (latest day) or calendar month. The latest day is preliminary: NOAA revises it over about two weeks. The picture blends neighboring grid points; the value shown when you point at the map is the grid point's own. Gray is land (Natural Earth outline), near-white is sea ice (at least 15% ice cover, from NOAA's ice data in the same product). Robinson projection centered on 160°W, like Climate Reanalyzer's map; the dashed box is Niño 3.4 (<a href="nino.html">El Niño page</a>, which also compares the Pacific with past El Niños). <a href="methods.html#sst-map">How the map is made</a>.</p>
+<p class="sub" id="mcred-era5" hidden>ERA5 sea-surface temperature from the Copernicus Climate Change Service (C3S/ECMWF), every 1°. The newest days are an early release (ERA5T), about 5–6 days behind and occasionally revised; each day is the average of 00, 06, 12 and 18 UTC. "Compared with normal" is the difference from ERA5's own 1991–2020 average for the calendar month; for the latest day, the normal is blended from the two nearest months, so it can differ a little from NOAA's daily normal. Near-white is sea ice (at least 15% ice cover, from ERA5's sea-ice data). Robinson projection centered on 160°W; the dashed box is Niño 3.4. <a href="methods.html#sst-map">How the map is made</a>.</p>
 </div>
 <h2 style="font-size:16px">Interpretation</h2><ul id="read"></ul>
 <p class="sub">Daily sea-surface temperature averaged over the oceans between 60°S and 60°N. Anomaly = daily SST minus the 1991–2020 daily mean. Recent values are preliminary and may be revised. <span id="cred-oisst">Data: NOAA OISST v2.1 (area-weighted, every fourth 0.25° grid point, i.e. a 1° sample), provided by the NOAA PSL, Boulder, Colorado, USA, from their website at <a href="https://psl.noaa.gov" target="_blank" rel="noopener">psl.noaa.gov</a>.</span><span id="cred-era5" hidden>Data: ERA5 sea-surface temperature, 60°S–60°N, from the Copernicus Climate Change Service (C3S/ECMWF), as published daily on <a href="https://pulse.climate.copernicus.eu" target="_blank" rel="noopener">Climate Pulse</a>. Normal: ERA5's own 1991–2020 average.</span></p>
@@ -180,6 +181,7 @@ function load(k){const reg=REGIONS[k],s=reg.fe?curSrc:'oisst';
   document.getElementById('cred-oisst').hidden=s!=='oisst';document.getElementById('cred-era5').hidden=s!=='era5';
   document.querySelectorAll('#c1,#c2,#c3').forEach(c=>c.closest('.box').dataset.through=`${window.lastStamp||''} · ${s==='era5'?'ERA5 (Copernicus)':'NOAA OISST'}`)})}
 document.querySelectorAll('#src .nb').forEach(x=>{x.onclick=()=>{curSrc=x.dataset.s;try{localStorage.setItem('ei-sst-world-src',curSrc)}catch(e){}
+ if(window.eiMapRefresh)window.eiMapRefresh();
  load(curSrc==='era5'?'world':curKey).catch(()=>{document.getElementById('err').textContent='Could not load the data file. Please try again later.'})}});
 // how current each source is: the last day in each world file
 const lastDay=t=>{let y0=0,i0=-1;JSON.parse(t).forEach(r=>{if(!/^\d{4}$/.test(r.name))return;r.data.forEach((v,i)=>{if(v!=null&&(+r.name>y0||(+r.name===y0&&i>i0))){y0=+r.name;i0=i}})});return {y:y0,i:i0}};
@@ -193,15 +195,19 @@ load('world').catch(()=>{if(curSrc==='era5'){curSrc='oisst';return load('world')
 // ---- the global SST map (data/sst_map, scripts/build_sst_map.py; drawn by sstmap.js)
 (()=>{const ML=['January','February','March','April','May','June','July','August','September','October','November','December'],$=id=>document.getElementById(id);
  const VIEWS={globe:null,pac:[120,290,-60,60],atl:[280,20,-60,65],ind:[20,120,-60,30]};
- const maps={},src={day:'data/sst_map/day.json',month:'data/sst_map/month.json'};
+ const maps={},src={day:'data/sst_map/day.json',month:'data/sst_map/month.json','era5:day':'data/sst_map/era5_day.json','era5:month':'data/sst_map/era5_month.json'};
+ const msrc=()=>typeof curSrc!=='undefined'&&curSrc==='era5'?'era5':'oisst';
  let when='day',kind='temp',ch=null;
  const label=(w,D)=>w==='day'?`${+D.date.slice(8)} ${ML[+D.date.slice(5,7)-1]} ${D.date.slice(0,4)}, preliminary`:`${ML[+D.month.slice(5)-1]} ${D.month.slice(0,4)}`;
- const get=w=>maps[w]?Promise.resolve(maps[w]):SSTMap.json(src[w]).then(D=>{const M=SSTMap.makeMap(D.grid,D,label(w,D));M.raw={date:D.date,month:D.month};return maps[w]=M});
- const show=()=>get(when).then(M=>{
+ const get=w=>maps[w]?Promise.resolve(maps[w]):SSTMap.json(src[w]).then(D=>{const M=SSTMap.makeMap(D.grid,D,label(w.replace('era5:',''),D));M.raw={date:D.date,month:D.month};return maps[w]=M});
+ // the map follows the Data switch above (ERA5 or NOAA OISST); without an ERA5 file it stays on NOAA
+ const pick=()=>{const k=msrc()==='era5'?'era5:'+when:when;return get(k).then(M=>[M,k]).catch(e=>{if(k===when)throw e;return get(when).then(M=>[M,when])})};
+ const show=()=>pick().then(([M,k])=>{const E=k.startsWith('era5:');$('mcred-oisst').hidden=E;$('mcred-era5').hidden=!E;
   if(!ch){$('smapsec').classList.remove('hide');ch=SSTMap.chart('cMap',{boxes:[SSTMap.NINO34],readout:t=>$('rMap').textContent=t});SSTMap.link([ch],'#sview .nb',VIEWS,'globe')}
-  ch.$set(M,kind);const MS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],D=maps[when].raw;$('smap').dataset.through=(when==='day'?`${MS[+D.date.slice(5,7)-1]} ${+D.date.slice(8)}, ${D.date.slice(0,4)}`:`${ML[+D.month.slice(5)-1]} ${D.month.slice(0,4)}`)+' · NOAA OISST';$('tMap').textContent=`${kind==='temp'?'Sea-surface temperature (°C)':'Sea-surface temperature compared with normal (°C vs 1991–2020)'}, ${M.label}`});
+  ch.$set(M,kind);const MS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],D=M.raw;$('smap').dataset.through=(when==='day'?`${MS[+D.date.slice(5,7)-1]} ${+D.date.slice(8)}, ${D.date.slice(0,4)}`:`${ML[+D.month.slice(5)-1]} ${D.month.slice(0,4)}`)+(E?' · ERA5 (Copernicus)':' · NOAA OISST');$('tMap').textContent=`${kind==='temp'?'Sea-surface temperature (°C)':'Sea-surface temperature compared with normal (°C vs 1991–2020)'}, ${M.label}`});
  const seg=(id,attr,set)=>document.querySelectorAll(`#${id} .nb`).forEach(b=>b.onclick=()=>{document.querySelectorAll(`#${id} .nb`).forEach(x=>x.classList.toggle('on',x===b));set(b.dataset[attr]);show().catch(e=>console.warn('SST map',e))});
  seg('swhen','w',v=>when=v);seg('skind','k',v=>kind=v);
+ window.eiMapRefresh=()=>{if(ch)show().catch(e=>console.warn('SST map',e))};
 
  // ---- note under the map while the eastern Pacific is beyond anything in the record (written for the El Niño of 2026)
  // Shown only when the latest day has points more than 6 °C above normal (where the map's coding used to stop) or the
