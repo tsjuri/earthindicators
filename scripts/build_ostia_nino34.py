@@ -43,10 +43,10 @@ OUT, JSON_OUT, REPORT, OISST = FILES[KEY]
 LAT, LONS = BOXES[KEY]
 
 
-def fetch(ds_id, t0, t1):
+def fetch(ds_id, t0, t1, tries=3):
     """{date: box mean in C} for t0..t1 (inclusive)"""
     import copernicusmarine as cm
-    for attempt in range(3):
+    for attempt in range(tries):
         try:
             num = den = None
             for lo0, lo1 in LONS:   # sum over the pieces, weighted by cos(latitude), then divide once
@@ -61,6 +61,8 @@ def fetch(ds_id, t0, t1):
         except Exception as e:
             if "out of" in str(e).lower() or "no data" in str(e).lower():
                 return {}
+            if attempt == tries - 1:
+                break
             print(f"  {ds_id} {t0}..{t1}: {str(e)[:200]}; retry {attempt + 1}", flush=True)
             time.sleep(20 * (attempt + 1))
     raise RuntimeError(f"could not fetch {ds_id} {t0}..{t1}")
@@ -84,21 +86,47 @@ def save(rows):
     os.replace(OUT + ".part", OUT)
 
 
+def rep_end():
+    """the reprocessed version's last day, from Copernicus Marine's catalogue (it runs some months behind)"""
+    import copernicusmarine as cm
+    cat = cm.describe(product_id="SST_GLO_SST_L4_REP_OBSERVATIONS_010_011")
+    ends = []
+    for p in cat.products:
+        for ds in p.datasets:
+            if ds.dataset_id != REP:
+                continue
+            for v in ds.versions:
+                for part in v.parts:
+                    for sv in part.services:
+                        for var in sv.variables:
+                            for c in var.coordinates:
+                                if c.coordinate_id == "time" and c.maximum_value is not None:
+                                    mx = c.maximum_value
+                                    ends.append(date.fromisoformat(str(np.datetime64(int(mx), "ms") if isinstance(mx, (int, float)) else mx)[:10]))
+    if not ends:
+        raise RuntimeError("reprocessed version: no end date in the catalogue")
+    return max(ends)
+
+
 def update(rows):
     today = date.today()
-    # history, year by year (only years not complete yet), then the newest days
+    # history, year by year up to the reprocessed version's last day (only what is missing), then the newest days
     last_rep = max((d for d, v in rows.items() if v[0] is not None), default=date(1981, 9, 30))
-    y = last_rep.year if last_rep.month < 12 or last_rep.day < 31 else last_rep.year + 1
-    while y <= today.year:
-        t0, t1 = max(date(y, 1, 1), last_rep + timedelta(days=1)), date(y, 12, 31)
+    try:
+        end = rep_end()
+    except Exception as e:
+        print(f"  could not read the reprocessed version's end ({str(e)[:150]}); skipping it this run", flush=True)
+        end = last_rep
+    print(f"  reprocessed version runs to {end}; here up to {last_rep}", flush=True)
+    t0 = last_rep + timedelta(days=1)
+    while t0 <= end:
+        t1 = min(date(t0.year, 12, 31), end)
         got = fetch(REP, t0, t1)
-        print(f"  reprocessed {y}: {len(got)} days", flush=True)
+        print(f"  reprocessed {t0}..{t1}: {len(got)} days", flush=True)
         for d, v in got.items():
             rows.setdefault(d, [None, None])[0] = v
         save(rows)
-        if not got and y < today.year:
-            pass
-        y += 1
+        t0 = t1 + timedelta(days=1)
     last_nrt = max((d for d, v in rows.items() if v[1] is not None), default=date(2024, 1, 16))
     t0 = min(last_nrt - timedelta(days=10), today) if last_nrt > date(2024, 1, 16) else date(2024, 1, 17)
     while t0 <= today:
