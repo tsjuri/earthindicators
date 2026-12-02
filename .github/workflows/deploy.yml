@@ -43,6 +43,7 @@ on:
       - "Update solar cycle and PDO data"
       - "Update temperature records (NASA, NOAA, HadCRUT, Berkeley Earth)"
       - "Update land water storage and SMAP soil moisture (NASA)"
+      - "Update OSTIA Nino 3.4 (Copernicus Marine)"
     types: [completed]
   workflow_dispatch:           # lets you run it manually from the Actions tab
 

@@ -1,0 +1,35 @@
+name: Update OSTIA Nino 3.4 (Copernicus Marine)
+
+# OSTIA (UK Met Office, via Copernicus Marine) as an alternative to NOAA OISST for Nino 3.4. For now run by hand only;
+# the first run fetches the whole history since 1981 (about 25 minutes), later runs only the newest days.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ostia
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.COPERNICUSMARINE_SERVICE_USERNAME }}
+      COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install copernicusmarine numpy xarray
+      - run: python -u scripts/build_ostia_nino34.py
+      - name: Commit changes
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/ostia_nino34_daily.csv data/ostia_compare.txt 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Update OSTIA Nino 3.4" && git pull --rebase && git push)
