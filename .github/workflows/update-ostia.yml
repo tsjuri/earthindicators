@@ -18,7 +18,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 240
     env:
       COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.COPERNICUSMARINE_SERVICE_USERNAME }}
       COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
@@ -28,11 +28,22 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install copernicusmarine numpy xarray
-      - run: python -u scripts/build_ostia_nino34.py
+      - name: Niño 3.4
+        run: python -u scripts/build_ostia_nino34.py --box nino34
+      # the other boxes: their first run fetches the whole history (about 25 minutes each)
+      - name: Niño 4
+        if: always()
+        run: python -u scripts/build_ostia_nino34.py --box nino4
+      - name: Niño 3
+        if: always()
+        run: python -u scripts/build_ostia_nino34.py --box nino3
+      - name: Niño 1+2
+        if: always()
+        run: python -u scripts/build_ostia_nino34.py --box nino12
       - name: Commit changes
         if: always()
         run: |
           git config user.name "github-actions"
           git config user.email "actions@users.noreply.github.com"
-          git add data/ostia_nino34_daily.csv data/ostia_nino3.4_sst_day.json data/ostia_compare.txt 2>/dev/null || true
+          git add data/ostia_*.csv data/ostia_*.json data/ostia_compare*.txt 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "Update OSTIA Nino 3.4" && git pull --rebase && git push)

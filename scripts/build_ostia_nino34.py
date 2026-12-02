@@ -14,17 +14,33 @@ Output: data/ostia_nino34_daily.csv (date, rep, nrt: both versions where they ov
 (for the El Nino page: the reprocessed version where it exists, then the near-real-time one) and data/ostia_compare.txt
 (the seam between the two versions, and the differences with OISST in data/nino34_daily_sst.csv).
 Only missing days are downloaded; the last 10 days of the near-real-time version are fetched again each run.
-Run from the repo root: python scripts/build_ostia_nino34.py
+Run from the repo root: python scripts/build_ostia_nino34.py [--box nino34|nino4|nino3|nino12] (default nino34);
+the file names per box are in FILES below.
 """
 import csv, json, os, sys, time
 from datetime import date, timedelta
 
 import numpy as np
 
-OUT, REPORT, OISST = "data/ostia_nino34_daily.csv", "data/ostia_compare.txt", "data/nino34_daily_sst.csv"
-JSON_OUT = "data/ostia_nino3.4_sst_day.json"   # same format as the OISST file the El Nino page reads (build_nino34.build_json)
 REP, NRT = "METOFFICE-GLO-SST-L4-REP-OBS-SST", "METOFFICE-GLO-SST-L4-NRT-OBS-SST-V2"
-BOX = dict(minimum_latitude=-5, maximum_latitude=5, minimum_longitude=-170, maximum_longitude=-120)
+# NOAA's El Nino boxes: (lat min, lat max), [longitude pieces in -180..180] (Nino 4 crosses the date line: two pieces)
+BOXES = {
+    "nino34": ((-5, 5), [(-170, -120)]),
+    "nino4": ((-5, 5), [(160, 180), (-180, -150)]),
+    "nino3": ((-5, 5), [(-150, -90)]),
+    "nino12": ((-10, 0), [(-90, -80)]),
+}
+# files: the cache (both OSTIA versions), the El Nino page's file (same format as OISST's, build_nino34.build_json),
+# the comparison report, and the OISST cache it is compared with
+FILES = {
+    "nino34": ("data/ostia_nino34_daily.csv", "data/ostia_nino3.4_sst_day.json", "data/ostia_compare.txt", "data/nino34_daily_sst.csv"),
+    "nino4": ("data/ostia_nino4_daily.csv", "data/ostia_nino4_sst_day.json", "data/ostia_compare_nino4.txt", "data/nino4_daily_sst.csv"),
+    "nino3": ("data/ostia_nino3_daily.csv", "data/ostia_nino3_sst_day.json", "data/ostia_compare_nino3.txt", "data/nino3_daily_sst.csv"),
+    "nino12": ("data/ostia_nino12_daily.csv", "data/ostia_nino12_sst_day.json", "data/ostia_compare_nino12.txt", "data/nino12_daily_sst.csv"),
+}
+KEY = sys.argv[sys.argv.index("--box") + 1] if "--box" in sys.argv else "nino34"
+OUT, JSON_OUT, REPORT, OISST = FILES[KEY]
+LAT, LONS = BOXES[KEY]
 
 
 def fetch(ds_id, t0, t1):
@@ -32,9 +48,15 @@ def fetch(ds_id, t0, t1):
     import copernicusmarine as cm
     for attempt in range(3):
         try:
-            d = cm.open_dataset(dataset_id=ds_id, variables=["analysed_sst"], start_datetime=str(t0), end_datetime=str(t1), **BOX)
-            s = d["analysed_sst"]
-            m = (s.weighted(np.cos(np.deg2rad(s["latitude"]))).mean(("latitude", "longitude")) - 273.15).load()
+            num = den = None
+            for lo0, lo1 in LONS:   # sum over the pieces, weighted by cos(latitude), then divide once
+                d = cm.open_dataset(dataset_id=ds_id, variables=["analysed_sst"], start_datetime=str(t0), end_datetime=str(t1),
+                                    minimum_latitude=LAT[0], maximum_latitude=LAT[1], minimum_longitude=lo0, maximum_longitude=lo1)
+                s = d["analysed_sst"]
+                w = np.cos(np.deg2rad(s["latitude"])) * s.notnull()
+                n_, d_ = (s.fillna(0) * w).sum(("latitude", "longitude")).load(), w.sum(("latitude", "longitude")).load()
+                num, den = (n_, d_) if num is None else (num + n_, den + d_)
+            m = num / den - 273.15
             return {date.fromisoformat(str(t)[:10]): round(float(v), 4) for t, v in zip(m["time"].values, m.values) if np.isfinite(v)}
         except Exception as e:
             if "out of" in str(e).lower() or "no data" in str(e).lower():
@@ -128,7 +150,7 @@ def report(rows):
         return L
     ois = {date.fromisoformat(r["date"]): float(r["sst"]) for r in csv.DictReader(open(OISST))}
     common = sorted(set(ost) & set(ois))
-    L.append(f"\nOSTIA minus OISST, Nino 3.4, {common[0]} to {common[-1]}:")
+    L.append(f"\nOSTIA minus OISST, {KEY}, {common[0]} to {common[-1]}:")
     L.append("Actual temperature: " + stats({d: ost[d] - ois[d] for d in common}))
     ao, ai = anom(ost, clim(ost)), anom(ois, clim(ois))
     da = {d: ao[d] - ai[d] for d in common}
