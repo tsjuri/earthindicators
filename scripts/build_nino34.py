@@ -79,33 +79,43 @@ def _pick(names):
 
 
 def _ncei_files(ym):
-    """{date: file name} for one month folder, from S3's listing, or NCEI's if S3 can't be read."""
+    """{date: file name} for one month folder, from S3's and NCEI's listings together: S3's copy can run a day or more
+    behind NCEI (seen in December 2026), so a day missing on S3 is taken from NCEI. Each file remembers where it was
+    listed (S3 first), for download_day."""
     if ym not in _listings:
         pat = r'(oisst-avhrr-v02r01\.(\d{8})(_preliminary)?\.nc)'
-        try:
-            xml = _get(S3.split("/data/")[0] + f"/?list-type=2&prefix=data/v2.1/avhrr/{ym}/").decode("utf-8", "replace")
-            files = _pick(re.findall(r'<Key>data/v2\.1/avhrr/\d{6}/' + pat + '</Key>', xml))
-            # an empty folder is normal for the current month in its first days (nothing posted yet); for an older
-            # month it would mean S3 is missing files, so ask NCEI instead
-            if not files and ym < date.today().strftime("%Y%m"):
-                raise RuntimeError("empty S3 listing")
-            _listings[ym] = (files, S3)
-        except Exception as e:
-            print(f"  S3 listing {ym} not usable ({str(e)[:120]}); using NCEI", flush=True)
+        current = ym >= date.today().strftime("%Y%m")
+        found, errors = {}, []
+        for base in (S3, NCEI):
             try:
-                html = _get(NCEI + ym + "/").decode("utf-8", "replace")
-            except Exception:
-                if ym < date.today().strftime("%Y%m"):
-                    raise
-                html = ""   # the current month's folder doesn't exist yet in its first days
-            _listings[ym] = (_pick(re.findall(r'href="' + pat + '"', html)), NCEI)
+                if base == S3:
+                    txt = _get(S3.split("/data/")[0] + f"/?list-type=2&prefix=data/v2.1/avhrr/{ym}/").decode("utf-8", "replace")
+                    names = re.findall(r'<Key>data/v2\.1/avhrr/\d{6}/' + pat + '</Key>', txt)
+                else:
+                    txt = _get(NCEI + ym + "/").decode("utf-8", "replace")
+                    names = re.findall(r'href="' + pat + '"', txt)
+                found[base] = _pick(names)
+            except Exception as e:
+                errors.append(f"{'S3' if base == S3 else 'NCEI'}: {str(e)[:100]}")
+        if not found and not current:
+            raise RuntimeError("no listing for " + ym + " (" + "; ".join(errors) + ")")
+        files, src = {}, {}
+        for base in (NCEI, S3):          # S3 last, so it wins where both have the same day
+            for d, fn in found.get(base, {}).items():
+                if d not in files or not fn.endswith("_preliminary.nc") or files[d].endswith("_preliminary.nc"):
+                    files[d], src[fn] = fn, base
+        if found.get(S3) is not None and found.get(NCEI):
+            extra = sorted(set(found[NCEI]) - set(found[S3]))
+            if extra:
+                print(f"  {ym}: {len(extra)} day(s) only at NCEI so far ({extra[0]} to {extra[-1]})", flush=True)
+        _listings[ym] = (files, src)
     return _listings[ym][0]
 
 
 def download_day(d, fn, path):
-    """NOAA's daily file for day d into path: from the source that listed it (S3 first), else the other one."""
+    """NOAA's daily file for day d into path: from where it was listed (S3 first), else the other source."""
     ym = f"{d.year}{d.month:02d}"
-    first = _listings.get(ym, (None, S3))[1]
+    first = _listings.get(ym, ({}, {}))[1].get(fn, S3)
     for i, base in enumerate([first] + [b for b in (S3, NCEI) if b != first]):
         try:
             return _get(base + ym + "/" + fn, path)
