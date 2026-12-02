@@ -47,6 +47,7 @@
 <p class="sub" id="avgnote" style="margin:8px 0 0"></p></div>
 <div class="box" id="b7" hidden data-nav="Warming level over time"><h2 id="t7"></h2><div class="wrap"><canvas id="c7"></canvas></div><p class="sub" id="n7" style="margin:8px 0 0"></p><div id="m7"></div></div>
 <div class="box" id="b9" hidden data-nav="Warming speeding up"><h2 id="t9"></h2><div class="wrap"><canvas id="c9"></canvas></div><p class="sub" id="n9" style="margin:8px 0 0"></p></div>
+<div class="box" id="b12" hidden data-nav="Warmest months"><h2 id="t12"></h2><div class="wrap"><canvas id="c12"></canvas></div><p class="sub" id="n12a" style="margin:8px 0 0" hidden></p><p class="sub" id="n12" style="margin:8px 0 0"></p></div>
 <div class="box" id="b10" hidden data-nav="Five records"><h2 id="t10"></h2><div class="seg" id="v10">Show: <button class="nb on" type="button" data-v="y">Yearly</button><button class="nb" type="button" data-v="m">Monthly, since 1979</button></div><div class="wrap s"><canvas id="c10"></canvas></div><div id="r10" style="font-size:14px;margin:10px 0 0"></div><p class="sub" id="n10" style="margin:8px 0 0"></p></div>
 <div class="box" id="holocene" hidden data-nav="12,000 years"><h2 id="t11"></h2><div class="wrap"><canvas id="c11"></canvas></div><ul id="r11" style="font-size:15px;margin:10px 0 0"></ul><p class="sub" id="n11" style="margin:8px 0 0"></p></div>
 <div class="box" id="b5" hidden><h2 id="t5"></h2><div class="wrap s"><canvas id="c5"></canvas></div><p class="sub" id="n5" style="margin:8px 0 0"></p></div>
@@ -303,6 +304,22 @@ load('world').catch(()=>{document.getElementById('err').textContent='Could not l
   const r=F.map(g=>g.sl*10);
   document.getElementById('n9').textContent=`Each dot is one month of world air temperature; each line is the straight-line trend through one period, with its rate. From 1940 to 1970 there was almost no warming (${f(r[0])} °C per decade), as rising greenhouse gases were offset by air pollution that reflects sunlight. From 1970 to 2010 the world warmed ${f(r[1])} °C per decade, and since 2010 ${f(r[2])} °C per decade, ${(r[2]/r[1]).toFixed(1)} times as fast. Likely causes: greenhouse gases still rising, cleaner air (less pollution, including from ships since 2020) and the 2023–24 El Niño. The break years follow a similar chart in The New York Times. Where you put them changes the rates a little: the last period starts in a cool La Niña spell and ends after a strong El Niño, which steepens it somewhat, but studies that remove El Niño's effect also find about 0.3–0.4 °C per decade recently. ERA5 (Copernicus); months are compared with their own 1991–2020 average and shifted by 0.88 °C to 1850–1900, so individual months are approximate. Data before about 1979 rest on far fewer observations.`;
   document.getElementById('b9').hidden=false;
+  // ---- the 20 warmest months on record, ranked (same monthly values), this year's in red, with the previous record
+  const TOP=[...M].sort((p,q)=>q.a-p.a).slice(0,20).reverse(),newest=M[M.length-1],cy=newest.y;
+  const prev=M.filter(p=>p!==newest).reduce((b,p)=>p.a>b.a?p:b,{a:-9}),isRec=newest.a>prev.a;
+  const recLine={id:'recline',afterDatasetsDraw(ch){if(!isRec)return;const{ctx,chartArea:ca,scales:{y}}=ch,py=y.getPixelForValue(prev.a);ctx.save();
+   ctx.strokeStyle=THEME.tick||'#666';ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(ca.left,py);ctx.lineTo(ca.right,py);ctx.stroke();ctx.setLineDash([]);
+   ctx.fillStyle=THEME.tick||'#666';ctx.font='13px system-ui,sans-serif';ctx.textAlign='left';ctx.fillText(EI(`Previous record: ${f(prev.a)} °C (${ML[prev.m-1]} ${prev.y})`),ca.left+6,py-6);ctx.restore()}};
+  const EI=x=>window.EI_T?window.EI_T(x):x;
+  document.getElementById('t12').textContent=`The 20 warmest months on record, ${M[0].y}–${cy}: world air temperature above pre-industrial (1850–1900), ${cy} in red`;
+  window.c12=new Chart(document.getElementById('c12'),{type:'bar',plugins:[recLine],data:{labels:TOP.map(p=>EI(`${ML[p.m-1]} ${p.y}`)),
+    datasets:[{data:TOP.map(p=>p.a),backgroundColor:TOP.map(p=>p.y===cy?'#d00000':THEME.bar)}]},
+   options:{animation:false,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{title:t=>{const p=TOP[t[0].dataIndex];return EI(`${ML[p.m-1]} ${p.y}`)},label:c=>f(c.parsed.y)+' °C'}}},
+    scales:{x:{ticks:{maxRotation:90,minRotation:60,autoSkip:false},grid:{display:false}},y:{min:Math.floor(TOP[0].a*10-1)/10,title:{display:true,text:'°C above 1850–1900'},grid:{color:THEME.grid}}}}});
+  const over=M.filter(p=>p.a>=1.5),first=over[0];
+  if(isRec){const n=document.getElementById('n12a');n.textContent=`The warmest month on record is now ${['January','February','March','April','May','June','July','August','September','October','November','December'][newest.m-1]} ${newest.y}: ${f(newest.a)} °C above pre-industrial, ${f(newest.a-prev.a)} °C above the previous record (${ML[prev.m-1]} ${prev.y}).`;n.hidden=false}
+  document.getElementById('n12').textContent=`In total, ${over.length} months have been 1.5 °C or more above pre-industrial, the first in ${ML[first.m-1]} ${first.y}. Monthly averages of daily values, with Copernicus's pre-industrial offset for each month; Copernicus's own monthly figure can differ by about 0.01 °C.`;
+  document.getElementById('b12').hidden=false;
  }).catch(e=>console.error('warming periods:',e));
 })();
 </script>
