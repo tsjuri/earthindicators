@@ -127,6 +127,7 @@ function run(raw){
    :`A single sea region swings much more than the global ocean: currents, storms and winds can move its average by tenths of a degree within days, so the 12-month picture says more than any one day. ${R.name==='Gulf of Maine'?'The Gulf of Maine is one of the fastest-warming ocean areas on Earth. ':''}${R.name.startsWith('Atlantic hurricane')?'Warm water in this region fuels Atlantic hurricanes during the season (June–November). ':''}${R.name==='North Pacific'?'The North Pacific also swings slowly over years to decades (the Pacific Decadal Oscillation), which shapes weather along the North American west coast and in Alaska. ':''}The last ~2 weeks of data are preliminary and may be revised slightly.`,
   `Calculated by this site from NOAA OISST v2.1 (${R.box}; ${R.note}), weighted by latitude, the same method Climate Reanalyzer uses for its regions.${R.own?' Climate Reanalyzer has no North Pacific region, so this box is defined by this site, with the same latitudes as the North Atlantic box.':''}`];
  document.getElementById('read').innerHTML=items.map(t=>`<li>${t}</li>`).join('');
+ window.lastStamp=`${fmtDate(last)}, ${cur}`;
  expName=`sst-${R.name.toLowerCase().replace(/[^a-z]+/g,'-')}-${cur}-${fmtDate(last).replace(' ','')}.jpg`;
  document.getElementById('out').classList.remove('hide');
  document.getElementById('exp').disabled=false;
@@ -176,7 +177,8 @@ function load(k){const reg=REGIONS[k],s=reg.fe?curSrc:'oisst';
   document.querySelectorAll('#region .nb').forEach(x=>{x.classList.toggle('on',x.dataset.r===k);
    const no=curSrc==='era5'&&!REGIONS[x.dataset.r].fe;x.classList.toggle('off',no);if(no)x.title='ERA5: only the world so far';else if(x.title==='ERA5: only the world so far')x.title=''});
   document.querySelectorAll('#src .nb').forEach(x=>x.classList.toggle('on',x.dataset.s===curSrc));
-  document.getElementById('cred-oisst').hidden=s!=='oisst';document.getElementById('cred-era5').hidden=s!=='era5'})}
+  document.getElementById('cred-oisst').hidden=s!=='oisst';document.getElementById('cred-era5').hidden=s!=='era5';
+  document.querySelectorAll('#c1,#c2,#c3').forEach(c=>c.closest('.box').dataset.through=`${window.lastStamp||''} · ${s==='era5'?'ERA5 (Copernicus)':'NOAA OISST'}`)})}
 document.querySelectorAll('#src .nb').forEach(x=>{x.onclick=()=>{curSrc=x.dataset.s;try{localStorage.setItem('ei-sst-world-src',curSrc)}catch(e){}
  load(curSrc==='era5'?'world':curKey).catch(()=>{document.getElementById('err').textContent='Could not load the data file. Please try again later.'})}});
 // how current each source is: the last day in each world file

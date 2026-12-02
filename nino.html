@@ -85,8 +85,8 @@ const fmtDate=i=>{let m=11;while(MS[m]>i)m--;return ML[m]+' '+(i-MS[m]+1)};
 const HI={1982:'#e6a23c',1997:'#6a994e',2015:'#7b5ea7'};
 let c1,c2,c3,cW=null,expName='nino34.jpg';
 // the four NOAA boxes (scripts/build_nino34.py, update-oisst.yml), west to east
-const REG={nino4:{n:'Niño 4',f:'oisst2.1_nino4_sst_day.json',b:'5°S–5°N, 160°E–150°W',c:'#7b5ea7'},nino34:{n:'Niño 3.4',f:'oisst2.1_nino3.4_sst_day.json',b:'5°S–5°N, 170°W–120°W',c:'#d00000',fo:'ostia_nino3.4_sst_day.json'},
- nino3:{n:'Niño 3',f:'oisst2.1_nino3_sst_day.json',b:'5°S–5°N, 150°W–90°W',c:'#e6a23c'},nino12:{n:'Niño 1+2',f:'oisst2.1_nino12_sst_day.json',b:'0–10°S, 90°W–80°W',c:'#2f8f8f'}};
+const REG={nino4:{n:'Niño 4',f:'oisst2.1_nino4_sst_day.json',fo:'ostia_nino4_sst_day.json',b:'5°S–5°N, 160°E–150°W',c:'#7b5ea7'},nino34:{n:'Niño 3.4',f:'oisst2.1_nino3.4_sst_day.json',b:'5°S–5°N, 170°W–120°W',c:'#d00000',fo:'ostia_nino3.4_sst_day.json'},
+ nino3:{n:'Niño 3',f:'oisst2.1_nino3_sst_day.json',fo:'ostia_nino3_sst_day.json',b:'5°S–5°N, 150°W–90°W',c:'#e6a23c'},nino12:{n:'Niño 1+2',f:'oisst2.1_nino12_sst_day.json',fo:'ostia_nino12_sst_day.json',b:'0–10°S, 90°W–80°W',c:'#2f8f8f'}};
 // two sources for the daily series: NOAA OISST (all four boxes) and OSTIA (Copernicus Marine; Niño 3.4 only so far).
 // The reader's choice is remembered; the two are never mixed (each uses its own 1991-2020 normal).
 let curSrc='oisst';try{if(localStorage.getItem('ei-sst-src')==='ostia')curSrc='ostia'}catch(e){}
@@ -129,6 +129,7 @@ function run(raw){
   `The highest anomaly in the earlier record is ${f(pk)} °C (${pkY}, around ${fmtDate(pkI)}). ${now>pk?cur+' has already passed it.':cur+' is '+(pk-now).toFixed(2)+' °C below it.'}`,
   `El Niño usually peaks between November and January, so values after ${fmtDate(last)} can still change substantially; the last ~2 weeks of a file are often preliminary.`];
  document.getElementById('read').innerHTML=items.map(t=>`<li>${t}</li>`).join('');
+ window.lastStamp=`${fmtDate(last)}, ${cur}`;
  expName=`${curReg}${REG[curReg].fo&&curSrc==='ostia'?'-ostia':''}-${cur}-${fmtDate(last).replace(' ','')}.jpg`;
  document.getElementById('out').classList.remove('hide');
  document.getElementById('exp').disabled=false;
@@ -314,11 +315,12 @@ Promise.all([fetch('data/oisst2.1_nino3.4_sst_day.json').then(r=>{if(!r.ok)throw
 Promise.all([fetch('data/ace_daily.csv').then(r=>{if(!r.ok)throw 0;return r.text()}),fetch('data/ace_meta.json').then(r=>{if(!r.ok)throw 0;return r.json()})])
  .then(([t,m])=>ace(t,m)).catch(()=>{});
 function load(k){const s=REG[k].fo?curSrc:'oisst';return getRaw(k,s).then(t=>{curReg=k;run(t);
+ document.querySelectorAll('#c1,#c2,#c3').forEach(c=>c.closest('.box').dataset.through=`${window.lastStamp||''} · ${s==='ostia'?'OSTIA (Copernicus)':'NOAA OISST'}`);
  document.querySelectorAll('#region .nb').forEach(x=>{x.classList.toggle('on',x.dataset.r===k);
   const no=curSrc==='ostia'&&!REG[x.dataset.r].fo;x.classList.toggle('off',no);if(no)x.title='OSTIA: only Niño 3.4 so far';else if(x.title==='OSTIA: only Niño 3.4 so far')x.title=''});
  document.querySelectorAll('#src .nb').forEach(x=>x.classList.toggle('on',x.dataset.s===curSrc));
  document.getElementById('cred-oisst').hidden=s!=='oisst';document.getElementById('cred-ostia').hidden=s!=='ostia'})}
-document.querySelectorAll('#region .nb').forEach(x=>{x.onclick=()=>{if(curSrc==='ostia'&&!REG[x.dataset.r].fo)return;load(x.dataset.r).catch(()=>{x.disabled=true;x.title='The data for this box is still being downloaded from NOAA'})}});
+document.querySelectorAll('#region .nb').forEach(x=>{x.onclick=()=>{if(curSrc==='ostia'&&!REG[x.dataset.r].fo)return;load(x.dataset.r).catch(()=>{x.disabled=true;x.title=curSrc==='ostia'?'The OSTIA data for this box is still being prepared':'The data for this box is still being downloaded from NOAA'})}});
 document.querySelectorAll('#src .nb').forEach(x=>{x.onclick=()=>{curSrc=x.dataset.s;try{localStorage.setItem('ei-sst-src',curSrc)}catch(e){}
  load(REG[curReg].fo||curSrc==='oisst'?curReg:'nino34').catch(()=>{document.getElementById('err').textContent='Could not load the data file. Please try again later.'})}});
 // how current each source is: the last day in each Niño 3.4 file
@@ -326,7 +328,7 @@ const lastDay=t=>{let y0=0,i0=-1;JSON.parse(t).forEach(r=>{if(!/^\d{4}$/.test(r.
 Promise.all([getRaw('nino34','oisst'),getRaw('nino34','ostia')]).then(([a,b])=>{const A=lastDay(a),B=lastDay(b),
  dd=x=>Math.round((Date.UTC(B.y,0,1+B.i)-Date.UTC(A.y,0,1+A.i))/864e5);
  document.getElementById('srcnote').textContent=`Latest day: NOAA OISST ${fmtDate(A.i)}, OSTIA ${fmtDate(B.i)}`+(dd()>0?` (NOAA publishes each day about two days later; OSTIA about one day later).`:'.')
-  +` Two satellite analyses made in different ways: on a given day they can differ by a few tenths of a degree, so each uses its own 1991–2020 normal and they are never mixed. OSTIA is available for Niño 3.4 only so far.`}).catch(()=>{});
+  +` Two satellite analyses made in different ways: on a given day they can differ by a few tenths of a degree, so each uses its own 1991–2020 normal and they are never mixed.`}).catch(()=>{});
 load(REG[curReg].fo||curSrc==='oisst'?curReg:'nino34').catch(()=>{document.getElementById('err').textContent='Could not load the data file. Please try again later.'});
 Promise.all(Object.keys(REG).map(k=>getRaw(k).then(t=>[k,t]).catch(()=>{
   const b=document.querySelector(`#region .nb[data-r="${k}"]`);if(b){b.disabled=true;b.title='The data for this box is still being downloaded from NOAA'}return null})))
