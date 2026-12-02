@@ -65,6 +65,12 @@ jobs:
           python -u scripts/build_era5.py && { [ -s /tmp/tail.txt ] && cp /tmp/tail.txt data/era5_live_tail.txt || true; }
           rm -f ~/.cdsapirc
 
+      # world sea-surface temperature from the same source (Climate Pulse), for the SST page's "Data" switch
+      - name: World SST (ERA5)
+        if: steps.check.outputs.run == 'true'
+        continue-on-error: true
+        run: python -u scripts/build_era5_sst.py
+
       - name: Commit changes
         if: always() && steps.check.outputs.run == 'true'
         run: |

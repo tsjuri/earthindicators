@@ -33,6 +33,8 @@
 <p id="err"></p>
 <div id="out" class="hide">
 <div class="seg switch" id="region" role="group" aria-label="Region"><span class="lbl">Show:</span> <button class="nb on" type="button" data-r="world">World</button><button class="nb" type="button" data-r="npac">N. Pacific</button><button class="nb" type="button" data-r="natl">N. Atlantic</button><button class="nb" type="button" data-r="spna">Subpolar N. Atlantic</button><button class="nb" type="button" data-r="mdr">Hurricane region</button><button class="nb" type="button" data-r="gmaine">Gulf of Maine</button><button class="nb" type="button" data-r="gmex">Gulf of Mexico</button></div>
+<div class="seg switch" id="src" role="group" aria-label="Data"><span class="lbl">Data:</span> <button class="nb on" type="button" data-s="oisst">NOAA OISST</button><button class="nb" type="button" data-s="era5">ERA5 (Copernicus)</button></div>
+<p class="sub" id="srcnote" style="margin:-8px 0 12px"></p>
 <div class="cards" id="cards"></div>
 <p class="sub hint">Tip: click any legend entry to hide or show that series.</p>
 <div class="box" data-nav="Compared with normal"><h2 id="t1"></h2><div class="sub bandkey" style="margin:0 0 6px"><button type="button" class="bk" data-band="1" aria-pressed="true"><span style="display:inline-block;width:14px;height:10px;background:var(--band1);border:1px solid var(--swatch)"></span> Range of prior years (min–max)</button> &nbsp; <button type="button" class="bk" data-band="2" aria-pressed="true"><span style="display:inline-block;width:14px;height:10px;background:var(--band2)"></span> Middle 80% of prior years</button></div><div class="wrap"><canvas id="c1"></canvas></div></div>
@@ -49,7 +51,7 @@
 <p class="sub">NOAA OISST v2.1 (NOAA PSL), every 1° (every 4th point of the 0.25° grid). "Compared with normal" is the difference from NOAA's 1991–2020 average for the same day of the year (latest day) or calendar month. The latest day is preliminary: NOAA revises it over about two weeks. The picture blends neighboring grid points; the value shown when you point at the map is the grid point's own. Gray is land (Natural Earth outline), near-white is sea ice (at least 15% ice cover, from NOAA's ice data in the same product). Robinson projection centered on 160°W, like Climate Reanalyzer's map; the dashed box is Niño 3.4 (<a href="nino.html">El Niño page</a>, which also compares the Pacific with past El Niños). <a href="methods.html#sst-map">How the map is made</a>.</p>
 </div>
 <h2 style="font-size:16px">Interpretation</h2><ul id="read"></ul>
-<p class="sub">Daily sea-surface temperature averaged over the oceans between 60°S and 60°N (area-weighted, every fourth 0.25° grid point, i.e. a 1° sample). Anomaly = daily SST minus the 1991–2020 daily mean. Recent values are preliminary and may be revised by NOAA. Data: NOAA OISST v2.1, provided by the NOAA PSL, Boulder, Colorado, USA, from their website at <a href="https://psl.noaa.gov" target="_blank" rel="noopener">psl.noaa.gov</a>.</p>
+<p class="sub">Daily sea-surface temperature averaged over the oceans between 60°S and 60°N. Anomaly = daily SST minus the 1991–2020 daily mean. Recent values are preliminary and may be revised. <span id="cred-oisst">Data: NOAA OISST v2.1 (area-weighted, every fourth 0.25° grid point, i.e. a 1° sample), provided by the NOAA PSL, Boulder, Colorado, USA, from their website at <a href="https://psl.noaa.gov" target="_blank" rel="noopener">psl.noaa.gov</a>.</span><span id="cred-era5" hidden>Data: ERA5 sea-surface temperature, 60°S–60°N, from the Copernicus Climate Change Service (C3S/ECMWF), as published daily on <a href="https://pulse.climate.copernicus.eu" target="_blank" rel="noopener">Climate Pulse</a>. Normal: ERA5's own 1991–2020 average.</span></p>
 </div>
 <section id="mhw" class="hide">
 <h2 style="font-size:18px;margin:26px 0 6px">Marine heatwaves</h2>
@@ -70,7 +72,7 @@ const fmtDate=i=>{let m=11;while(MS[m]>i)m--;return ML[m]+' '+(i-MS[m]+1)};
 let HI={};
 let c1,c2,c3,expName='global-sst.jpg';
 // regions: NOAA OISST v2.1 averaged over each box by this site (boxes as on Climate Reanalyzer, except the North Pacific, own:true)
-const REGIONS={world:{f:'oisst2.1_world_sst_day.json',name:'World ocean',box:'60°S–60°N',world:true,note:'every 4th grid point, a 1° grid'},
+const REGIONS={world:{f:'oisst2.1_world_sst_day.json',fe:'era5_sst_world_day.json',name:'World ocean',box:'60°S–60°N',world:true,note:'every 4th grid point, a 1° grid'},
  natl:{f:'oisst2.1_natl_sst_day.json',name:'North Atlantic',box:'0–60°N, 0–80°W',note:'every 2nd grid point, a 0.5° grid'},
  npac:{f:'oisst2.1_npac_sst_day.json',name:'North Pacific',box:'0–60°N, 120°E–100°W',note:'every 3rd grid point, a 0.75° grid',own:true},
  spna:{f:'oisst2.1_spna_sst_day.json',name:'Subpolar North Atlantic',box:'45–60°N, 20–45°W',note:'all grid points, a 0.25° grid'},
@@ -165,12 +167,26 @@ function run(raw){
 }
 ['beforeprint','afterprint'].forEach(e=>window.addEventListener(e,()=>{c1&&c1.resize();c2&&c2.resize();c3&&c3.resize()}));
 document.getElementById('exp').onclick=()=>{if(!c1||!c2||!c3)return;siteExport([[c1,'t1',1],[c2,'t2',0],[c3,'t3',1],...(window.mhwCharts?mhwCharts():[])],expName)};
-function load(k){const reg=REGIONS[k];
- return fetch('data/'+reg.f).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{R=reg;run(t);
-  document.querySelectorAll('#region .nb').forEach(x=>x.classList.toggle('on',x.dataset.r===k))})}
-document.querySelectorAll('#region .nb').forEach(x=>{x.onclick=()=>load(x.dataset.r).catch(()=>{x.disabled=true});
+// two sources for the world series: NOAA OISST (every region) and ERA5 (Copernicus, Climate Pulse; world only).
+// The reader's choice is remembered; the two are never mixed (each uses its own 1991-2020 normal).
+let curSrc='oisst',curKey='world';try{if(localStorage.getItem('ei-sst-world-src')==='era5')curSrc='era5'}catch(e){}
+const TXT={},getTxt=f=>TXT[f]||(TXT[f]=fetch('data/'+f).then(r=>{if(!r.ok)throw 0;return r.text()}).catch(e=>{delete TXT[f];throw e}));
+function load(k){const reg=REGIONS[k],s=reg.fe?curSrc:'oisst';
+ return getTxt(s==='era5'?reg.fe:reg.f).then(t=>{R=reg;curKey=k;run(t);
+  document.querySelectorAll('#region .nb').forEach(x=>{x.classList.toggle('on',x.dataset.r===k);
+   const no=curSrc==='era5'&&!REGIONS[x.dataset.r].fe;x.classList.toggle('off',no);if(no)x.title='ERA5: only the world so far';else if(x.title==='ERA5: only the world so far')x.title=''});
+  document.querySelectorAll('#src .nb').forEach(x=>x.classList.toggle('on',x.dataset.s===curSrc));
+  document.getElementById('cred-oisst').hidden=s!=='oisst';document.getElementById('cred-era5').hidden=s!=='era5'})}
+document.querySelectorAll('#src .nb').forEach(x=>{x.onclick=()=>{curSrc=x.dataset.s;try{localStorage.setItem('ei-sst-world-src',curSrc)}catch(e){}
+ load(curSrc==='era5'?'world':curKey).catch(()=>{document.getElementById('err').textContent='Could not load the data file. Please try again later.'})}});
+// how current each source is: the last day in each world file
+const lastDay=t=>{let y0=0,i0=-1;JSON.parse(t).forEach(r=>{if(!/^\d{4}$/.test(r.name))return;r.data.forEach((v,i)=>{if(v!=null&&(+r.name>y0||(+r.name===y0&&i>i0))){y0=+r.name;i0=i}})});return {y:y0,i:i0}};
+Promise.all([getTxt(REGIONS.world.f),getTxt(REGIONS.world.fe)]).then(([a,b])=>{const A=lastDay(a),B=lastDay(b);
+ document.getElementById('srcnote').textContent=`World, latest day: NOAA OISST ${fmtDate(A.i)}, ERA5 ${fmtDate(B.i)} (NOAA publishes each day about two days later; Copernicus about two days later, the same day as its air temperature).`
+  +` Two different ways of estimating the sea surface, one from satellites and buoys (OISST), one from a weather reanalysis fed with those measurements (ERA5): on a given day they can differ by a tenth of a degree or more, so each uses its own 1991–2020 normal and they are never mixed. ERA5 is available for the world only.`}).catch(()=>{document.getElementById('src').hidden=true;document.getElementById('srcnote').hidden=true});
+document.querySelectorAll('#region .nb').forEach(x=>{x.onclick=()=>{if(curSrc==='era5'&&!REGIONS[x.dataset.r].fe)return;load(x.dataset.r).catch(()=>{x.disabled=true})};
  if(x.dataset.r!=='world')fetch('data/'+REGIONS[x.dataset.r].f,{method:'HEAD'}).then(r=>{if(!r.ok)throw 0}).catch(()=>{x.disabled=true;x.title='The data for this region is still being downloaded from NOAA'})});
-load('world').catch(()=>{document.getElementById('err').textContent='Could not load the data file. Please try again later.'});
+load('world').catch(()=>{if(curSrc==='era5'){curSrc='oisst';return load('world')}throw 0}).catch(()=>{document.getElementById('err').textContent='Could not load the data file. Please try again later.'});
 </script><script>
 // ---- the global SST map (data/sst_map, scripts/build_sst_map.py; drawn by sstmap.js)
 (()=>{const ML=['January','February','March','April','May','June','July','August','September','October','November','December'],$=id=>document.getElementById(id);

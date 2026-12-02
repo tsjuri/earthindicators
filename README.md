@@ -41,6 +41,8 @@ Each page shows one of Earth's vital signs, updated automatically from the agenc
 
 The El Niño page has a "Data" switch (remembered per reader) between NOAA OISST v2.1 (all four boxes) and OSTIA (UK Met Office, via Copernicus Marine; Niño 3.4 only so far). OSTIA comes from its reprocessed version (from October 1981, running some months behind) and then its near-real-time version (about one day behind, against two to three for NOAA); `scripts/build_ostia_nino34.py` writes `data/ostia_nino3.4_sst_day.json` in the same format as the OISST file, with OSTIA's own 1991–2020 normal. The two are never mixed: they are made in different ways and differ by a few tenths of a degree on a given day (spread 0.23 °C), while agreeing on average over 1982–2026 (anomaly difference 0.00 °C); the full comparison is in `data/ostia_compare.txt`, rewritten each run.
 
+The SST page has the same kind of "Data" switch for the world series (60°S–60°N): NOAA OISST or ERA5 from Copernicus, as published daily on Climate Pulse next to the air temperature (`scripts/build_era5_sst.py`, run by `update-era5.yml` after the air temperature; `data/era5_sst_world_day.json`, with ERA5's own 1991–2020 normal). The regions stay OISST only.
+
 ### Timed runs from outside (cron-job.org)
 
 GitHub runs scheduled workflows only when it has room: in November 2026 it skipped about 90% of the hourly air-temperature runs and started the twice-daily sea-surface runs hours late or not at all. So the two that matter most are also started from outside, by cron-job.org, which calls GitHub's API at fixed times (UTC); runs started that way begin right away. The workflows' own schedules stay as a backup.
