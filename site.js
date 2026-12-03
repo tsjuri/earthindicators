@@ -977,7 +977,8 @@ window.eiCopy = function (btn, text, label) {
     const x = ch.config.options.scales && ch.config.options.scales.x;
     if (!x) return;
     const t = x.ticks || (x.ticks = {});
-    if (!fixedTicks.has(ch)) fixedTicks.set(ch, t.autoSkip === false);   // charts that show only selected labels (months, years)
+    if (!fixedTicks.has(ch)) fixedTicks.set(ch, t.minRotation != null ? 'own' : t.autoSkip === false);   // 'own': the page set its own angle
+    if (fixedTicks.get(ch) === 'own') return;                           // e.g. the 20 warmest months: always diagonal
     if (fixedTicks.get(ch)) { const r = w < NARROW ? 45 : 0; t.minRotation = r; t.maxRotation = r; }
     else t.maxRotation = 45;                                            // auto-skipping axes: rotate up to 45° when needed
   }
