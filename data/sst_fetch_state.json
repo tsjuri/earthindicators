@@ -1,46 +1,46 @@
 {
  "gmaine_daily_sst.csv": {
-  "built": "2026-12-04T09:08:42Z",
-  "latest": "2026-12-02"
+  "built": "2026-12-04T21:08:50Z",
+  "latest": "2026-12-03"
  },
  "gmex_daily_sst.csv": {
-  "built": "2026-12-04T09:08:52Z",
-  "latest": "2026-12-02"
+  "built": "2026-12-04T21:09:00Z",
+  "latest": "2026-12-03"
  },
  "mdr_daily_sst.csv": {
-  "built": "2026-12-04T09:09:13Z",
-  "latest": "2026-12-02"
+  "built": "2026-12-04T21:09:21Z",
+  "latest": "2026-12-03"
  },
  "natl_daily_sst.csv": {
-  "built": "2026-12-04T09:09:27Z",
-  "latest": "2026-12-02"
+  "built": "2026-12-04T21:09:32Z",
+  "latest": "2026-12-03"
  },
  "nino12_daily_sst.csv": {
-  "built": "2026-12-04T09:08:21Z",
-  "latest": "2026-12-02"
+  "built": "2026-12-04T21:08:29Z",
+  "latest": "2026-12-03"
  },
  "nino34_daily_sst.csv": {
-  "built": "2026-12-04T09:07:49Z",
-  "latest": "2026-12-02"
+  "built": "2026-12-04T21:07:59Z",
+  "latest": "2026-12-03"
  },
  "nino3_daily_sst.csv": {
-  "built": "2026-12-04T09:07:59Z",
-  "latest": "2026-12-02"
+  "built": "2026-12-04T21:08:09Z",
+  "latest": "2026-12-03"
  },
  "nino4_daily_sst.csv": {
-  "built": "2026-12-04T09:08:11Z",
-  "latest": "2026-12-02"
+  "built": "2026-12-04T21:08:19Z",
+  "latest": "2026-12-03"
  },
  "npac_daily_sst.csv": {
-  "built": "2026-12-04T09:09:37Z",
-  "latest": "2026-12-02"
+  "built": "2026-12-04T21:09:42Z",
+  "latest": "2026-12-03"
  },
  "spna_daily_sst.csv": {
-  "built": "2026-12-04T09:09:03Z",
-  "latest": "2026-12-02"
+  "built": "2026-12-04T21:09:11Z",
+  "latest": "2026-12-03"
  },
  "world_daily_sst.csv": {
-  "built": "2026-12-04T09:08:32Z",
-  "latest": "2026-12-02"
+  "built": "2026-12-04T21:08:40Z",
+  "latest": "2026-12-03"
  }
 }
