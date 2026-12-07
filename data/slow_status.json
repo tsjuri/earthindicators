@@ -17,10 +17,10 @@
   "through": "2026"
  },
  "calm": {
-  "new_data": "2026-10-22",
+  "new_data": "2026-12-07",
   "sites": 70,
   "source": "https://www2.gwu.edu/~calm/data/north.htm",
-  "through": 2025
+  "through": 2026
  },
  "crops": {
   "first": "1961",
