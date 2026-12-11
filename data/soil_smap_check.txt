@@ -1,1 +1,1 @@
-851 pentads, (2015, 18) to (2026, 65); 16204 SMAP points; correlation 0.39
+852 pentads, (2015, 18) to (2026, 66); 16204 SMAP points; correlation 0.39
