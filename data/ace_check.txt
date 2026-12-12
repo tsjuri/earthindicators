@@ -15,7 +15,7 @@ Largest difference: 1.3%.
 
 Fixes of 34 kt or more left out because of their status (EX extratropical, LO low, DB disturbance, ...):
   EP DB: 4
-  EP EX: 41
+  EP EX: 42
   EP LO: 212
   EP TD: 1
   EP nature ET: 5
@@ -34,12 +34,12 @@ Fixes of 34 kt or more left out because of their status (EX extratropical, LO lo
   NI nature NR: 399
   SA LO: 16
   SA TD: 1
-  SI EX: 93
+  SI EX: 94
   SI LO: 3
   SI TD: 30
   SI XX: 414
-  SI nature DS: 27
-  SI nature ET: 46
+  SI nature DS: 4
+  SI nature ET: 13
   SI nature MX: 199
   SI nature NR: 11
   SP DB: 1
@@ -51,22 +51,22 @@ Fixes of 34 kt or more left out because of their status (EX extratropical, LO lo
   SP nature NR: 8
   WP DB: 2
   WP ET: 2
-  WP EX: 276
-  WP MD: 33
+  WP EX: 287
+  WP MD: 34
   WP TD: 34
   WP WV: 4
   WP XX: 235
-  WP nature ET: 240
-  WP nature MX: 162
+  WP nature ET: 239
+  WP nature MX: 158
   WP nature NR: 72
 
 Fixes in 2026 (00/06/12/18 UTC) per basin, and how many carry each wind column:
   EP: USA_WIND 1045, agency nhc_working_bt 1045, fixes 1045, track PROVISIONAL 1045
   NA: USA_WIND 234, agency nhc_working_bt 234, fixes 234, track PROVISIONAL 234
-  NI: USA_WIND 42, agency tcvitals 44, fixes 44, track PROVISIONAL 44
-  SI: BOM_WIND 196, REUNION_WIND 306, USA_WIND 331, WMO_WIND 497, agency  210, agency tcvightals 11, agency tcvitals 322, fixes 543, track PROVISIONAL 38, track US-PROVISIONAL 495, track main 10
+  NI: USA_WIND 50, agency  2, agency tcvitals 50, fixes 52, track PROVISIONAL 52
+  SI: BOM_WIND 196, REUNION_WIND 306, USA_WIND 347, WMO_WIND 497, agency  213, agency tcvightals 11, agency tcvitals 335, fixes 559, track PROVISIONAL 54, track US-PROVISIONAL 495, track main 10
   SP: BOM_WIND 144, NADI_WIND 28, USA_WIND 187, WMO_WIND 173, agency  102, agency tcvitals 187, fixes 289, track PROVISIONAL 82, track US-PROVISIONAL 201, track main 6
-  WP: TOKYO_WIND 27, USA_WIND 870, WMO_WIND 27, agency  16, agency nhc_working_bt 5, agency tcvitals 873, fixes 894, track PROVISIONAL 842, track US-PROVISIONAL 52
+  WP: TOKYO_WIND 27, USA_WIND 873, WMO_WIND 27, agency  23, agency nhc_working_bt 5, agency tcvightals 3, agency tcvitals 863, fixes 894, track PROVISIONAL 842, track US-PROVISIONAL 52
 
 Calendar-year ACE, all basins together:
   1981: 544.6
@@ -112,6 +112,6 @@ Calendar-year ACE, all basins together:
   2021: 647.5
   2022: 565.3
   2023: 863.2
-  2024: 633.2
-  2025: 710.3
-  2026: 991.5
+  2024: 635.9
+  2025: 759.8
+  2026: 1013.6
