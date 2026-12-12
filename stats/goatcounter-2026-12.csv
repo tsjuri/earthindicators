@@ -784,3 +784,396 @@ lang/en,Language: English,1,Chrome 158,Windows 10,0,Google,g,"1280,0,1",US-MN,1,
 lang/en,Language: English,1,Chrome 158,Windows 10,0,Google,g,"1536,0,1",PL,1,2026-12-08T17:05:48Z
 /nino.html,Niño 3.4 tracker,0,Chrome 158,Windows 10,0,,o,"1536,0,1",PL,1,2026-12-08T17:06:13Z
 lang/en,Language: English,1,Chrome 158,Windows 10,0,,o,"1536,0,1",PL,0,2026-12-08T17:06:13Z
+/sst.html,Global sea-surface temperature tracker,0,Chrome 158,Android 10,0,earthindicators.org/air.html,h,"412,0,1",CA,1,2026-12-08T17:34:18Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,earthindicators.org/air.html,h,"412,0,1",CA,1,2026-12-08T17:34:18Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,earthindicators.org/air.html,h,"412,0,1",CA,0,2026-12-08T17:34:24Z
+/sst.html,Global sea-surface temperature tracker,0,Chrome 158,Android 10,0,earthindicators.org/air.html,h,"412,0,1",CA,0,2026-12-08T17:34:24Z
+/,Earth Indicators: is the climate changing? The latest data,0,Safari 27.2,iOS 18.7,0,,o,"414,0,1",US-AZ,1,2026-12-08T17:34:54Z
+lang/en,Language: English,1,Safari 27.2,iOS 18.7,0,,o,"414,0,1",US-AZ,1,2026-12-08T17:34:54Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,Android 10,0,earthindicators.org/sst.html,h,"412,0,1",CA,1,2026-12-08T17:34:58Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,earthindicators.org/sst.html,h,"412,0,1",CA,0,2026-12-08T17:34:58Z
+lang/en,Language: English,1,Safari 27.2,iOS 18.7,0,earthindicators.org,h,"414,0,1",US-AZ,0,2026-12-08T17:35:34Z
+/sst.html,Global sea-surface temperature tracker,0,Safari 27.2,iOS 18.7,0,earthindicators.org,h,"414,0,1",US-AZ,1,2026-12-08T17:35:34Z
+/co2.html,CO₂ tracker,0,Chrome 158,Android 10,0,earthindicators.org/air.html,h,"412,0,1",CA,1,2026-12-08T17:35:50Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,earthindicators.org/air.html,h,"412,0,1",CA,0,2026-12-08T17:35:50Z
+/eei.html,Earth's energy imbalance tracker,0,Chrome 158,Android 10,0,earthindicators.org/co2.html,h,"412,0,1",CA,1,2026-12-08T17:36:27Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,earthindicators.org/co2.html,h,"412,0,1",CA,0,2026-12-08T17:36:27Z
+/nino.html,Niño 3.4 tracker,0,Chrome 158,Android 10,0,earthindicators.org/eei.html,h,"412,0,1",CA,1,2026-12-08T17:36:43Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,earthindicators.org/eei.html,h,"412,0,1",CA,0,2026-12-08T17:36:43Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,macOS 10.15,0,,o,"1440,0,1",TR,1,2026-12-08T18:50:27Z
+lang/en,Language: English,1,Chrome 158,macOS 10.15,0,,o,"1440,0,1",TR,1,2026-12-08T18:50:27Z
+/sst.html,Global sea-surface temperature tracker,0,Safari 27.2,iOS 18.7,0,earthindicators.org,h,"414,0,1",US-AZ,1,2026-12-08T20:09:37Z
+lang/en,Language: English,1,Safari 27.2,iOS 18.7,0,earthindicators.org,h,"414,0,1",US-AZ,1,2026-12-08T20:09:37Z
+/,Earth Indicators: is the climate changing? The latest data,0,Chrome 158,macOS 10.15,0,,o,"2240,0,1",US-NY,1,2026-12-08T21:10:58Z
+lang/en,Language: English,1,Chrome 158,macOS 10.15,0,,o,"2240,0,1",US-NY,1,2026-12-08T21:10:58Z
+/nino.html,Niño 3.4 tracker,0,Chrome 158,macOS 10.15,0,earthindicators.org,h,"2240,0,1",US-NY,1,2026-12-08T21:11:03Z
+lang/en,Language: English,1,Chrome 158,macOS 10.15,0,earthindicators.org,h,"2240,0,1",US-NY,0,2026-12-08T21:11:03Z
+lang/en,Language: English,1,Chrome 158,macOS 10.15,0,earthindicators.org/nino.html,h,"2240,0,1",US-NY,0,2026-12-08T21:12:50Z
+/sst.html,Global sea-surface temperature tracker,0,Chrome 158,macOS 10.15,0,earthindicators.org/nino.html,h,"2240,0,1",US-NY,1,2026-12-08T21:12:50Z
+/nino.html,Niño 3.4 tracker,0,Chrome 158,Windows 10,0,,o,"1920,0,1",CA,1,2026-12-08T21:26:21Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,,o,"1920,0,1",CA,1,2026-12-08T21:26:21Z
+chart-pick/nino-cM1 · Niño 3.4 · NOAA OISST · Last full month · Compared with normal,"Latest month, November 2026: sea-surface temperature compared with normal (°C vs 1991–2020)",1,Chrome 158,Windows 10,0,,o,"1920,0,1",CA,1,2026-12-08T21:30:32Z
+chart-pick-make/1,1 charts,1,Chrome 158,Windows 10,0,,o,"1920,0,1",CA,1,2026-12-08T21:30:39Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,Google,g,"412,0,1",IL,1,2026-12-08T21:31:59Z
+/ohc.html,Ocean heat content tracker,0,Chrome 158,Android 10,0,Google,g,"412,0,1",IL,1,2026-12-08T21:31:59Z
+/nino,Niño 3.4 tracker,0,Chrome 158,Windows 10,0,,o,"1536,0,1",CA,1,2026-12-08T22:28:17Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,,o,"1536,0,1",CA,1,2026-12-08T22:28:17Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,,o,"1536,0,1",CA,0,2026-12-08T22:32:25Z
+/nino.html,Niño 3.4 tracker,0,Chrome 158,Windows 10,0,,o,"1536,0,1",CA,1,2026-12-08T22:32:25Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,earthindicators.org/nino.html,h,"1536,0,1",CA,0,2026-12-08T22:34:39Z
+/nino.html,Niño 3.4 tracker,0,Chrome 158,Windows 10,0,earthindicators.org/nino.html,h,"1536,0,1",CA,0,2026-12-08T22:34:39Z
+/models.html,Climate models,0,Chrome 158,Windows 10,0,earthindicators.org/nino.html,h,"1536,0,1",CA,1,2026-12-08T22:34:46Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,earthindicators.org/nino.html,h,"1536,0,1",CA,0,2026-12-08T22:34:46Z
+/sea-level.html,Sea level tracker,0,Chrome 158,Windows 10,0,earthindicators.org/models.html,h,"1536,0,1",CA,1,2026-12-08T22:34:59Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,earthindicators.org/models.html,h,"1536,0,1",CA,0,2026-12-08T22:34:59Z
+/sst.html,Global sea-surface temperature tracker,0,Chrome 158,Windows 10,0,earthindicators.org/sea-level.html,h,"1536,0,1",CA,1,2026-12-08T22:35:19Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,earthindicators.org/sea-level.html,h,"1536,0,1",CA,0,2026-12-08T22:35:19Z
+/sst.html,Global sea-surface temperature tracker,0,Safari 27.2,iOS 18.7,0,earthindicators.org,h,"414,0,1",US-AZ,1,2026-12-09T00:32:17Z
+lang/en,Language: English,1,Safari 27.2,iOS 18.7,0,earthindicators.org,h,"414,0,1",US-AZ,1,2026-12-09T00:32:17Z
+/sst.html,Global sea-surface temperature tracker,0,Safari 27.2,iOS 18.7,0,earthindicators.org,h,"414,0,1",US-AZ,0,2026-12-09T03:13:49Z
+lang/en,Language: English,1,Safari 27.2,iOS 18.7,0,earthindicators.org,h,"414,0,1",US-AZ,0,2026-12-09T03:13:49Z
+lang/en,Language: English,1,Firefox 3,Windows XP,0,earthindicators.org/s/air-c1_0.1.html,h,"2000,0,1",US-NC,1,2026-12-09T04:42:52Z
+/air.html,Wereldwijde luchttemperatuur,0,Firefox 3,Windows XP,0,earthindicators.org/s/air-c1_0.1.html,h,"2000,0,1",US-NC,1,2026-12-09T04:43:14Z
+lang/en,Language: English,1,Safari 27.2,iOS 18.7,0,,o,"393,0,1",NL,1,2026-12-09T05:21:53Z
+/air.html,Wereldwijde luchttemperatuur,0,Safari 27.2,iOS 18.7,0,,o,"393,0,1",NL,1,2026-12-09T05:21:53Z
+/sst.html,Global sea-surface temperature tracker,0,Safari 27.2,macOS 10.15,0,chatgpt.com,c,"440,0,1",CZ,1,2026-12-09T07:05:24Z
+lang/en,Language: English,1,Safari 27.2,macOS 10.15,0,,o,"440,0,1",CZ,1,2026-12-09T07:05:24Z
+/sst.html,Global sea-surface temperature tracker,0,Safari 27.2,macOS 10.15,0,chatgpt.com,c,"440,0,1",CZ,0,2026-12-09T07:05:27Z
+lang/en,Language: English,1,Safari 27.2,macOS 10.15,0,,o,"440,0,1",CZ,0,2026-12-09T07:05:27Z
+/,Earth Indicators: is the climate changing? The latest data,0,Chrome 158,Windows 10,0,,o,"1280,0,1",VN,1,2026-12-09T07:49:18Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,,o,"1280,0,1",VN,1,2026-12-09T07:49:18Z
+/sst.html,Global sea-surface temperature tracker,0,Chrome 158,Windows 10,0,earthindicators.org,h,"1280,0,1",VN,1,2026-12-09T07:50:32Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,earthindicators.org,h,"1280,0,1",VN,1,2026-12-09T07:50:32Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,Windows 10,0,earthindicators.org,h,"1280,0,1",VN,1,2026-12-09T07:50:35Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,earthindicators.org,h,"1280,0,1",VN,0,2026-12-09T07:50:35Z
+/nino.html,Niño 3.4 tracker,0,Chrome 158,Windows 10,0,earthindicators.org/air.html,h,"1280,0,1",VN,1,2026-12-09T07:51:18Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,earthindicators.org/air.html,h,"1280,0,1",VN,0,2026-12-09T07:51:18Z
+/sst.html,Global sea-surface temperature tracker,0,Chrome 158,Windows 10,0,earthindicators.org/nino.html,h,"1280,0,1",VN,0,2026-12-09T07:53:12Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,earthindicators.org/nino.html,h,"1280,0,1",VN,0,2026-12-09T07:53:12Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,chatgpt.com,h,"1920,0,1",KR,1,2026-12-09T09:02:32Z
+/nino.html,Niño 3.4 tracker,0,Chrome 158,Windows 10,0,chatgpt.com,c,"1920,0,1",KR,1,2026-12-09T09:02:32Z
+lang/en,Language: English,1,Safari 27.2,macOS 10.15,0,,o,"440,0,1",CZ,0,2026-12-09T09:31:51Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,Windows 10,0,,o,"1280,0,1",NL,1,2026-12-09T11:14:56Z
+lang/nl,Language: Nederlands,1,Chrome 158,Windows 10,0,,o,"1280,0,1",NL,1,2026-12-09T11:14:56Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,earthindicators.org/s/air-c1_0.1.html,h,"1536,0,1",NL,1,2026-12-09T11:25:42Z
+/,Earth Indicators: is the climate changing? The latest data,0,Chrome 158,macOS 10.15,0,Google,g,"1920,0,1",IT,1,2026-12-09T11:27:18Z
+lang/en,Language: English,1,Chrome 158,macOS 10.15,0,Google,g,"1920,0,1",IT,1,2026-12-09T11:27:18Z
+lang/en,Language: English,1,Chrome 158,macOS 10.15,0,earthindicators.org,h,"1920,0,1",IT,0,2026-12-09T11:27:23Z
+/nino.html,Niño 3.4 tracker,0,Chrome 158,macOS 10.15,0,earthindicators.org,h,"1920,0,1",IT,1,2026-12-09T11:27:23Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,Windows 10,0,earthindicators.org/s/air-c1_0.1.html,h,"1536,0,1",NL,1,2026-12-09T11:27:39Z
+/index.html,Earth Indicators: verandert het klimaat? De nieuwste gegevens,0,Chrome 158,macOS 10.15,0,earthindicators.org/nino.html,h,"1920,0,1",IT,1,2026-12-09T11:28:14Z
+lang/en,Language: English,1,Chrome 158,macOS 10.15,0,earthindicators.org/nino.html,h,"1920,0,1",IT,0,2026-12-09T11:28:14Z
+/sea-level.html,Sea level tracker,0,Chrome 158,macOS 10.15,0,earthindicators.org/index.html,h,"1920,0,1",IT,1,2026-12-09T11:28:27Z
+lang/en,Language: English,1,Chrome 158,macOS 10.15,0,earthindicators.org/index.html,h,"1920,0,1",IT,0,2026-12-09T11:28:27Z
+/index.html,Earth Indicators: verandert het klimaat? De nieuwste gegevens,0,Chrome 158,macOS 10.15,0,earthindicators.org/sea-level.html,h,"1920,0,1",IT,0,2026-12-09T11:28:28Z
+lang/en,Language: English,1,Chrome 158,macOS 10.15,0,earthindicators.org/sea-level.html,h,"1920,0,1",IT,0,2026-12-09T11:28:28Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,,o,"384,0,1",IT,1,2026-12-09T11:32:55Z
+/index.html,Earth Indicators: verandert het klimaat? De nieuwste gegevens,0,Chrome 158,Android 10,0,,o,"384,0,1",IT,1,2026-12-09T11:32:55Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,Android 10,0,earthindicators.org/index.html,h,"384,0,1",IT,1,2026-12-09T11:32:59Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,earthindicators.org/index.html,h,"384,0,1",IT,0,2026-12-09T11:32:59Z
+lang/nl,Language: Nederlands,1,Safari 26.6,iOS 18.7,0,,o,"390,0,1",NL,1,2026-12-09T12:07:20Z
+/air.html,Wereldwijde luchttemperatuur,0,Safari 26.6,iOS 18.7,0,,o,"390,0,1",NL,1,2026-12-09T12:07:20Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,Android 17,0,earthindicators.org/s/air-c1_0.1.html,h,"360,0,1",NL,1,2026-12-09T12:39:57Z
+lang/nl,Language: Nederlands,1,Chrome 158,Android 17,0,earthindicators.org/s/air-c1_0.1.html,h,"360,0,1",NL,1,2026-12-09T12:39:57Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,,o,"1366,0,1",NL,1,2026-12-09T12:47:17Z
+lang/en,Language: English,1,Chrome 155,macOS 10.15,0,,o,"1728,0,1",NL,1,2026-12-09T13:13:01Z
+/nino.html,Niño 3.4 tracker,0,Chrome 155,macOS 10.15,0,,o,"1728,0,1",NL,1,2026-12-09T13:13:02Z
+lang/en,Language: English,1,Chrome 155,macOS 10.15,0,,o,"1728,0,1",NL,0,2026-12-09T13:13:02Z
+lang/en,Language: English,1,Chrome 156,Linux ,0,,o,"1364,0,1",MY,1,2026-12-09T13:21:12Z
+/land-ice.html,Land ice tracker,0,Chrome 156,Linux ,0,,o,"1364,0,1",MY,1,2026-12-09T13:21:12Z
+lang/nl,Language: Nederlands,1,Firefox 161,Windows 10,0,earthindicators.org/s/air-c1_0.1.html,h,"1536,0,1",NL,1,2026-12-09T15:12:02Z
+/air.html,Wereldwijde luchttemperatuur,0,Firefox 161,Windows 10,0,earthindicators.org/s/air-c1_0.1.html,h,"1536,0,1",NL,1,2026-12-09T15:12:02Z
+/,Earth Indicators: is the climate changing? The latest data,0,Chrome 158,Windows 10,0,,o,"1920,0,1",CA,1,2026-12-09T15:50:16Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,,o,"1920,0,1",CA,1,2026-12-09T15:50:16Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,earthindicators.org,h,"1920,0,1",CA,0,2026-12-09T15:50:25Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,Windows 10,0,earthindicators.org,h,"1920,0,1",CA,1,2026-12-09T15:50:25Z
+/sst.html,Global sea-surface temperature tracker,0,Chrome 158,Windows 10,0,earthindicators.org/air.html,h,"1920,0,1",CA,1,2026-12-09T15:51:13Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,earthindicators.org/air.html,h,"1920,0,1",CA,0,2026-12-09T15:51:13Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,earthindicators.org/sst.html,h,"1920,0,1",CA,0,2026-12-09T15:52:22Z
+/nino.html,Niño 3.4 tracker,0,Chrome 158,Windows 10,0,earthindicators.org/sst.html,h,"1920,0,1",CA,1,2026-12-09T15:52:22Z
+/sst.html,Global sea-surface temperature tracker,0,Chrome 158,Windows 10,0,earthindicators.org/nino.html,h,"1920,0,1",CA,0,2026-12-09T15:59:28Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,earthindicators.org/nino.html,h,"1920,0,1",CA,0,2026-12-09T15:59:28Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,macOS 10.15,0,,o,"1440,0,1",TR,1,2026-12-09T16:06:31Z
+lang/en,Language: English,1,Chrome 158,macOS 10.15,0,,o,"1440,0,1",TR,1,2026-12-09T16:06:31Z
+/nino.html,Niño 3.4 tracker,0,Chrome 158,Windows 10,0,,o,"2560,0,1",US-CA,1,2026-12-09T16:09:20Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,,o,"2560,0,1",US-CA,1,2026-12-09T16:09:20Z
+chart-csv/nino-c3,"Niño 1+2: each day of 2026 in actual sea-surface temperature (°C), compared with every year since 1982",1,Chrome 158,Windows 10,0,,o,"2560,0,1",US-CA,1,2026-12-09T16:09:48Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,macOS 10.15,0,earthindicators.org/s/air-c1_0.1.html,h,"1728,0,1",NL,1,2026-12-09T16:21:00Z
+lang/nl,Language: Nederlands,1,Chrome 158,macOS 10.15,0,earthindicators.org/s/air-c1_0.1.html,h,"1728,0,1",NL,1,2026-12-09T16:21:00Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,macOS 10.15,0,earthindicators.org/s/air-c1_0.1.html,h,"1728,0,1",NL,0,2026-12-09T16:21:02Z
+lang/nl,Language: Nederlands,1,Chrome 158,macOS 10.15,0,earthindicators.org/s/air-c1_0.1.html,h,"1728,0,1",NL,0,2026-12-09T16:21:02Z
+/nino.html,Niño 3.4 tracker,0,Chrome 143,Android 10,0,chatgpt.com,c,"360,0,1",IN,1,2026-12-09T16:48:00Z
+lang/en,Language: English,1,Chrome 143,Android 10,0,,o,"360,0,1",IN,1,2026-12-09T16:48:00Z
+chart-csv/nino-c1,Niño 3.4: each day of 2026 compared with the same day in every year since 1982 (°C above or below the 1991–2020 average),1,Chrome 143,Android 10,0,,o,"360,0,1",IN,1,2026-12-09T16:49:40Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,earthindicators.org/s/slow-c10.html,h,"1536,0,1",FR,1,2026-12-09T17:31:32Z
+/slow.html,Slow signals,0,Chrome 158,Windows 10,0,earthindicators.org/s/slow-c10.html,h,"1536,0,1",FR,1,2026-12-09T17:31:32Z
+chart-copy/slow-c10,"Profondeur de dégel estival sur les sites de pergélisol arctiques, 1994–2025 : % plus profond (+) ou moins profond (−) que la moyenne 2001–2020 de chaque site",1,Chrome 158,Windows 10,0,earthindicators.org/s/slow-c10.html,h,"1536,0,1",FR,1,2026-12-09T17:41:23Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,earthindicators.org/pdo.html,h,"393,0,1",VN,1,2026-12-09T17:46:38Z
+/sst.html,Global sea-surface temperature tracker,0,Chrome 158,Android 10,0,earthindicators.org/pdo.html,h,"393,0,1",VN,1,2026-12-09T17:46:38Z
+/land-ice.html,Land ice tracker,0,Chrome 158,Android 10,0,earthindicators.org/sst.html,h,"393,0,1",VN,1,2026-12-09T17:47:00Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,earthindicators.org/sst.html,h,"393,0,1",VN,0,2026-12-09T17:47:00Z
+/sea-level.html,Sea level tracker,0,Chrome 158,Android 10,0,earthindicators.org/land-ice.html,h,"393,0,1",VN,1,2026-12-09T17:47:43Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,earthindicators.org/land-ice.html,h,"393,0,1",VN,0,2026-12-09T17:47:43Z
+/corals.html,Coral reefs,0,Chrome 158,Android 10,0,earthindicators.org/sea-level.html,h,"393,0,1",VN,1,2026-12-09T17:49:08Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,earthindicators.org/sea-level.html,h,"393,0,1",VN,1,2026-12-09T17:49:08Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,,o,"1336,0,1",DE,1,2026-12-09T18:15:44Z
+/,Earth Indicators: is the climate changing? The latest data,0,Chrome 158,Windows 10,0,,o,"1336,0,1",DE,1,2026-12-09T18:15:44Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,Windows 10,0,earthindicators.org,h,"1336,0,1",DE,1,2026-12-09T18:16:08Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,earthindicators.org,h,"1336,0,1",DE,0,2026-12-09T18:16:08Z
+/sst.html,Global sea-surface temperature tracker,0,Chrome 158,Windows 10,0,earthindicators.org/air.html,h,"1336,0,1",DE,1,2026-12-09T18:17:31Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,earthindicators.org/air.html,h,"1336,0,1",DE,0,2026-12-09T18:17:31Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,earthindicators.org/sst.html,h,"1336,0,1",DE,0,2026-12-09T18:18:34Z
+/nino.html,Niño 3.4 tracker,0,Chrome 158,Windows 10,0,earthindicators.org/sst.html,h,"1336,0,1",DE,1,2026-12-09T18:18:34Z
+lang/nl,Language: Nederlands,1,Safari 26.6,iOS 18.7,0,,o,"390,0,1",NL,0,2026-12-09T18:35:09Z
+/air.html,Wereldwijde luchttemperatuur,0,Safari 26.6,iOS 18.7,0,,o,"390,0,1",NL,0,2026-12-09T18:35:09Z
+/,Earth Indicators: is the climate changing? The latest data,0,Safari 27.2,iOS 18.7,0,duckduckgo.com,h,"440,0,1",IT,1,2026-12-09T20:38:02Z
+lang/en,Language: English,1,Safari 27.2,iOS 18.7,0,duckduckgo.com,h,"440,0,1",IT,1,2026-12-09T20:38:02Z
+/nino.html,Niño 3.4 tracker,0,Chrome 159,Windows 10,0,chatgpt.com,c,"2560,0,1",EC,1,2026-12-09T21:16:51Z
+lang/es,Language: Español,1,Chrome 159,Windows 10,0,,o,"2560,0,1",EC,1,2026-12-09T21:16:51Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,Linux ,0,earthindicators.org/s/air-c1_0.1.html,h,"854,0,1",NL,1,2026-12-09T23:25:40Z
+lang/nl,Language: Nederlands,1,Chrome 158,Linux ,0,earthindicators.org/s/air-c1_0.1.html,h,"854,0,1",NL,1,2026-12-09T23:25:40Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,Linux ,0,earthindicators.org/s/air-c1_0.1.html,h,"854,0,1",NL,0,2026-12-09T23:25:42Z
+lang/nl,Language: Nederlands,1,Chrome 158,Linux ,0,earthindicators.org/s/air-c1_0.1.html,h,"854,0,1",NL,0,2026-12-09T23:25:42Z
+lang/nl,Language: Nederlands,1,Chrome 158,Linux ,0,earthindicators.org/s/air-c1_0.1.html,h,"854,0,1",NL,0,2026-12-09T23:28:26Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,Linux ,0,earthindicators.org/s/air-c1_0.1.html,h,"854,0,1",NL,0,2026-12-09T23:31:37Z
+/sst.html,Global sea-surface temperature tracker,0,Chrome 158,Android 10,0,earthindicators.org/corals.html,h,"432,0,1",NL,1,2026-12-09T23:45:43Z
+/sst.html,Global sea-surface temperature tracker,0,Safari 26.6,iOS 18.7,0,earthindicators.org/s/sst-c1.html,h,"390,0,1",AU,1,2026-12-10T00:31:35Z
+lang/en,Language: English,1,Safari 26.6,iOS 18.7,0,earthindicators.org/s/sst-c1.html,h,"390,0,1",AU,1,2026-12-10T00:31:35Z
+lang/nl,Language: Nederlands,1,Safari 26.6,iOS 18.7,0,,o,"390,0,1",NL,1,2026-12-10T06:24:41Z
+/air.html,Wereldwijde luchttemperatuur,0,Safari 26.6,iOS 18.7,0,,o,"390,0,1",NL,1,2026-12-10T06:24:41Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,,o,"1536,0,1",FI,1,2026-12-10T06:24:57Z
+/nino.html,Niño 3.4 tracker,0,Chrome 158,Windows 10,0,,o,"1536,0,1",FI,1,2026-12-10T06:24:57Z
+chart-csv/nino-c1,Niño 3.4: each day of 2026 compared with the same day in every year since 1982 (°C above or below the 1991–2020 average),1,Chrome 158,Windows 10,0,,o,"1536,0,1",FI,1,2026-12-10T06:34:02Z
+chart-pick/nino-cM1 · Niño 1+2 (coast) · NOAA OISST · Last full month · Compared with normal,"Latest month, November 2026: sea-surface temperature compared with normal (°C vs 1991–2020)",1,Chrome 158,Windows 10,0,,o,"1536,0,1",FI,1,2026-12-10T06:37:19Z
+chart-pick-make/1,1 charts,1,Chrome 158,Windows 10,0,,o,"1536,0,1",FI,1,2026-12-10T06:37:25Z
+lang/nl,Language: Nederlands,1,Chrome 158,Android 10,0,earthindicators.org/s/air-c1_0.1.html,h,"384,0,1",NL,1,2026-12-10T07:14:58Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,Android 10,0,earthindicators.org/s/air-c1_0.1.html,h,"384,0,1",NL,1,2026-12-10T07:14:58Z
+/air.html,Wereldwijde luchttemperatuur,0,Safari 11.0,iOS 18.7,0,earthindicators.org/s/air-c1_0.1.html,h,"390,0,1",NL,1,2026-12-10T07:19:33Z
+lang/nl,Language: Nederlands,1,Safari 11.0,iOS 18.7,0,earthindicators.org/s/air-c1_0.1.html,h,"390,0,1",NL,1,2026-12-10T07:19:33Z
+/,Earth Indicators: is the climate changing? The latest data,0,Chrome 158,Windows 10,0,,o,"1280,0,1",VN,1,2026-12-10T08:05:36Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,,o,"1280,0,1",VN,1,2026-12-10T08:05:36Z
+/nino.html,Niño 3.4 tracker,0,Chrome 158,Windows 10,0,earthindicators.org,h,"1280,0,1",VN,1,2026-12-10T08:05:37Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,earthindicators.org,h,"1280,0,1",VN,0,2026-12-10T08:05:37Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,earthindicators.org/nino.html,h,"1280,0,1",VN,0,2026-12-10T08:08:12Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,Windows 10,0,earthindicators.org/nino.html,h,"1280,0,1",VN,1,2026-12-10T08:08:12Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,,o,"1336,0,1",DE,1,2026-12-10T08:11:03Z
+/,Earth Indicators: is the climate changing? The latest data,0,Chrome 158,Windows 10,0,,o,"1336,0,1",DE,1,2026-12-10T08:11:03Z
+/sea-ice.html,Sea ice extent tracker,0,Chrome 158,Windows 10,0,earthindicators.org,h,"1336,0,1",DE,1,2026-12-10T08:11:06Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,earthindicators.org,h,"1336,0,1",DE,0,2026-12-10T08:11:06Z
+/nino.html,Niño 3.4 tracker,0,Chrome 158,Windows 10,0,,o,"1536,0,1",FI,0,2026-12-10T08:11:26Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,,o,"1536,0,1",FI,0,2026-12-10T08:11:26Z
+/sea-level.html,Sea level tracker,0,Chrome 153,Linux ,0,,o,"1280,0,1",US-NY,1,2026-12-10T08:27:23Z
+lang/en,Language: English,1,Chrome 153,Linux ,0,,o,"1280,0,1",US-NY,1,2026-12-10T08:27:23Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,,o,"1280,0,1",VN,0,2026-12-10T08:27:52Z
+/,Earth Indicators: is the climate changing? The latest data,0,Chrome 158,Windows 10,0,,o,"1280,0,1",VN,0,2026-12-10T08:27:52Z
+/sea-level.html,Sea level tracker,0,Chrome 153,Linux ,0,,o,"1280,0,1",US-CA,1,2026-12-10T08:31:57Z
+lang/en,Language: English,1,Chrome 153,Linux ,0,,o,"1280,0,1",US-CA,1,2026-12-10T08:31:57Z
+/sea-level.html,Sea level tracker,0,Chrome 153,Linux ,0,,o,"1280,0,1",US-NY,0,2026-12-10T08:31:58Z
+lang/en,Language: English,1,Chrome 153,Linux ,0,,o,"1280,0,1",US-NY,0,2026-12-10T08:31:58Z
+/models.html,Climate models,0,Chrome 153,Linux ,0,,o,"1280,0,1",US-NY,1,2026-12-10T08:36:25Z
+lang/en,Language: English,1,Chrome 153,Linux ,0,,o,"1280,0,1",US-NY,1,2026-12-10T08:36:25Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,,o,"1336,0,1",DE,0,2026-12-10T08:54:02Z
+/,Earth Indicators: is the climate changing? The latest data,0,Chrome 158,Windows 10,0,,o,"1336,0,1",DE,0,2026-12-10T08:54:02Z
+/water.html,Water vapour tracker,0,Chrome 158,Windows 10,0,earthindicators.org,h,"1336,0,1",DE,1,2026-12-10T08:54:12Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,earthindicators.org,h,"1336,0,1",DE,0,2026-12-10T08:54:12Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,Windows 10,0,earthindicators.org/water.html,h,"1336,0,1",DE,1,2026-12-10T08:54:24Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,earthindicators.org/water.html,h,"1336,0,1",DE,0,2026-12-10T08:54:24Z
+/nino.html,Niño 3.4 tracker,0,Chrome 158,Windows 10,0,,o,"1536,0,1",FI,0,2026-12-10T09:01:44Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,,o,"1536,0,1",FI,0,2026-12-10T09:01:44Z
+lang/nl,Language: Nederlands,1,Chrome 158,Linux ,0,earthindicators.org/s/air-c1_0.1.html,h,"854,0,1",NL,1,2026-12-10T09:03:29Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,Linux ,0,earthindicators.org/s/air-c1_0.1.html,h,"854,0,1",NL,1,2026-12-10T09:16:09Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,Linux ,0,earthindicators.org/s/air-c1_0.1.html,h,"854,0,1",NL,0,2026-12-10T09:16:13Z
+lang/nl,Language: Nederlands,1,Chrome 158,Linux ,0,earthindicators.org/s/air-c1_0.1.html,h,"854,0,1",NL,0,2026-12-10T09:16:13Z
+/,Earth Indicators: is the climate changing? The latest data,0,Chrome 158,Windows 10,0,,o,"1280,0,1",VN,1,2026-12-10T10:16:46Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,,o,"1280,0,1",VN,1,2026-12-10T10:16:46Z
+/nino.html,Niño 3.4 tracker,0,Chrome 158,Windows 10,0,earthindicators.org,h,"1280,0,1",VN,1,2026-12-10T10:16:48Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,earthindicators.org,h,"1280,0,1",VN,0,2026-12-10T10:16:48Z
+chart-pick/nino-c1 · Niño 1+2 (coast) · NOAA OISST,Niño 1+2: each day of 2026 compared with the same day in every year since 1982 (°C above or below the 1991–2020 average),1,Chrome 158,Windows 10,0,earthindicators.org,h,"1280,0,1",VN,1,2026-12-10T10:17:03Z
+chart-pick/nino-c2 · Niño 3 (east) · NOAA OISST,"Dec 6 anomaly, every year",1,Chrome 158,Windows 10,0,earthindicators.org,h,"1280,0,1",VN,1,2026-12-10T10:17:09Z
+chart-pick/nino-c2 · Niño 4 (west) · NOAA OISST,"Dec 8 anomaly, every year",1,Chrome 158,Windows 10,0,earthindicators.org,h,"1280,0,1",VN,1,2026-12-10T10:17:17Z
+chart-pick/nino-c2 · Niño 3.4 · NOAA OISST,"Dec 8 anomaly, every year",1,Chrome 158,Windows 10,0,earthindicators.org,h,"1280,0,1",VN,1,2026-12-10T10:17:26Z
+chart-pick/nino-c1 · Niño 1+2 (coast) · NOAA OISST,Niño 1+2: each day of 2026 compared with the same day in every year since 1982 (°C above or below the 1991–2020 average),1,Chrome 158,Windows 10,0,earthindicators.org,h,"1280,0,1",VN,0,2026-12-10T10:18:30Z
+chart-pick/nino-c1 · Niño 3 (east) · NOAA OISST,Niño 3: each day of 2026 compared with the same day in every year since 1982 (°C above or below the 1991–2020 average),1,Chrome 158,Windows 10,0,earthindicators.org,h,"1280,0,1",VN,1,2026-12-10T10:18:36Z
+chart-pick/nino-c2 · Niño 4 (west) · NOAA OISST,"Dec 8 anomaly, every year",1,Chrome 158,Windows 10,0,earthindicators.org,h,"1280,0,1",VN,0,2026-12-10T10:18:41Z
+chart-pick/nino-c1 · Niño 4 (west) · NOAA OISST,Niño 4: each day of 2026 compared with the same day in every year since 1982 (°C above or below the 1991–2020 average),1,Chrome 158,Windows 10,0,earthindicators.org,h,"1280,0,1",VN,1,2026-12-10T10:18:45Z
+chart-pick/nino-c1 · Niño 3.4 · NOAA OISST,Niño 3.4: each day of 2026 compared with the same day in every year since 1982 (°C above or below the 1991–2020 average),1,Chrome 158,Windows 10,0,earthindicators.org,h,"1280,0,1",VN,1,2026-12-10T10:18:52Z
+chart-pick-make/4,4 charts,1,Chrome 158,Windows 10,0,earthindicators.org,h,"1280,0,1",VN,1,2026-12-10T10:18:55Z
+lang/nl,Language: Nederlands,1,Chrome 158,Linux ,0,earthindicators.org/s/air-c1_0.1.html,h,"854,0,1",NL,0,2026-12-10T10:52:16Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,Linux ,0,earthindicators.org/s/air-c1_0.1.html,h,"854,0,1",NL,0,2026-12-10T10:52:16Z
+lang/nl,Language: Nederlands,1,Chrome 158,Linux ,0,earthindicators.org/s/air-c1_0.1.html,h,"854,0,1",NL,0,2026-12-10T11:10:22Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,Linux ,0,earthindicators.org/s/air-c1_0.1.html,h,"854,0,1",NL,0,2026-12-10T11:10:22Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,,o,"366,0,1",FI,1,2026-12-10T11:25:59Z
+/index.html,Earth Indicators: verandert het klimaat? De nieuwste gegevens,0,Chrome 158,Android 10,0,,o,"366,0,1",FI,1,2026-12-10T11:25:59Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,Android 10,0,earthindicators.org/index.html,h,"800,0,1",FI,1,2026-12-10T11:26:09Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,earthindicators.org/index.html,h,"800,0,1",FI,0,2026-12-10T11:26:09Z
+/nino.html,Niño 3.4 tracker,0,Chrome 158,Windows 10,0,,o,"1536,0,1",FI,0,2026-12-10T12:21:28Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,,o,"1536,0,1",FI,0,2026-12-10T12:21:28Z
+lang/en,Language: English,1,Chrome 159,Windows 10,0,,o,"1536,0,1",FI,1,2026-12-10T12:46:57Z
+/nino.html,Niño 3.4 tracker,0,Chrome 159,Windows 10,0,,o,"1536,0,1",FI,1,2026-12-10T12:49:41Z
+lang/nl,Language: Nederlands,1,Chrome 158,Windows 10,0,earthindicators.org/s/air-c1_0.1.html,h,"1920,0,1",NL,1,2026-12-10T13:55:26Z
+/,Earth Indicators: is the climate changing? The latest data,0,Chrome 158,Windows 10,0,,o,"1920,0,1",CA,1,2026-12-10T14:59:11Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,,o,"1920,0,1",CA,1,2026-12-10T14:59:11Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,Windows 10,0,earthindicators.org,h,"1920,0,1",CA,1,2026-12-10T14:59:11Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,earthindicators.org,h,"1920,0,1",CA,0,2026-12-10T14:59:11Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,earthindicators.org/air.html,h,"1920,0,1",CA,0,2026-12-10T15:00:00Z
+/sst.html,Global sea-surface temperature tracker,0,Chrome 158,Windows 10,0,earthindicators.org/air.html,h,"1920,0,1",CA,1,2026-12-10T15:00:00Z
+/nino.html,Niño 3.4 tracker,0,Chrome 158,Windows 10,0,earthindicators.org/sst.html,h,"1920,0,1",CA,1,2026-12-10T15:00:37Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,earthindicators.org/sst.html,h,"1920,0,1",CA,0,2026-12-10T15:00:37Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,earthindicators.org/sea-level.html,h,"393,0,1",VN,1,2026-12-10T15:45:03Z
+/corals.html,Coral reefs,0,Chrome 158,Android 10,0,earthindicators.org/sea-level.html,h,"393,0,1",VN,1,2026-12-10T15:45:03Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,earthindicators.org/corals.html,h,"393,0,1",VN,0,2026-12-10T15:45:12Z
+/sst.html,Global sea-surface temperature tracker,0,Chrome 158,Android 10,0,earthindicators.org/corals.html,h,"393,0,1",VN,1,2026-12-10T15:45:12Z
+/sst.html,Global sea-surface temperature tracker,0,Chrome 158,Android 10,0,earthindicators.org/corals.html,h,"393,0,1",VN,0,2026-12-10T15:45:25Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,earthindicators.org/corals.html,h,"393,0,1",VN,0,2026-12-10T15:45:25Z
+/pdo.html,PDO tracker,0,Chrome 158,Android 10,0,earthindicators.org/sst.html,h,"393,0,1",VN,1,2026-12-10T15:48:17Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,earthindicators.org/sst.html,h,"393,0,1",VN,0,2026-12-10T15:48:17Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,earthindicators.org/pdo.html,h,"393,0,1",VN,0,2026-12-10T15:55:21Z
+/models.html,Climate models,0,Chrome 158,Android 10,0,earthindicators.org/pdo.html,h,"393,0,1",VN,1,2026-12-10T15:55:21Z
+lang/nl,Language: Nederlands,1,Chrome 158,Linux ,0,earthindicators.org/s/air-c1_0.1.html,h,"854,0,1",NL,0,2026-12-10T15:56:56Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,Linux ,0,earthindicators.org/s/air-c1_0.1.html,h,"854,0,1",NL,0,2026-12-10T15:59:20Z
+/nino.html,Niño 3.4 tracker,0,Chrome 158,Android 10,0,earthindicators.org/models.html,h,"393,0,1",VN,1,2026-12-10T15:59:58Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,earthindicators.org/models.html,h,"393,0,1",VN,0,2026-12-10T15:59:58Z
+lang/nl,Language: Nederlands,1,Chrome 158,Linux ,0,earthindicators.org/s/air-c1_0.1.html,h,"854,0,1",NL,0,2026-12-10T16:38:44Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,Linux ,0,earthindicators.org/s/air-c1_0.1.html,h,"854,0,1",NL,0,2026-12-10T16:38:44Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,earthindicators.org/models.html,h,"393,0,1",VN,0,2026-12-10T16:44:44Z
+lang/nl,Language: Nederlands,1,Chrome 158,Linux ,0,earthindicators.org/s/air-c1_0.1.html,h,"854,0,1",NL,0,2026-12-10T17:37:43Z
+lang/en,Language: English,1,Safari 27.2,iOS 18.7,0,earthindicators.org/s/sst-c1.html,h,"440,0,1",AU,1,2026-12-10T19:14:21Z
+/sst.html,Global sea-surface temperature tracker,0,Safari 27.2,iOS 18.7,0,earthindicators.org/s/sst-c1.html,h,"440,0,1",AU,1,2026-12-10T19:14:21Z
+lang/en,Language: English,1,Chrome 159,Windows 10,0,,o,"1536,0,1",FI,0,2026-12-10T19:30:29Z
+/nino.html,Niño 3.4 tracker,0,Chrome 159,Windows 10,0,,o,"1536,0,1",FI,0,2026-12-10T19:30:29Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,Linux ,0,earthindicators.org/s/air-c1_0.1.html,h,"854,0,1",NL,1,2026-12-10T19:58:34Z
+lang/nl,Language: Nederlands,1,Chrome 158,Linux ,0,earthindicators.org/s/air-c1_0.1.html,h,"854,0,1",NL,1,2026-12-10T19:58:34Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,Linux ,0,earthindicators.org/s/air-c1_0.1.html,h,"854,0,1",NL,0,2026-12-10T19:58:37Z
+lang/nl,Language: Nederlands,1,Chrome 158,Linux ,0,earthindicators.org/s/air-c1_0.1.html,h,"854,0,1",NL,0,2026-12-10T19:58:37Z
+lang/nl,Language: Nederlands,1,Chrome 158,Linux ,0,earthindicators.org/s/air-c1_0.1.html,h,"854,0,1",NL,0,2026-12-10T19:59:21Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,Linux ,0,earthindicators.org/s/air-c1_0.1.html,h,"854,0,1",NL,0,2026-12-10T20:06:10Z
+lang/nl,Language: Nederlands,1,Chrome 158,Linux ,0,earthindicators.org/s/air-c1_0.1.html,h,"854,0,1",NL,0,2026-12-10T20:18:42Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,Linux ,0,earthindicators.org/s/air-c1_0.1.html,h,"854,0,1",NL,0,2026-12-10T20:35:50Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,,o,"1366,0,1",NL,1,2026-12-10T21:02:16Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,Linux ,0,earthindicators.org/s/air-c1_0.1.html,h,"854,0,1",NL,0,2026-12-10T21:04:43Z
+lang/nl,Language: Nederlands,1,Chrome 158,Linux ,0,earthindicators.org/s/air-c1_0.1.html,h,"854,0,1",NL,0,2026-12-10T21:04:43Z
+lang/nl,Language: Nederlands,1,Chrome 158,Linux ,0,earthindicators.org/s/air-c1_0.1.html,h,"854,0,1",NL,0,2026-12-10T21:19:59Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,Linux ,0,earthindicators.org/s/air-c1_0.1.html,h,"854,0,1",NL,0,2026-12-10T21:54:48Z
+lang/nl,Language: Nederlands,1,Chrome 158,Linux ,0,earthindicators.org/s/air-c1_0.1.html,h,"854,0,1",NL,0,2026-12-10T22:06:10Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,Linux ,0,earthindicators.org/s/air-c1_0.1.html,h,"854,0,1",NL,0,2026-12-10T23:05:02Z
+lang/es,Language: Español,1,Safari 26.5,iOS 18.7,0,,o,"428,0,1",US-CA,1,2026-12-11T01:35:24Z
+lang/es,Language: Español,1,Safari 26.5,iOS 18.7,0,,o,"428,0,1",US-CA,1,2026-12-11T01:35:37Z
+/slow.html,Slow signals,0,Safari 26.5,iOS 18.7,0,chatgpt.com,c,"428,0,1",US-CA,1,2026-12-11T01:35:37Z
+/slow.html,Slow signals,0,Safari 26.5,iOS 18.7,0,chatgpt.com,c,"428,0,1",US-CA,0,2026-12-11T01:35:47Z
+lang/es,Language: Español,1,Safari 26.5,iOS 18.7,0,,o,"428,0,1",US-CA,0,2026-12-11T01:35:47Z
+/slow.html,Slow signals,0,Safari 26.5,iOS 18.7,0,chatgpt.com,c,"428,0,1",US-CA,0,2026-12-11T01:35:59Z
+lang/es,Language: Español,1,Safari 26.5,iOS 18.7,0,,o,"428,0,1",US-CA,0,2026-12-11T01:35:59Z
+lang/es,Language: Español,1,Safari 26.5,iOS 18.7,0,,o,"428,0,1",US-CA,0,2026-12-11T01:36:04Z
+/slow.html,Slow signals,0,Safari 26.5,iOS 18.7,0,chatgpt.com,c,"428,0,1",US-CA,0,2026-12-11T01:36:04Z
+lang/es,Language: Español,1,Safari 26.5,iOS 18.7,0,,o,"428,0,1",US-CA,0,2026-12-11T01:36:20Z
+/slow.html,Slow signals,0,Safari 26.5,iOS 18.7,0,chatgpt.com,c,"428,0,1",US-CA,0,2026-12-11T01:36:20Z
+lang/es,Language: Español,1,Safari 26.5,iOS 18.7,0,,o,"428,0,1",US-CA,0,2026-12-11T01:36:54Z
+/slow.html,Slow signals,0,Safari 26.5,iOS 18.7,0,chatgpt.com,c,"428,0,1",US-CA,0,2026-12-11T01:36:54Z
+/,Earth Indicators: is the climate changing? The latest data,0,Chrome 158,Windows 10,0,,o,"1920,0,1",AU,1,2026-12-11T05:49:09Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,,o,"1920,0,1",AU,1,2026-12-11T05:49:09Z
+/nino.html,Niño 3.4 tracker,0,Chrome 158,Windows 10,0,earthindicators.org,h,"1920,0,1",AU,1,2026-12-11T05:49:23Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,earthindicators.org,h,"1920,0,1",AU,0,2026-12-11T05:49:23Z
+/nino.html,Niño 3.4 tracker,0,Chrome 158,Windows 10,0,earthindicators.org/nino.html,h,"1920,0,1",AU,0,2026-12-11T05:52:56Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,earthindicators.org/nino.html,h,"1920,0,1",AU,0,2026-12-11T05:52:56Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,,o,"1280,0,1",VN,1,2026-12-11T07:45:46Z
+/,Earth Indicators: is the climate changing? The latest data,0,Chrome 158,Windows 10,0,,o,"1280,0,1",VN,1,2026-12-11T07:45:49Z
+lang/en,Language: English,1,Chrome 155,macOS 10.15,0,,o,"1920,0,1",NL,1,2026-12-11T08:22:16Z
+/nino.html,Niño 3.4 tracker,0,Chrome 155,macOS 10.15,0,,o,"1920,0,1",NL,1,2026-12-11T08:22:16Z
+lang/nl,Language: Nederlands,1,Chrome 158,macOS 10.15,0,earthindicators.org/s/air-c1_0.1.html,h,"1728,0,1",NL,1,2026-12-11T09:52:17Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,macOS 10.15,0,earthindicators.org/s/air-c1_0.1.html,h,"1728,0,1",NL,1,2026-12-11T09:52:17Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,macOS 10.15,0,earthindicators.org/s/air-c1_0.1.html,h,"1728,0,1",NL,0,2026-12-11T09:52:19Z
+lang/nl,Language: Nederlands,1,Chrome 158,macOS 10.15,0,earthindicators.org/s/air-c1_0.1.html,h,"1728,0,1",NL,0,2026-12-11T09:52:19Z
+lang/en,Language: English,1,Chrome 154,Windows 10,0,,o,"1920,0,1",US-CA,1,2026-12-11T10:39:47Z
+/water.html,Water vapour tracker,0,Chrome 154,Windows 10,0,,o,"1920,0,1",US-CA,1,2026-12-11T10:39:47Z
+/nino.html,Niño 3.4 tracker,0,Chrome 158,Android 10,0,earthindicators.org/models.html,h,"393,0,1",VN,1,2026-12-11T10:43:17Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,earthindicators.org/models.html,h,"393,0,1",VN,1,2026-12-11T10:43:17Z
+/nino.html,Niño 3.4 tracker,0,Chrome 158,Android 10,0,earthindicators.org/models.html,h,"393,0,1",VN,0,2026-12-11T11:20:01Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,earthindicators.org/models.html,h,"393,0,1",VN,0,2026-12-11T11:20:01Z
+/co2.html,CO₂ tracker,0,Chrome 158,Android 10,0,earthindicators.org/nino.html,h,"393,0,1",VN,1,2026-12-11T11:22:35Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,earthindicators.org/nino.html,h,"393,0,1",VN,0,2026-12-11T11:22:35Z
+/sst.html,Global sea-surface temperature tracker,0,Chrome 158,Android 10,0,Google,g,"384,0,1",DE,1,2026-12-11T11:53:43Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,Google,g,"384,0,1",DE,1,2026-12-11T11:53:43Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,Android 10,0,earthindicators.org/sst.html,h,"384,0,1",DE,1,2026-12-11T11:53:46Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,earthindicators.org/sst.html,h,"384,0,1",DE,0,2026-12-11T11:53:46Z
+/air.html,Wereldwijde luchttemperatuur,0,Firefox 153,Windows 10,0,earthindicators.org/s/air-c8_0.1.html,h,"1920,0,1",CZ,1,2026-12-11T12:19:39Z
+lang/en,Language: English,1,Firefox 153,Windows 10,0,earthindicators.org/s/air-c8_0.1.html,h,"1920,0,1",CZ,1,2026-12-11T12:19:39Z
+/methods.html,How the numbers are made: data and methods | Earth Indicators,0,Chrome 158,Linux ,0,,o,"1280,0,1",US-OR,1,2026-12-11T13:48:05Z
+lang/en,Language: English,1,Chrome 158,Linux ,0,,o,"1280,0,1",US-OR,1,2026-12-11T13:48:05Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,,o,"1366,0,1",NL,1,2026-12-11T14:23:23Z
+/co2.html,CO₂ tracker,0,Chrome 158,Android 10,0,earthindicators.org/nino.html,h,"393,0,1",VN,1,2026-12-11T14:34:33Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,earthindicators.org/nino.html,h,"393,0,1",VN,1,2026-12-11T14:34:33Z
+/eei.html,Earth's energy imbalance tracker,0,Chrome 158,Android 10,0,earthindicators.org/co2.html,h,"412,0,1",CA,1,2026-12-11T14:36:54Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,earthindicators.org/co2.html,h,"412,0,1",CA,1,2026-12-11T14:36:54Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,earthindicators.org/eei.html,h,"412,0,1",CA,0,2026-12-11T14:37:02Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,Android 10,0,earthindicators.org/eei.html,h,"412,0,1",CA,1,2026-12-11T14:37:02Z
+/sst.html,Global sea-surface temperature tracker,0,Chrome 158,Android 10,0,earthindicators.org/air.html,h,"412,0,1",CA,1,2026-12-11T14:37:43Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,earthindicators.org/air.html,h,"412,0,1",CA,0,2026-12-11T14:37:43Z
+/nino.html,Niño 3.4 tracker,0,Chrome 158,Android 10,0,earthindicators.org/sst.html,h,"412,0,1",CA,1,2026-12-11T14:38:15Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,earthindicators.org/sst.html,h,"412,0,1",CA,0,2026-12-11T14:38:15Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,chatgpt.com,h,"1098,0,1",TH,1,2026-12-11T15:57:37Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,Windows 10,0,chatgpt.com,c,"1098,0,1",TH,1,2026-12-11T15:57:37Z
+/air.html,Wereldwijde luchttemperatuur,0,Safari 11.0,iOS 18.6,0,,o,"810,0,1",NL,1,2026-12-11T17:41:31Z
+lang/nl,Language: Nederlands,1,Safari 11.0,iOS 18.6,0,,o,"810,0,1",NL,1,2026-12-11T17:41:31Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,,o,"1366,0,1",NL,0,2026-12-11T18:25:20Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,earthindicators.org/nino.html,h,"1920,0,1",AU,1,2026-12-12T00:11:05Z
+/nino.html,Niño 3.4 tracker,0,Chrome 158,Windows 10,0,earthindicators.org/nino.html,h,"1920,0,1",AU,1,2026-12-12T00:11:05Z
+/nino.html,Niño 3.4 tracker,0,Chrome 158,Android 10,0,earthindicators.org/sst.html,h,"412,0,1",CA,1,2026-12-12T02:04:51Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,earthindicators.org/sst.html,h,"412,0,1",CA,1,2026-12-12T02:04:51Z
+/index.html,Earth Indicators: verandert het klimaat? De nieuwste gegevens,0,Chrome 158,Android 10,0,,o,"366,0,1",FI,1,2026-12-12T06:45:41Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,,o,"366,0,1",FI,1,2026-12-12T06:45:41Z
+/,Earth Indicators: is the climate changing? The latest data,0,Chrome 158,Android 10,0,Google,g,"384,0,1",DE,1,2026-12-12T07:54:41Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,Google,g,"384,0,1",DE,1,2026-12-12T07:54:41Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,Android 10,0,earthindicators.org,h,"384,0,1",DE,1,2026-12-12T07:54:46Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,earthindicators.org,h,"384,0,1",DE,0,2026-12-12T07:54:46Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,macOS 10.15,0,earthindicators.org/s/air-c1_0.1.html,h,"1728,0,1",NL,1,2026-12-12T10:14:43Z
+lang/nl,Language: Nederlands,1,Chrome 158,macOS 10.15,0,earthindicators.org/s/air-c1_0.1.html,h,"1728,0,1",NL,1,2026-12-12T10:14:43Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,macOS 10.15,0,earthindicators.org/s/air-c1_0.1.html,h,"1728,0,1",NL,0,2026-12-12T10:14:47Z
+lang/nl,Language: Nederlands,1,Chrome 158,macOS 10.15,0,earthindicators.org/s/air-c1_0.1.html,h,"1728,0,1",NL,0,2026-12-12T10:14:47Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,,o,"1280,0,1",VN,1,2026-12-12T11:45:47Z
+/,Earth Indicators: is the climate changing? The latest data,0,Chrome 158,Windows 10,0,,o,"1280,0,1",VN,1,2026-12-12T11:45:47Z
+/pdo.html,PDO tracker,0,Chrome 158,Windows 10,0,earthindicators.org,h,"1280,0,1",VN,1,2026-12-12T11:45:49Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,earthindicators.org,h,"1280,0,1",VN,0,2026-12-12T11:45:49Z
+/nino.html,Niño 3.4 tracker,0,Chrome 158,Windows 10,0,earthindicators.org/pdo.html,h,"1280,0,1",VN,1,2026-12-12T11:47:07Z
+lang/en,Language: English,1,Chrome 158,Windows 10,0,earthindicators.org/pdo.html,h,"1280,0,1",VN,0,2026-12-12T11:47:07Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,macOS 10.15,0,,o,"1440,0,1",TR,1,2026-12-12T14:18:25Z
+lang/en,Language: English,1,Chrome 158,macOS 10.15,0,,o,"1440,0,1",TR,1,2026-12-12T14:18:25Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,,o,"412,0,1",CA,1,2026-12-12T15:39:52Z
+/,Earth Indicators: is the climate changing? The latest data,0,Chrome 158,Android 10,0,,o,"412,0,1",CA,1,2026-12-12T15:39:52Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,Android 10,0,earthindicators.org,h,"412,0,1",CA,1,2026-12-12T15:40:02Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,earthindicators.org,h,"412,0,1",CA,0,2026-12-12T15:40:02Z
+/sst.html,Global sea-surface temperature tracker,0,Chrome 158,Android 10,0,earthindicators.org/air.html,h,"412,0,1",CA,1,2026-12-12T15:41:07Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,earthindicators.org/air.html,h,"412,0,1",CA,0,2026-12-12T15:41:07Z
+/nino.html,Niño 3.4 tracker,0,Safari 27.2,macOS 10.15,0,chatgpt.com,c,"834,0,1",FI,1,2026-12-12T15:49:37Z
+lang/en,Language: English,1,Safari 27.2,macOS 10.15,0,,o,"834,0,1",FI,1,2026-12-12T15:49:37Z
+lang/en,Language: English,1,Safari 27.2,macOS 10.15,0,,o,"834,0,1",FI,1,2026-12-12T15:58:33Z
+lang/en,Language: English,1,Safari 27.2,macOS 10.15,0,,o,"440,0,1",CZ,1,2026-12-12T16:51:06Z
+/sst.html,Global sea-surface temperature tracker,0,Safari 27.2,macOS 10.15,0,chatgpt.com,c,"440,0,1",CZ,1,2026-12-12T16:51:06Z
+lang/en,Language: English,1,Safari 27.2,macOS 10.15,0,,o,"440,0,1",CZ,0,2026-12-12T16:51:07Z
+/sst.html,Global sea-surface temperature tracker,0,Safari 27.2,macOS 10.15,0,chatgpt.com,c,"440,0,1",CZ,0,2026-12-12T16:51:07Z
+/,Earth Indicators: is the climate changing? The latest data,0,Chrome 158,Android 10,0,Google,g,"384,0,1",DE,1,2026-12-12T16:56:15Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,Google,g,"384,0,1",DE,1,2026-12-12T16:56:15Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 158,Android 10,0,earthindicators.org,h,"384,0,1",DE,1,2026-12-12T16:56:23Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,earthindicators.org,h,"384,0,1",DE,0,2026-12-12T16:56:23Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,earthindicators.org/air.html,h,"384,0,1",DE,0,2026-12-12T16:58:58Z
+/sst.html,Global sea-surface temperature tracker,0,Chrome 158,Android 10,0,earthindicators.org/air.html,h,"384,0,1",DE,1,2026-12-12T16:58:58Z
+/nino.html,Niño 3.4 tracker,0,Chrome 158,Android 10,0,earthindicators.org/sst.html,h,"384,0,1",DE,1,2026-12-12T16:59:42Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,earthindicators.org/sst.html,h,"384,0,1",DE,0,2026-12-12T16:59:42Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,earthindicators.org/nino.html,h,"384,0,1",DE,0,2026-12-12T17:01:57Z
+/sst.html,Global sea-surface temperature tracker,0,Chrome 158,Android 10,0,earthindicators.org/nino.html,h,"384,0,1",DE,0,2026-12-12T17:01:57Z
+/,Earth Indicators: is the climate changing? The latest data,0,Chrome 158,Android 10,0,Google,g,"384,0,1",DE,0,2026-12-12T17:12:14Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,Google,g,"384,0,1",DE,0,2026-12-12T17:12:14Z
+/sea-ice.html,Sea ice extent tracker,0,Chrome 158,Android 10,0,earthindicators.org,h,"384,0,1",DE,1,2026-12-12T17:12:18Z
+lang/en,Language: English,1,Chrome 158,Android 10,0,earthindicators.org,h,"384,0,1",DE,0,2026-12-12T17:12:18Z
+lang/en,Language: English,1,Safari 27.2,macOS 10.15,0,,o,"440,0,1",CZ,0,2026-12-12T19:11:52Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 159,Android 10,0,chatgpt.com,c,"393,0,1",RO,1,2026-12-12T19:23:27Z
+lang/en,Language: English,1,Chrome 159,Android 10,0,,o,"393,0,1",RO,1,2026-12-12T19:23:27Z
+lang/en,Language: English,1,Chrome 159,Android 10,0,earthindicators.org/air.html,h,"393,0,1",RO,0,2026-12-12T19:27:54Z
+/nino.html,Niño 3.4 tracker,0,Chrome 159,Android 10,0,earthindicators.org/air.html,h,"393,0,1",RO,1,2026-12-12T19:27:54Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 159,Android 10,0,chatgpt.com,c,"393,0,1",RO,0,2026-12-12T19:28:27Z
+lang/en,Language: English,1,Chrome 159,Android 10,0,,o,"393,0,1",RO,0,2026-12-12T19:28:27Z
+/air.html,Wereldwijde luchttemperatuur,0,Chrome 159,Android 10,0,chatgpt.com,c,"393,0,1",RO,0,2026-12-12T19:33:54Z
+lang/en,Language: English,1,Chrome 159,Android 10,0,,o,"393,0,1",RO,0,2026-12-12T19:33:54Z
+/nino.html,Niño 3.4 tracker,0,Chrome 158,Android 10,0,chatgpt.com,c,"412,0,1",BR,1,2026-12-12T19:52:23Z
+lang/es,Language: Español,1,Chrome 158,Android 10,0,,o,"412,0,1",BR,1,2026-12-12T19:52:23Z
+/air.html,Wereldwijde luchttemperatuur,0,Safari 11.0,iOS 18.6,0,,o,"810,0,1",NL,1,2026-12-12T20:14:04Z
+lang/nl,Language: Nederlands,1,Safari 11.0,iOS 18.6,0,,o,"810,0,1",NL,1,2026-12-12T20:14:04Z
