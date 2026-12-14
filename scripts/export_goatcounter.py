@@ -46,8 +46,8 @@ def main():
         sys.exit("GOATCOUNTER_TOKEN is not set")
     os.makedirs(OUT, exist_ok=True)
     last = int(open(LAST).read().strip()) if os.path.exists(LAST) else 0
-    api("GET", "/me")                                     # checks the token before starting (logs are public: print nothing personal)
-    print("token accepted")
+    # no separate token check: GoatCounter's /me answered "404 not found" on about half the days while the same token
+    # exported fine on the others. A bad token still fails at the export request below, with GoatCounter's own message.
 
     exp = api("POST", "/export", {"format": "csv", "start_from_hit_id": last})   # only page views after the last exported one
     for _ in range(60):                                   # wait up to 10 minutes for the export to be ready
