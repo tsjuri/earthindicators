@@ -58,12 +58,14 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  # Two jobs, as GitHub recommends for Pages: "build" makes and uploads the site package, "deploy" publishes it.
+  # With both in one job, the publish step asked for the package about 0.3 s after the upload, and in about 1 in 20 runs
+  # GitHub did not list it yet ("No artifacts named github-pages"); re-running such a job then found two packages.
+  build:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    outputs:
+      go: ${{ steps.check.outputs.go }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -92,6 +94,14 @@ jobs:
         if: steps.check.outputs.go == 'yes'
         with:
           path: /tmp/site
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.go == 'yes'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
-        if: steps.check.outputs.go == 'yes'
         uses: actions/deploy-pages@v4
