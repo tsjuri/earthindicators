@@ -71,6 +71,10 @@ jobs:
         continue-on-error: true
         run: python -u scripts/build_era5_sst.py
 
+      - name: Estimate for the next NASA month (for the models page; an estimate, marked as such)
+        continue-on-error: true
+        run: python -u scripts/build_gistemp_estimate.py
+
       - name: Commit changes
         if: always() && steps.check.outputs.run == 'true'
         run: |
