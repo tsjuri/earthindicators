@@ -1,2 +1,2 @@
-largest difference from Hansen's table: {'one shift': 0.06752032520325202, 'per month': 0.011951219512195105}
-last month 2026-10
+largest difference from Hansen's table: {'one shift': 0.056219512195122, 'per month': 0.0051219512195122}
+last month 2026-11
