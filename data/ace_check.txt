@@ -63,9 +63,9 @@ Fixes of 34 kt or more left out because of their status (EX extratropical, LO lo
 Fixes in 2026 (00/06/12/18 UTC) per basin, and how many carry each wind column:
   EP: USA_WIND 1045, agency nhc_working_bt 1045, fixes 1045, track PROVISIONAL 1045
   NA: USA_WIND 234, agency nhc_working_bt 234, fixes 234, track PROVISIONAL 234
-  NI: USA_WIND 50, agency  2, agency tcvitals 50, fixes 52, track PROVISIONAL 52
-  SI: BOM_WIND 196, REUNION_WIND 306, USA_WIND 347, WMO_WIND 497, agency  213, agency tcvightals 11, agency tcvitals 335, fixes 559, track PROVISIONAL 54, track US-PROVISIONAL 495, track main 10
-  SP: BOM_WIND 144, NADI_WIND 28, USA_WIND 187, WMO_WIND 173, agency  102, agency tcvitals 187, fixes 289, track PROVISIONAL 82, track US-PROVISIONAL 201, track main 6
+  NI: USA_WIND 55, agency  2, agency tcvitals 55, fixes 57, track PROVISIONAL 57
+  SI: BOM_WIND 196, REUNION_WIND 306, USA_WIND 359, WMO_WIND 497, agency  213, agency tcvightals 11, agency tcvitals 347, fixes 571, track PROVISIONAL 66, track US-PROVISIONAL 495, track main 10
+  SP: BOM_WIND 144, NADI_WIND 28, USA_WIND 193, WMO_WIND 173, agency  102, agency tcvitals 193, fixes 295, track PROVISIONAL 88, track US-PROVISIONAL 201, track main 6
   WP: TOKYO_WIND 27, USA_WIND 873, WMO_WIND 27, agency  23, agency nhc_working_bt 5, agency tcvightals 3, agency tcvitals 863, fixes 894, track PROVISIONAL 842, track US-PROVISIONAL 52
 
 Calendar-year ACE, all basins together:
@@ -114,4 +114,4 @@ Calendar-year ACE, all basins together:
   2023: 863.2
   2024: 635.9
   2025: 759.8
-  2026: 1013.6
+  2026: 1031.8
