@@ -1,11 +1,11 @@
 {
  "month": "2026-12",
- "through": "2026-12-13",
- "days": 13,
- "era5_anom_1991_2020": 0.999,
+ "through": "2026-12-14",
+ "days": 14,
+ "era5_anom_1991_2020": 0.982,
  "offset": 0.875,
  "offset_months": 24,
- "estimate": 1.873,
- "uncertainty": 0.201,
+ "estimate": 1.856,
+ "uncertainty": 0.195,
  "note": "ESTIMATE: ERA5 days so far + average GISTEMP-minus-ERA5 difference over the last 24 months; about 95% range"
 }
