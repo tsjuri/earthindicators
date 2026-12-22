@@ -64,8 +64,8 @@ Fixes in 2026 (00/06/12/18 UTC) per basin, and how many carry each wind column:
   EP: USA_WIND 1045, agency nhc_working_bt 1045, fixes 1045, track PROVISIONAL 1045
   NA: USA_WIND 234, agency nhc_working_bt 234, fixes 234, track PROVISIONAL 234
   NI: USA_WIND 55, agency  2, agency tcvitals 55, fixes 57, track PROVISIONAL 57
-  SI: BOM_WIND 196, REUNION_WIND 306, USA_WIND 359, WMO_WIND 497, agency  213, agency tcvightals 11, agency tcvitals 347, fixes 571, track PROVISIONAL 66, track US-PROVISIONAL 495, track main 10
-  SP: BOM_WIND 144, NADI_WIND 28, USA_WIND 193, WMO_WIND 173, agency  102, agency tcvitals 193, fixes 295, track PROVISIONAL 88, track US-PROVISIONAL 201, track main 6
+  SI: BOM_WIND 196, REUNION_WIND 306, USA_WIND 374, WMO_WIND 497, agency  213, agency tcvightals 11, agency tcvitals 362, fixes 586, track PROVISIONAL 81, track US-PROVISIONAL 495, track main 10
+  SP: BOM_WIND 144, NADI_WIND 28, USA_WIND 210, WMO_WIND 173, agency  102, agency tcvitals 210, fixes 312, track PROVISIONAL 105, track US-PROVISIONAL 201, track main 6
   WP: TOKYO_WIND 27, USA_WIND 873, WMO_WIND 27, agency  23, agency nhc_working_bt 5, agency tcvightals 3, agency tcvitals 863, fixes 894, track PROVISIONAL 842, track US-PROVISIONAL 52
 
 Calendar-year ACE, all basins together:
@@ -114,4 +114,4 @@ Calendar-year ACE, all basins together:
   2023: 863.2
   2024: 635.9
   2025: 759.8
-  2026: 1031.8
+  2026: 1049.1
