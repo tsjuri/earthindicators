@@ -17,7 +17,7 @@ By month, mean difference (actual / anomaly):
   Aug: -0.221 / +0.023
   Sep: -0.303 / +0.026
   Oct: -0.166 / +0.005
-  Nov: -0.104 / +0.013
+  Nov: -0.103 / +0.014
   Dec: -0.092 / +0.008
 
 By year, mean difference (actual / anomaly):
@@ -65,7 +65,7 @@ By year, mean difference (actual / anomaly):
   2023: -0.007 / +0.088  (n=365)
   2024: -0.150 / -0.056  (n=366)
   2025: -0.187 / -0.092  (n=365)
-  2026: +0.013 / +0.109  (n=355)
+  2026: +0.015 / +0.110  (n=355)
 
 El Nino (OISST anomaly above +1.0): actual -0.017, anomaly +0.087 (n=2656)
 
