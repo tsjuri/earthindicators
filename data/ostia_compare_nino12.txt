@@ -67,7 +67,7 @@ By year, mean difference (actual / anomaly):
   2025: -0.187 / -0.092  (n=365)
   2026: +0.016 / +0.111  (n=356)
 
-El Nino (OISST anomaly above +1.0): actual -0.017, anomaly +0.088 (n=2657)
+El Nino (OISST anomaly above +1.0): actual -0.016, anomaly +0.088 (n=2657)
 
 La Nina (below -1.0): actual -0.039, anomaly +0.066 (n=2744)
 
