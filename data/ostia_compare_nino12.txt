@@ -2,9 +2,9 @@ Seam between OSTIA's two versions (near-real-time minus reprocessed), 2024-01-17
   mean +0.096, spread (std) 0.117, 95% of days between -0.14 and +0.33, largest +0.58 degC (n=896)
 OSTIA series: reprocessed to 2026-06-30, then near-real-time to 2026-12-23.
 
-OSTIA minus OISST, nino12, 1982-01-01 to 2026-12-22:
-Actual temperature: mean -0.081, spread (std) 0.385, 95% of days between -0.86 and +0.67, largest -1.63 degC (n=16427)
-Anomaly (each against its own 1991-2020 normal): mean +0.014, spread (std) 0.363, 95% of days between -0.73 and +0.73, largest -1.71 degC (n=16427)
+OSTIA minus OISST, nino12, 1982-01-01 to 2026-12-23:
+Actual temperature: mean -0.081, spread (std) 0.385, 95% of days between -0.86 and +0.67, largest -1.63 degC (n=16428)
+Anomaly (each against its own 1991-2020 normal): mean +0.014, spread (std) 0.363, 95% of days between -0.73 and +0.73, largest -1.71 degC (n=16428)
 
 By month, mean difference (actual / anomaly):
   Jan: -0.004 / -0.003
@@ -18,7 +18,7 @@ By month, mean difference (actual / anomaly):
   Sep: -0.303 / +0.026
   Oct: -0.166 / +0.005
   Nov: -0.103 / +0.014
-  Dec: -0.091 / +0.008
+  Dec: -0.091 / +0.009
 
 By year, mean difference (actual / anomaly):
   1982: +0.160 / +0.255  (n=365)
@@ -65,20 +65,19 @@ By year, mean difference (actual / anomaly):
   2023: -0.007 / +0.088  (n=365)
   2024: -0.150 / -0.056  (n=366)
   2025: -0.187 / -0.092  (n=365)
-  2026: +0.016 / +0.111  (n=356)
+  2026: +0.017 / +0.113  (n=357)
 
-El Nino (OISST anomaly above +1.0): actual -0.016, anomaly +0.088 (n=2657)
+El Nino (OISST anomaly above +1.0): actual -0.016, anomaly +0.088 (n=2658)
 
 La Nina (below -1.0): actual -0.039, anomaly +0.066 (n=2744)
 
 neutral: actual -0.107, anomaly -0.017 (n=11026)
 
 Last 7 common days (OSTIA / OISST actual; OSTIA / OISST anomaly):
-  2026-12-16: 28.76 / 29.02;  +5.99 / +6.17
   2026-12-17: 28.55 / 28.92;  +5.73 / +6.01
   2026-12-18: 28.33 / 28.42;  +5.45 / +5.44
   2026-12-19: 28.59 / 28.14;  +5.65 / +5.11
   2026-12-20: 28.77 / 28.32;  +5.78 / +5.25
   2026-12-21: 28.84 / 28.37;  +5.81 / +5.24
   2026-12-22: 28.70 / 28.40;  +5.62 / +5.22
-Newer days only in OSTIA: 2026-12-23 (28.94, +5.83)
+  2026-12-23: 28.94 / 28.45;  +5.83 / +5.23
