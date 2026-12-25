@@ -1,8 +1,8 @@
 {
- "latest_week": 50,
+ "latest_week": 51,
  "latest_year": 2026,
- "through": "2026-12-16",
- "new_data": "2026-12-18",
+ "through": "2026-12-23",
+ "new_data": "2026-12-25",
  "regions": [
   {
    "code": "WORLD",
