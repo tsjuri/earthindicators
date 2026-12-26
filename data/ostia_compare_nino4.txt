@@ -1,6 +1,6 @@
 Seam between OSTIA's two versions (near-real-time minus reprocessed), 2024-01-17 to 2026-06-30:
   mean +0.005, spread (std) 0.063, 95% of days between -0.11 and +0.14, largest -0.27 degC (n=896)
-OSTIA series: reprocessed to 2026-06-30, then near-real-time to 2026-12-24.
+OSTIA series: reprocessed to 2026-06-30, then near-real-time to 2026-12-25.
 
 OSTIA minus OISST, nino4, 1982-01-01 to 2026-12-24:
 Actual temperature: mean +0.063, spread (std) 0.227, 95% of days between -0.37 and +0.54, largest +1.88 degC (n=16429)
@@ -81,3 +81,4 @@ Last 7 common days (OSTIA / OISST actual; OSTIA / OISST anomaly):
   2026-12-22: 29.81 / 29.76;  +1.40 / +1.40
   2026-12-23: 29.71 / 29.75;  +1.32 / +1.39
   2026-12-24: 29.71 / 29.68;  +1.33 / +1.34
+Newer days only in OSTIA: 2026-12-25 (29.71, +1.34)
