@@ -2,9 +2,9 @@ Seam between OSTIA's two versions (near-real-time minus reprocessed), 2024-01-17
   mean -0.002, spread (std) 0.052, 95% of days between -0.12 and +0.09, largest -0.24 degC (n=896)
 OSTIA series: reprocessed to 2026-06-30, then near-real-time to 2026-12-30.
 
-OSTIA minus OISST, nino34, 1982-01-01 to 2026-12-29:
-Actual temperature: mean +0.022, spread (std) 0.238, 95% of days between -0.44 and +0.52, largest +1.61 degC (n=16434)
-Anomaly (each against its own 1991-2020 normal): mean -0.004, spread (std) 0.234, 95% of days between -0.46 and +0.50, largest +1.66 degC (n=16434)
+OSTIA minus OISST, nino34, 1982-01-01 to 2026-12-30:
+Actual temperature: mean +0.022, spread (std) 0.238, 95% of days between -0.44 and +0.52, largest +1.61 degC (n=16435)
+Anomaly (each against its own 1991-2020 normal): mean -0.004, spread (std) 0.234, 95% of days between -0.46 and +0.50, largest +1.66 degC (n=16435)
 
 By month, mean difference (actual / anomaly):
   Jan: -0.012 / -0.027
@@ -65,20 +65,19 @@ By year, mean difference (actual / anomaly):
   2023: +0.014 / -0.011  (n=365)
   2024: -0.039 / -0.064  (n=366)
   2025: -0.023 / -0.049  (n=365)
-  2026: +0.016 / -0.009  (n=363)
+  2026: +0.016 / -0.010  (n=364)
 
-El Nino (OISST anomaly above +1.0): actual +0.087, anomaly +0.073 (n=2025)
+El Nino (OISST anomaly above +1.0): actual +0.087, anomaly +0.073 (n=2026)
 
 La Nina (below -1.0): actual -0.015, anomaly -0.027 (n=2000)
 
 neutral: actual +0.017, anomaly -0.013 (n=12409)
 
 Last 7 common days (OSTIA / OISST actual; OSTIA / OISST anomaly):
-  2026-12-23: 30.10 / 30.25;  +3.57 / +3.69
   2026-12-24: 30.14 / 30.27;  +3.61 / +3.72
   2026-12-25: 30.08 / 30.24;  +3.56 / +3.71
   2026-12-26: 30.06 / 30.21;  +3.54 / +3.71
   2026-12-27: 30.11 / 30.27;  +3.60 / +3.78
   2026-12-28: 30.03 / 30.28;  +3.54 / +3.82
   2026-12-29: 30.04 / 30.26;  +3.56 / +3.83
-Newer days only in OSTIA: 2026-12-30 (30.05, +3.57)
+  2026-12-30: 30.05 / 30.29;  +3.57 / +3.86
